@@ -1,0 +1,1 @@
+{"result":{"text":"square root of 5 space space space open parentheses 44 close parentheses end root space space space open curly brackets 5 close curly brackets space space space straight pi"},"status":"ok"}

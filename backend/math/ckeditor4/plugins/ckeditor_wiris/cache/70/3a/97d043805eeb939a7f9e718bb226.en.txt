@@ -1,0 +1,1 @@
+{"result":{"text":"stack 5 with underbrace below with 8 below"},"status":"ok"}
