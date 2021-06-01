@@ -36,7 +36,7 @@ class Site extends Public_Controller {
     }
 
     function login() {
-
+// print_r($_POST); exit;
 $app_name=$this->setting_model->get();
 $app_name=$app_name[0]['name'];
 

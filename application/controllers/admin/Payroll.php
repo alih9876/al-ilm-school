@@ -186,9 +186,8 @@ function create($month, $year, $id) {
     $searchEmployee = $this->payroll_model->searchEmployeeById($id);
 
     $data['result'] = $searchEmployee;
-    if(isset($data['payroll']['payroll'])){
-       $data['result']['basic_salary'] = $data['payroll']['payroll']['basic_salary'];
-   }
+
+    
    
    $data["month"] = $month;
    $data["year"] = $year;
@@ -198,8 +197,18 @@ function create($month, $year, $id) {
    $alloted_leave = $this->staff_model->alloted_leave($id);
 
    $newdate = date('Y-m-d', strtotime($date . " +1 month"));
+   $current_date = date("d-m-Y", strtotime("first day of previous month"));
+    // print_r($current_date); exit;
 
    $data['monthAttendance'] = $this->monthAttendance($newdate, 3, $id);
+    
+if(isset($data['payroll']['payroll'])){
+    $data['result']['basic_salary'] = $data['payroll']['payroll']['basic_salary'];
+    $per_day_salary = $data['payroll']['payroll']['basic_salary']/30;
+    $absent_fine = round($per_day_salary*$data['monthAttendance'][$current_date]['absent']);
+    $data['payroll']['deducts'][] = array('deduct'=>'Absent Fine','amount'=>$absent_fine);
+}
+//    print_r($data['monthAttendance']); exit;
    $data['monthLeaves'] = $this->monthLeaves($newdate, 3, $id);
 
    $data["attendanceType"] = $this->staffattendancemodel->getStaffAttendanceType();
