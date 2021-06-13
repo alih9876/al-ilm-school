@@ -30,8 +30,16 @@
                             <div class="col-sm-6 col-md-3">
                                 <?php //print_r(isset($_POST['receipt_no'])?$_POST['receipt_no'] :""); exit; ?>
                                 <div class="form-group">
-                                    <label>Receipt No.</label>
-                                    <input name="receipt_no" placeholder="" type="integer" value="<?php echo isset($_POST['receipt_no'])?$_POST['receipt_no'] :"";  ?>" class="form-control">
+                                    <label>Receipt No. From</label>
+                                    <input name="receipt_no_from" placeholder="" type="integer" value="<?php echo isset($_POST['receipt_no_from'])?$_POST['receipt_no_from'] :"";  ?>" class="form-control">
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <?php //print_r(isset($_POST['receipt_no'])?$_POST['receipt_no'] :""); exit; ?>
+                                <div class="form-group">
+                                    <label>Receipt No. To</label>
+                                    <input name="receipt_no_to" placeholder="" type="integer" value="<?php echo isset($_POST['receipt_no_to'])?$_POST['receipt_no_to'] :"";  ?>" class="form-control">
                                     <span class="text-danger"></span>
                                 </div>
                             </div>

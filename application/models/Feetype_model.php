@@ -247,8 +247,11 @@ class Feetype_model extends MY_Model {
             $this->db->where('student_fees_deposite.created_at >=', $first_date);
             $this->db->where('student_fees_deposite.created_at <=', $last_date);
         }
-        if(isset($_POST['receipt_no']) && !empty($_POST['receipt_no'])){
-            $this->db->where('student_fees_deposite.receipt_no', $_POST['receipt_no']);
+        if(isset($_POST['receipt_no_from']) && !empty($_POST['receipt_no_from'])){
+            $this->db->where('student_fees_deposite.receipt_no >=', $_POST['receipt_no_from']);
+        }
+        if(isset($_POST['receipt_no_to']) && !empty($_POST['receipt_no_to'])){
+            $this->db->where('student_fees_deposite.receipt_no <=', $_POST['receipt_no_to']);
         }
         $this->db->where('student_fees_deposite.fee_finalize', 0);
         
