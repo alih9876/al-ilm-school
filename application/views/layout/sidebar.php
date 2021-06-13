@@ -231,6 +231,11 @@
 								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feereminder/setting'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees') . " " . $this->lang->line('reminder'); ?></a></li>
 								<?php
 							}
+							if($this->rbac->hasPrivilege('fees_carry_forward','can_view')){
+								?>
+								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feefinalize'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo  "Finalize" . " " .  $this->lang->line('fees'); ?></a></li>
+								<?php
+							}
 							?>
 
 						</ul>

@@ -514,6 +514,15 @@ $language_name = $language["short_code"];
                             </div>
                         </div>
                         <div class="form-group">
+                            <label for="inputPassword3" class="col-sm-3 control-label">Receipt Number.<small class="req"> *</small></label>
+                            <div class="col-sm-9">
+
+                                <input type="text" autofocus="" class="form-control modal_amount" id="receipt_no" value=""  >
+
+                                <span class="text-danger" id="amount_error"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
                             <label for="inputPassword3" class="col-sm-3 control-label"><?php echo $this->lang->line('amount'); ?><small class="req"> *</small></label>
                             <div class="col-sm-9">
 
@@ -795,6 +804,7 @@ $language_name = $language["short_code"];
         var feetype = $('#feetype_').val();
         var date = $('#date').val();
         var amount = $('#amount').val();
+        var receipt_no = $('#receipt_no').val();
 
         var amount_discount = $('#amount_discount').val();
         var amount_fine = $('#amount_fine').val();
@@ -809,7 +819,7 @@ $language_name = $language["short_code"];
         $.ajax({
             url: '<?php echo site_url("studentfee/addstudentfee") ?>',
             type: 'post',
-            data: {date: date, type: feetype, amount: amount, amount_discount: amount_discount, amount_fine: amount_fine, description: description, student_fees_master_id: student_fees_master_id, fee_groups_feetype_id: fee_groups_feetype_id, payment_mode: payment_mode, guardian_phone: guardian_phone, guardian_email: guardian_email, student_fees_discount_id: student_fees_discount_id,parent_app_key:parent_app_key},
+            data: {date: date, type: feetype, amount: amount, amount_discount: amount_discount, amount_fine: amount_fine, description: description, student_fees_master_id: student_fees_master_id, fee_groups_feetype_id: fee_groups_feetype_id, payment_mode: payment_mode, guardian_phone: guardian_phone, guardian_email: guardian_email, student_fees_discount_id: student_fees_discount_id,parent_app_key:parent_app_key,receipt_no:receipt_no},
             dataType: 'json',
             success: function (response) {
                 // console.log(response);

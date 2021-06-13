@@ -505,7 +505,7 @@ class Studentfee extends Admin_Controller
 
     public function addstudentfee()
     {
-
+        // print_r($this->input->post()); exit;
         $this->form_validation->set_rules('student_fees_master_id', $this->lang->line('fee_master'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('fee_groups_feetype_id', $this->lang->line('student'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('amount', $this->lang->line('amount'), 'required|trim|xss_clean|callback_check_deposit');
@@ -535,12 +535,13 @@ class Studentfee extends Admin_Controller
                 'amount_fine'     => $this->input->post('amount_fine'),
                 'description'     => $this->input->post('description') . $collected_by,
                 'payment_mode'    => $this->input->post('payment_mode'),
-                'received_by'     => $staff_record['id'],
+                'receipt_no'     => $staff_record['id'],
             );
             $data = array(
                 'student_fees_master_id' => $this->input->post('student_fees_master_id'),
                 'fee_groups_feetype_id'  => $this->input->post('fee_groups_feetype_id'),
                 'amount_detail'          => $json_array,
+                'receipt_no'            => $this->input->post('receipt_no'),
             );
 
             $send_to        = $this->input->post('guardian_phone');

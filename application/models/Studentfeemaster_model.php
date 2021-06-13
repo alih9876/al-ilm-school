@@ -218,6 +218,7 @@ class Studentfeemaster_model extends MY_Model
         $sql= "SELECT `student_fees_master`.*,fee_groups.name FROM `student_fees_master` INNER JOIN fee_session_groups on student_fees_master.fee_session_group_id=fee_session_groups.id INNER JOIN fee_groups on fee_groups.id=fee_session_groups.fee_groups_id  WHERE `student_session_id` = " . $student_session_id . " ORDER BY `student_fees_master`.`id`";
         $query  = $this->db->query($sql);
         $result = $query->result();
+        print_r($result); exit;
         if (!empty($result)) {
             foreach ($result as $result_key => $result_value) {
                
@@ -334,7 +335,7 @@ class Studentfeemaster_model extends MY_Model
         //$this->db->where('student_fees_deposite.id !=',65);
         $this->db->order_by('student_fees_deposite.id');
        
- 
+        //iwashere 
         $query        = $this->db->get();
         $result_value = $query->result();
   //echo $this->db->last_query();die;
