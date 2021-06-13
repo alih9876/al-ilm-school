@@ -17,7 +17,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/staffattendance/index') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('admin/feefinalize') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php
                             if ($this->session->flashdata('msg')) {
@@ -27,29 +27,29 @@
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label>
-
-                                        <select autofocus="" id="class_id" name="user_id" class="form-control" >
-                                            <option value="select"><?php echo $this->lang->line('select'); ?></option>
-                                            <?php
-                                            foreach ($classlist as $key => $class) {
-                                                ?>
-                                                <option value="<?php echo $class["type"] ?>"   <?php
-                                                if ($class["type"] == $user_type_id) {
-                                                    echo "selected =selected";
-                                                }
-                                                ?>><?php print_r($class["type"]) ?></option>
-                                                        <?php
-                                                    }
-                                                    ?>
-                                        </select>
-                                        <span class="text-danger"><?php echo form_error('class_id'); ?></span>
-                                    </div>
+                            <div class="col-sm-6 col-md-3">
+                                <?php //print_r(isset($_POST['receipt_no'])?$_POST['receipt_no'] :""); exit; ?>
+                                <div class="form-group">
+                                    <label>Receipt No.</label>
+                                    <input name="receipt_no" placeholder="" type="integer" value="<?php echo isset($_POST['receipt_no'])?$_POST['receipt_no'] :"";  ?>" class="form-control">
+                                    <span class="text-danger"></span>
                                 </div>
-
-                                <div class="col-md-6">
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label>Date From</label>
+                                    <input name="date_from" placeholder="" type="text" value="<?php echo isset($_POST['date_from'])?$_POST['date_from'] :"";  ?>" class="form-control date"  autocomplete="off">
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label>Date To</label>
+                                    <input name="date_to" placeholder="" type="text" value="<?php echo isset($_POST['date_to'])?$_POST['date_to'] :"";  ?>" class="form-control date" >
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                                <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1">
                                             <?php echo $this->lang->line('attendance'); ?>
@@ -58,7 +58,7 @@
                                         <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>" readonly="readonly"/>
                                         <span class="text-danger"><?php echo form_error('date'); ?></span>
                                     </div>
-                                </div>
+                                </div> -->
                             <div class="col-md-12">
                                 <div class="form-group">
                                 <button type="submit" name="search" value="search" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-search"></i> <?php echo $this->lang->line('search'); ?></button>
@@ -78,6 +78,7 @@
                     <div class="box-header ptbnull">
                         <h3 class="box-title titlefix"><?php echo "Fee Finalize List" ?></h3>
                         <div class="box-tools pull-right">
+                        <button onclick="finalize_selected();" class="btn btn-success btn-sm pull-right checkbox-toggle"><i class="fa fa-check"></i> <?php echo "Finalize Selected" ?></button>
                         </div><!-- /.box-tools -->
                     </div><!-- /.box-header -->
                     <div class="box-body">
@@ -86,46 +87,51 @@
                             <table class="table table-striped table-bordered table-hover example">
                                 <thead>
                                     <tr>
-                                        <th><?php echo $this->lang->line('name'); ?>
-                                        </th>
+                                        <th><?php echo $this->lang->line('name'); ?></th>
                                         <th><?php echo "Receipt No."; ?></th>
-
-
-
+                                        <th ><?php echo "Status" ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php
-                                    foreach ($feetypeList as $feetype) {
-                                        ?>
-                                        <tr>
-                                            <td class="mailbox-name">
-                                                <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
-
-                                            </td>
-                                            <td class="mailbox-name">
-                                                <?php echo $feetype->receipt_no; ?>
-                                            </td>
-
-                                            <td class="mailbox-date pull-right">
-                                                <?php
-                                                if ($this->rbac->hasPrivilege('fees_type', 'can_edit')) {
+                                    if($feetypeList){
+                                        foreach ($feetypeList as $feetype) {
+                                            ?>
+                                            <tr>
+                                                <td class="mailbox-name">
+                                                    <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $feetype->receipt_no; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php 
+                                                    if($feetype->fee_finalize==0){
+                                                        echo "Not Approved";
+                                                    }else{
+                                                        echo "Approved";
+                                                    }
                                                     ?>
-                                                    <a data-placement="left" href="#" onclick="change_fee_status(<?php echo $feetype->id ?>);" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </a>
-                                                <?php } ?>
-                                                <?php
-                                                if ($this->rbac->hasPrivilege('fees_type', 'can_delete')) {
-                                                    ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/feetype/delete/<?php echo $feetype->id ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
-                                                        <i class="fa fa-remove"></i>
-                                                    </a>
-                                                <?php } ?>
-                                            </td>
-                                        </tr>
-                                        <?php
+                                                </td>
+
+                                                <td class="mailbox-date pull-right">
+                                                    <?php
+                                                    if ($this->rbac->hasPrivilege('fees_type', 'can_edit')) {
+                                                        ?>
+                                                        <a data-placement="left" href="#" onclick="change_fee_status(<?php echo $feetype->id ?>);" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </a>
+                                                    <?php } ?>
+                                                    <?php
+                                                    if ($this->rbac->hasPrivilege('fees_type', 'can_delete')) {
+                                                        ?>
+                                                        <input type="checkbox" class="finalize-selected" name="finalize" value="<?php echo $feetype->id ?>">
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <?php
+                                        }
                                     }
                                     ?>
 
@@ -157,27 +163,63 @@
 	
     function change_fee_status(id){
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
-    if(result){
-        $.ajax({
-            url: "<?php echo base_url();?>admin/feefinalize/update_fee_status/"+id,
-            type: "POST",         
-            success: function (res)
-            { 
-             successMsg('<?php echo $this->lang->line("delete_message"); ?>');
-					
-                    window.location.reload(true);
-               
-            },
-            error: function (xhr) { // if error occured
-                alert("Error occured.please try again");
-               
-            },
-            complete: function () {
+        if(result){
+            $.ajax({
+                url: "<?php echo base_url();?>admin/feefinalize/update_fee_status/"+id,
+                type: "POST",         
+                success: function (res)
+                { 
+                successMsg('<?php echo $this->lang->line("delete_message"); ?>');
+                        
+                        window.location.reload(true);
                 
-            }
+                },
+                error: function (xhr) { // if error occured
+                    alert("Error occured.please try again");
+                
+                },
+                complete: function () {
+                    
+                }
 
-        });
+            });
+        }
     }
+ </script>
+ <script type="application/javascript">
+	
+	
+    function finalize_selected(){
+    var result = confirm("<?php echo "Do you want to Finalize All Selected?"; ?> ");
+    let array = [];
+    $("input:checkbox[name=finalize]:checked").each(function(){
+        array.push($(this).val());
+    });
+        if(result){
+            $.ajax({
+                url: "<?php echo base_url();?>admin/feefinalize/update_fee_status_selected/",
+                type: "POST",     
+                data: {id_array: array},    
+                success: function (res)
+                { 
+                    // return false;
+
+                successMsg('<?php echo "Successfully Finalized!"; ?>');
+                        
+                        // window.location.reload(true);
+                        window.location.href = window.location.origin+window.location.pathname;
+                
+                },
+                error: function (xhr) { // if error occured
+                    alert("Error occured.please try again");
+                
+                },
+                complete: function () {
+                    
+                }
+
+            });
+        }
     }
  </script>
 <script type="text/javascript">

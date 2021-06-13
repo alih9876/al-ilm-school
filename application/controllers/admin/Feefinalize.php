@@ -1,5 +1,7 @@
 <?php
 
+use Omnipay\Common\Issuer;
+
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
@@ -18,7 +20,10 @@ class Feefinalize extends Admin_Controller {
         $data['feetypeList'] = $feegroup_result;
         // print("<pre>".print_r($data,true)."<pre>"); exit;
         // echo "<pre>";
-        // print_r($feegroup_result); exit;
+        //print_r($_POST); exit;
+        if(isset($_POST)){
+            $ata['post'] = $_POST;
+        }
         $this->load->view('layout/header', $data);
         $this->load->view('admin/feefinalize/feefinalizeList', $data);
         $this->load->view('layout/footer', $data);
@@ -73,6 +78,14 @@ class Feefinalize extends Admin_Controller {
             access_denied();
         }
         $feegroup_result = $this->feetype_model->update_fee_status($id);
+    }
+
+    function update_fee_status_selected() {
+        if (!$this->rbac->hasPrivilege('fees_type', 'can_edit')) {
+            access_denied();
+        }
+        //print_r($_POST); exit;
+        $feegroup_result = $this->feetype_model->update_fee_status_selected($_POST);
     }
 
 }

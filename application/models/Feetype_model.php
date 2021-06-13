@@ -241,7 +241,17 @@ class Feetype_model extends MY_Model {
 
         $this->db->join('sections', 'sections.id= student_session.section_id');
         $this->db->join('students', 'students.id=student_session.student_id');
+        if((isset($_POST['date_from']) && !empty($_POST['date_from'])) && (isset($_POST['date_to']) && !empty($_POST['date_to']))){
+            $first_date = date('Y-m-d', strtotime($_POST['date_from']));
+            $last_date  = date('Y-m-d', strtotime($_POST['date_to']));
+            $this->db->where('student_fees_deposite.created_at >=', $first_date);
+            $this->db->where('student_fees_deposite.created_at <=', $last_date);
+        }
+        if(isset($_POST['receipt_no']) && !empty($_POST['receipt_no'])){
+            $this->db->where('student_fees_deposite.receipt_no', $_POST['receipt_no']);
+        }
         $this->db->where('student_fees_deposite.fee_finalize', 0);
+        
         // $this->db->where('student_fees_deposite.receipt_no', 368);
         $q = $this->db->get();
         $result_value = $q->result();
@@ -264,6 +274,14 @@ class Feetype_model extends MY_Model {
         $array = array('id' => $id);
         $this->db->set('fee_finalize', 1);
         $this->db->where($array);
+        $this->db->update('student_fees_deposite');
+    }
+
+    public function update_fee_status_selected($array) {
+        //print_r($array); exit;
+       //$array = array('id' => $id);
+        $this->db->set('fee_finalize', 1);
+        $this->db->where_in('id', $array['id_array']);
         $this->db->update('student_fees_deposite');
     }
 
