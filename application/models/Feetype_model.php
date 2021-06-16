@@ -259,7 +259,7 @@ class Feetype_model extends MY_Model {
         $q = $this->db->get();
         $result_value = $q->result();
         // echo "<pre>";
-        // print_r(count($result_value)); exit;
+        // print_r($result_value); exit;
         if ($q->num_rows() > 0) {
             // $result = $q->row();
             // $res    = json_decode($result->amount_detail);

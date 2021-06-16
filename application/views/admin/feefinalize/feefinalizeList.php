@@ -96,7 +96,11 @@
                                 <thead>
                                     <tr>
                                         <th><?php echo $this->lang->line('name'); ?></th>
+                                        <th><?php echo "Class"; ?></th>
+                                        <th><?php echo "Section"; ?></th>
+                                        <th><?php echo "Fee Type"; ?></th>
                                         <th><?php echo "Receipt No."; ?></th>
+                                        <th><?php echo "Receipt Issue Date."; ?></th>
                                         <th ><?php echo "Status" ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
@@ -111,7 +115,19 @@
                                                     <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
                                                 </td>
                                                 <td class="mailbox-name">
+                                                    <?php echo $feetype->class; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $feetype->section; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $feetype->type; ?>
+                                                </td>
+                                                <td class="mailbox-name">
                                                     <?php echo $feetype->receipt_no; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $feetype->created_at; ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                     <?php 
