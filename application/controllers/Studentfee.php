@@ -134,7 +134,7 @@ class Studentfee extends Admin_Controller
             $data['results'] = $collection;
 
         }
-
+        //print_r( $data['results']); exit;
         $this->load->view('layout/header', $data);
         $this->load->view('studentfee/collection_report', $data);
         $this->load->view('layout/footer', $data);

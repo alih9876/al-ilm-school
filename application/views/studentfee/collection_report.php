@@ -166,6 +166,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                        <thead class="header">
                                     <tr>
                                                     <th><?php echo $this->lang->line('payment_id'); ?></th>
+                                                    <th>Receipt No.</th>
                                                     <th><?php echo $this->lang->line('date'); ?></th>
                                                     <th><?php echo $this->lang->line('name'); ?></th>
                                                     <th><?php echo $this->lang->line('class'); ?></th>
@@ -209,12 +210,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                          $discountLabel=array();
                                          $fineLabel=array();
                                          $TotalLabel=array();
+                                         $receipt_no=array();
                                         foreach ($value as  $collect) {
                                         $payment_id[]=$collect['id']."/".$collect['inv_no'];
                                         $date[]=date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($collect['date']));
                                         $student_name[]=$collect['firstname'] . " " . $collect['lastname'];
                                         $student_class[]=$collect['class'] . " (" . $collect['section'] . ")";
                                         $fees_type[]=$collect['type'];
+                                        $receipt_no[]=$collect['receipt_no'];
                                         $pay_mode[]=$collect['payment_mode'];
                                         $collection_by[]=$collect['received_byname']['name']." (".$collect['received_byname']['employee_id'].")";
                                        
@@ -241,6 +244,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                         	<tr><td><?php echo $p_ides;?></td></tr>
                                                         	<?php
                                                         }?></table>
+                                                        </td>
+                                                        <td >
+                                                        <table width="100%"><?php foreach($receipt_no as $date_val){
+                                                        	?>
+                                                        	<tr><td><?php echo $date_val;?></td></tr>
+                                                        	<?php
+                                                        }
+                                                        ?></table>
                                                         </td>
                                                         <td >
                                                         <table width="100%"><?php foreach($date as $date_val){
