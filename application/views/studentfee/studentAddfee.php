@@ -176,6 +176,7 @@ $language_name = $language["short_code"];
                                         <th align="left" class="text text-left"><?php echo $this->lang->line('status'); ?></th>
                                         <th class="text text-right"><?php echo $this->lang->line('amount') ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
                                         <th class="text text-left"><?php echo $this->lang->line('payment_id'); ?></th>
+                                        <th class="text text-left">Receipt _No.</th>
                                         <th class="text text-left"><?php echo $this->lang->line('mode'); ?></th>
                                         <th  class="text text-left"><?php echo $this->lang->line('date'); ?></th>
                                         <th class="text text-right" ><?php echo $this->lang->line('discount'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
@@ -187,6 +188,7 @@ $language_name = $language["short_code"];
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    <?php //print_r($student_due_fee); exit; ?>
                                     <?php
                                     $total_amount = 0;
                                     $total_deposite_amount = 0;
@@ -211,12 +213,13 @@ $language_name = $language["short_code"];
                                                     $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
                                                 }
                                             }
+
                                             $total_amount = $total_amount + $fee_value->amount;
                                             $total_discount_amount = $total_discount_amount + $fee_discount;
                                             $total_deposite_amount = $total_deposite_amount + $fee_paid;
                                             $total_fine_amount = $total_fine_amount + $fee_fine;
                                             $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
-                                            $total_balance_amount = $total_balance_amount + $feetype_balance;
+                                            $total_balance_amount = $total_balance_amount + $feetype_balance; 
                                             ?>
                                             <?php
                                             if ($feetype_balance > 0 && strtotime($fee_value->due_date) < strtotime(date('Y-m-d'))) {
@@ -262,7 +265,7 @@ $language_name = $language["short_code"];
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
-                                                <td class="text text-right"><?php
+                                                <td class="text text-right"><?php 
                                                     echo (number_format($fee_discount, 2, '.', ''));
                                                     ?></td>
                                                 <td class="text text-right"><?php
@@ -317,6 +320,9 @@ $language_name = $language["short_code"];
 
 
                                                             <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?></a>
+                                                        </td>
+                                                        <td class="text text-left">
+                                                            <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->receipt_no?></a>
                                                             <div class="fee_detail_popover" style="display: none">
                                                                 <?php
                                                                 if ($fee_deposits_value->description == "") {
