@@ -322,7 +322,8 @@ $language_name = $language["short_code"];
                                                             <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?></a>
                                                         </td>
                                                         <td class="text text-left">
-                                                            <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->receipt_no?></a>
+                                                           <?php 
+                                                            if ($fee_value->receipt_no != NULL) {echo $fee_value->receipt_no; }else{echo ""; } ?></a>
                                                             <div class="fee_detail_popover" style="display: none">
                                                                 <?php
                                                                 if ($fee_deposits_value->description == "") {
