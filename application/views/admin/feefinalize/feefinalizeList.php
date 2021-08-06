@@ -100,7 +100,7 @@
                                         <th><?php echo "Section"; ?></th>
                                         <th><?php echo "Fee Type"; ?></th>
                                         <th><?php echo "Receipt No."; ?></th>
-                                        <th><?php echo "Receipt Issue Date."; ?></th>
+                                        <th><?php echo "Date."; ?></th>
                                         <th ><?php echo "Status" ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>

@@ -535,7 +535,7 @@ class Studentfee extends Admin_Controller
                 'amount_fine'     => $this->input->post('amount_fine'),
                 'description'     => $this->input->post('description') . $collected_by,
                 'payment_mode'    => $this->input->post('payment_mode'),
-                'receipt_no'     => $staff_record['id'],
+                'receipt_no'     => $this->input->post('receipt_no'),
             );
             $data = array(
                 'student_fees_master_id' => $this->input->post('student_fees_master_id'),

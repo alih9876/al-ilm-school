@@ -265,6 +265,7 @@ $language_name = $language["short_code"];
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
+                                                <td class="text text-left"></td>
                                                 <td class="text text-right"><?php 
                                                     echo (number_format($fee_discount, 2, '.', ''));
                                                     ?></td>
@@ -323,7 +324,7 @@ $language_name = $language["short_code"];
                                                         </td>
                                                         <td class="text text-left">
                                                            <?php 
-                                                            if ($fee_value->receipt_no != NULL) {echo $fee_value->receipt_no; }else{echo ""; } ?></a>
+                                                            if (isset($fee_deposits_value->receipt_no)) {echo $fee_deposits_value->receipt_no; }else{echo ""; } ?></a>
                                                             <div class="fee_detail_popover" style="display: none">
                                                                 <?php
                                                                 if ($fee_deposits_value->description == "") {
