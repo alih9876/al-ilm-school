@@ -1166,6 +1166,12 @@
 										<?php echo $this->lang->line('audit') . " " . $this->lang->line('trail') . " " . $this->lang->line('report'); ?></a></li>
 								<?php
 							}
+							if ($this->rbac->hasPrivilege('human_resource', 'can_view')) {
+								?>
+								<li class="<?php echo set_Submenu('admin/CommulativeReport'); ?>"><a href="<?php echo base_url(); ?>admin/CommulativeReport"><i class="fa fa-angle-double-right"></i>
+										<?php echo "Commulative Report"; ?></a></li>
+								<?php
+							}
 							
 							?>
 

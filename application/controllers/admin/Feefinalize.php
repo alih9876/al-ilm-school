@@ -22,7 +22,7 @@ class Feefinalize extends Admin_Controller {
         // echo "<pre>";
         //print_r($_POST); exit;
         if(isset($_POST)){
-            $ata['post'] = $_POST;
+            $data['post'] = $_POST;
         }
         $this->load->view('layout/header', $data);
         $this->load->view('admin/feefinalize/feefinalizeList', $data);

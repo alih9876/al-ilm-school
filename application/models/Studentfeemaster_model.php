@@ -559,7 +559,7 @@ class Studentfeemaster_model extends MY_Model
     }
 
 
-    public function getFeeByInvoice($invoice_id, $sub_invoice_id)
+    public function getFeeByInvoice($invoice_id, $sub_invoice_id,$receipt_no=NULL)
     {
         $this->db->select('`student_fees_deposite`.*,students.firstname,students.lastname,students.admission_no,student_session.class_id,classes.class,sections.section,student_session.section_id,student_session.student_id,`fee_groups`.`name`, `feetype`.`type`, `feetype`.`code`,student_fees_master.student_session_id')->from('student_fees_deposite');
         $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = student_fees_deposite.fee_groups_feetype_id');
@@ -572,6 +572,9 @@ class Studentfeemaster_model extends MY_Model
 
         $this->db->join('sections', 'sections.id= student_session.section_id');
         $this->db->join('students', 'students.id=student_session.student_id');
+        if($receipt_no!=NULL){
+            $this->db->where('student_fees_deposite.receipt_no', $receipt_no);
+        }
         $this->db->where('student_fees_deposite.id', $invoice_id);
         $q = $this->db->get();
 

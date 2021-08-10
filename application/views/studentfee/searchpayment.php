@@ -27,8 +27,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         <div class="col-sm-">
                                             <label><?php echo $this->lang->line('payment_id'); ?>
                                             </label><small class="req"> *</small>
-                                            <input autofocus="" id="paymentid" name="paymentid" placeholder="" type="text" class="form-control"  value="<?php echo set_value('paymentid'); ?>"/>
+                                                <input autofocus="" id="paymentid" name="paymentid" placeholder="" type="text" class="form-control"  value="<?php echo set_value('paymentid'); ?>"/>
+                                            <label><?php echo "Receipt Number"; ?>
+                                                <input autofocus="" id="receipt_no" name="receipt_no" placeholder="" type="number" class="form-control"  value="<?php echo set_value('receipt_no'); ?>"/>
                                             <span class="text-danger"><?php echo form_error('paymentid'); ?></span>
+                                            <span class="text-danger"><?php echo form_error('receipt_no'); ?></span>
                                         </div>
                                     </div>
                                     <div class="form-group">
