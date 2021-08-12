@@ -620,21 +620,31 @@ class Studentfee extends Admin_Controller
         $this->session->set_userdata('sub_menu', 'studentfee/searchpayment');
         $data['title'] = 'Edit studentfees';
 
-        $this->form_validation->set_rules('paymentid', $this->lang->line('payment_id'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('paymentid', $this->lang->line('payment_id'), 'trim|xss_clean');
         $this->form_validation->set_rules('receipt_no', "Receipt Number", 'trim|xss_clean');
         if ($this->form_validation->run() == false) {
 
         } else {
-            $paymentid = $this->input->post('paymentid');
+            $paymentid = ($this->input->post('paymentid'))?$this->input->post('paymentid'):NULL;
             $receipt_no = ($this->input->post('receipt_no'))?$this->input->post('receipt_no'):NULL;
-            $invoice   = explode("/", $paymentid);
+            $invoice    = explode("/", $paymentid);
+            $receipt = explode("/", $receipt_no);
 
             if (array_key_exists(0, $invoice) && array_key_exists(1, $invoice)) {
                 $invoice_id             = $invoice[0];
                 $sub_invoice_id         = $invoice[1];
-                $feeList                = $this->studentfeemaster_model->getFeeByInvoice($invoice_id, $sub_invoice_id,$receipt_no);
+                $feeList                = $this->studentfeemaster_model->getFeeByInvoiceAndReceipt($invoice_id, $sub_invoice_id,$receipt_no);
                 $data['feeList']        = $feeList;
                 $data['sub_invoice_id'] = $sub_invoice_id;
+                //print_r($feeList); exit;
+            } else if($receipt_no!=NULL){
+                //echo $receipt[1]; exit;
+                // $receipt_no             = $receipt[0];
+                // $sub_invoice_id         = $receipt[1];
+                $feeList                = $this->studentfeemaster_model->getFeeByInvoiceAndReceipt(NULL, NULL,$receipt_no);
+                $data['feeList']        = $feeList;
+                //$data['sub_invoice_id'] = $sub_invoice_id;
+                //print_r($feeList); exit;
             } else {
                 $data['feeList'] = array();
             }

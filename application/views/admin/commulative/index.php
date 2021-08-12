@@ -184,10 +184,12 @@
                                     <?php
                                     if($feetypeList){
                                         foreach ($feetypeList as $feetype) {
+                                            $a = json_decode($feetype->amount_detail);
+                                            foreach($a as $record){
                                             ?>
                                             <tr>
                                                 <td class="mailbox-name">
-                                                   
+                                                <?php echo $feetype->id . "/" . $record->inv_no; ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                 <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
@@ -228,6 +230,7 @@
                                                 </td>
                                             </tr>
                                             <?php
+                                            }
                                         }
                                     }
                                     ?>

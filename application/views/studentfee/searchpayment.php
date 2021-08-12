@@ -29,7 +29,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </label><small class="req"> *</small>
                                                 <input autofocus="" id="paymentid" name="paymentid" placeholder="" type="text" class="form-control"  value="<?php echo set_value('paymentid'); ?>"/>
                                             <label><?php echo "Receipt Number"; ?>
-                                                <input autofocus="" id="receipt_no" name="receipt_no" placeholder="" type="number" class="form-control"  value="<?php echo set_value('receipt_no'); ?>"/>
+                                                <input autofocus="" id="receipt_no" name="receipt_no" placeholder="" type="text" class="form-control"  value="<?php echo set_value('receipt_no'); ?>"/>
                                             <span class="text-danger"><?php echo form_error('paymentid'); ?></span>
                                             <span class="text-danger"><?php echo form_error('receipt_no'); ?></span>
                                         </div>
@@ -44,8 +44,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         </div>
                     </div>    
                 <?php 
-
+                
                 if (isset($feeList)) {
+                    // print_r($feeList); exit;
                     ?>
                     <div class="ptt10">
                        <div class="box-header ptbnull"></div> 
@@ -87,12 +88,20 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         $count = 1;
 
                                         $a = json_decode($feeList->amount_detail);
-
-                                        $record = $a->{$sub_invoice_id};
+                                        if(!empty($sub_invoice_id)){
+                                            foreach ($a as $record){
+                                                if($sub_invoice_id==$record->inv_no){
+                                                    $a = new stdClass();
+                                                    $a->{0} = $record;
+                                                    continue;
+                                                }
+                                            }
+                                        }
+                                        foreach ($a as $record){
                                         ?>
                                         <tr>
                                             <td>
-                                                <?php echo $feeList->id . "/" . $sub_invoice_id; ?>
+                                                <?php echo $feeList->id . "/" . $record->inv_no; ?>
                                             </td>
                                             <td>
                                                 <?php echo date($this->customlib->getSchoolDateFormat(),strtotime($record->date)); ?>
@@ -108,8 +117,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </td>
                                             <td>
                                                 <?php
-
-                                                 echo $feeList->type." (".$feeList->code.")"; ?>
+                                                echo $feeList->type." (".$feeList->code.")"; ?>
                                             </td>
                                             <td>
                                                 <?php echo $record->payment_mode; ?>
@@ -140,6 +148,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </td>
                                         </tr>
                                         <?php
+                                        }
                                     }
                                     ?>
                                 </tbody>

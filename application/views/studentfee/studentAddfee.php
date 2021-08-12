@@ -467,6 +467,7 @@ $language_name = $language["short_code"];
                                             ?></td>
                                         <td class="text text-left"></td>
                                         <td class="text text-left"></td>
+                                        <td align="left" ></td>
                                         <td class="text text-left"></td>
 
                                         <td class="text text-right"><?php
