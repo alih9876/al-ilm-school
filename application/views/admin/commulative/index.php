@@ -174,10 +174,12 @@
                                         <th><?php echo "Section"; ?></th>
                                         <th><?php echo "Stage"; ?></th>
                                         <th><?php echo "Admitted"; ?></th>
+                                        <th><?php echo "Status"; ?></th>
                                         <th><?php echo "Fee Type"; ?></th>
-                                        <th><?php echo "Total Package"; ?></th>
-                                        <th><?php echo "Paid"; ?></th>
-                                        <th ><?php echo "Outstanding"; ?></th>
+                                        <th><?php echo "Discount"; ?></th>
+                                        <th><?php echo "Fine"; ?></th>
+                                        <th><?php echo "Total Paid"; ?></th>
+                                        
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -209,10 +211,17 @@
                                                     <?php echo $feetype->section; ?>
                                                 </td>
                                                 <td class="mailbox-name">
+                                                    N/A
+                                                </td>
+                                                <td class="mailbox-name">
                                                     <?php 
+                                                    if($record->fee_finalize==0){
+                                                        echo "<span class=\"label label-danger\">Not Finalized</span>";
+                                                    }else{
+                                                        echo "<span class=\"label label-success\">Finalized</span>";
+                                                    }
                                                     ?>
                                                 </td>
-
                                                 <td class="mailbox-date">
                                                     <?php echo $feetype->admission_date; ?>
                                                 </td>
@@ -220,13 +229,13 @@
                                                     <?php echo $feetype->type; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php //echo $feetype->type; ?>
+                                                    <?php echo $record->amount_discount; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php //echo $feetype->type; ?>
+                                                    <?php echo $record->amount_fine; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php //echo $feetype->type; ?>
+                                                    <?php echo $record->amount; ?>
                                                 </td>
                                             </tr>
                                             <?php

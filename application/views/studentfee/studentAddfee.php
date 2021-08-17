@@ -176,6 +176,7 @@ $language_name = $language["short_code"];
                                         <th align="left" class="text text-left"><?php echo $this->lang->line('status'); ?></th>
                                         <th class="text text-right"><?php echo $this->lang->line('amount') ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
                                         <th class="text text-left"><?php echo $this->lang->line('payment_id'); ?></th>
+                                        <th class="text text-left">Finalize</th>
                                         <th class="text text-left">Receipt No.</th>
                                         <th class="text text-left"><?php echo $this->lang->line('mode'); ?></th>
                                         <th  class="text text-left"><?php echo $this->lang->line('date'); ?></th>
@@ -324,6 +325,23 @@ $language_name = $language["short_code"];
                                                         </td>
                                                         <td class="text text-left">
                                                            <?php 
+                                                            if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==0) {echo "<span class=\"label label-danger\">Not Finalized</span>"; }else if(isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==1){ echo "<span class=\"label label-success\">Finalized</span>";}else{echo ""; } ?></a>
+                                                            <div class="fee_detail_popover" style="display: none">
+                                                                <?php
+                                                                if ($fee_deposits_value->description == "") {
+                                                                    ?>
+                                                                    <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
+                                                                    <?php
+                                                                } else {
+                                                                    ?>
+                                                                    <p class="text text-info"><?php echo $fee_deposits_value->description; ?></p>
+                                                                    <?php
+                                                                }
+                                                                ?>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text text-left">
+                                                           <?php 
                                                             if (isset($fee_deposits_value->receipt_no)) {echo $fee_deposits_value->receipt_no; }else{echo ""; } ?></a>
                                                             <div class="fee_detail_popover" style="display: none">
                                                                 <?php
@@ -338,8 +356,6 @@ $language_name = $language["short_code"];
                                                                 }
                                                                 ?>
                                                             </div>
-
-
                                                         </td>
                                                         <td class="text text-left"><?php 
 
@@ -526,9 +542,9 @@ $language_name = $language["short_code"];
                             <label for="inputPassword3" class="col-sm-3 control-label">Receipt Number.<small class="req"> *</small></label>
                             <div class="col-sm-9">
 
-                                <input type="text" autofocus="" class="form-control modal_amount" id="receipt_no" value=""  >
+                                <input type="text" autofocus="" class="form-control modal_amount" id="receipt_no" value=""  required>
 
-                                <span class="text-danger" id="amount_error"></span>
+                                <span class="text-danger" id="receipt_no_error"></span>
                             </div>
                         </div>
                         <div class="form-group">

@@ -95,6 +95,7 @@
                             <table class="table table-striped table-bordered table-hover example">
                                 <thead>
                                     <tr>
+                                        <th><?php echo 'Receipt ID' ?></th>
                                         <th><?php echo $this->lang->line('name'); ?></th>
                                         <th><?php echo "Class"; ?></th>
                                         <th><?php echo "Section"; ?></th>
@@ -109,8 +110,16 @@
                                     <?php
                                     if($feetypeList){
                                         foreach ($feetypeList as $feetype) {
+                                            //$amount_details = json_decode($feetype->amount_detail);
+                                            // print_r($amount_detail); exit;
+                                            foreach(json_decode($feetype->amount_detail) as $amount_detail){
+                                                //print_r($amount_detail); exitt
+                                                $receipt_no = $feetype->id.".".$amount_detail->receipt_no;;
                                             ?>
                                             <tr>
+                                                <td class="mailbox-name">
+                                                    <?php echo $feetype->id."/".$amount_detail->receipt_no; ?>
+                                                </td>
                                                 <td class="mailbox-name">
                                                     <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
                                                 </td>
@@ -124,17 +133,17 @@
                                                     <?php echo $feetype->type; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->receipt_no; ?>
+                                                    <?php echo (empty($amount_detail->receipt_no)?'N/A': $amount_detail->receipt_no); ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                     <?php echo $feetype->created_at; ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                     <?php 
-                                                    if($feetype->fee_finalize==0){
-                                                        echo "Not Approved";
+                                                    if($amount_detail->fee_finalize==0){
+                                                        echo "<span class=\"label label-danger\">Not Finalized</span>";
                                                     }else{
-                                                        echo "Approved";
+                                                        echo "<span class=\"label label-success\">Finalized</span>";
                                                     }
                                                     ?>
                                                 </td>
@@ -143,18 +152,19 @@
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('fees_type', 'can_edit')) {
                                                         ?>
-                                                        <a data-placement="left" href="#" onclick="change_fee_status(<?php echo $feetype->id ?>);" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="#" onclick="change_fee_status(<?php echo  $receipt_no; ?>);" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     <?php } ?>
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('fees_type', 'can_delete')) {
                                                         ?>
-                                                        <input type="checkbox" class="finalize-selected" name="finalize" value="<?php echo $feetype->id ?>">
+                                                        <input type="checkbox" class="finalize-selected" name="finalize" value="<?php echo $receipt_no; ?>">
                                                     <?php } ?>
                                                 </td>
                                             </tr>
                                             <?php
+                                        }
                                         }
                                     }
                                     ?>
@@ -186,11 +196,13 @@
 	
 	
     function change_fee_status(id){
+        alert(id);
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
         if(result){
             $.ajax({
-                url: "<?php echo base_url();?>admin/feefinalize/update_fee_status/"+id,
-                type: "POST",         
+                url: "<?php echo base_url();?>admin/feefinalize/update_fee_status/",
+                type: "POST",
+                data: {id:id},         
                 success: function (res)
                 { 
                 successMsg('<?php echo $this->lang->line("delete_message"); ?>');

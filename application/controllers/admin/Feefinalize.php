@@ -73,21 +73,38 @@ class Feefinalize extends Admin_Controller {
         }
     }
 
-    function update_fee_status($id) {
+    function update_fee_status() {
         if (!$this->rbac->hasPrivilege('fees_type', 'can_edit')) {
             access_denied();
         }
-        $feegroup_result = $this->feetype_model->update_fee_status($id);
+        //print_r($_POST); exit;
+        $receipt = explode(".", $_POST['id']);
+        $invoice_id        = $receipt[0];
+        $receipt_no        = $receipt[1];
+        if(empty($receipt_no)){
+            return "No";
+        }
+        $feegroup_result = $this->feetype_model->update_fee_status($invoice_id,$receipt_no);
     }
 
     function update_fee_status_selected() {
         if (!$this->rbac->hasPrivilege('fees_type', 'can_edit')) {
             access_denied();
         }
-        //print_r($_POST); exit;
-        $feegroup_result = $this->feetype_model->update_fee_status_selected($_POST);
+        //print_r($_POST['id_array']); exit;
+        foreach ($_POST["id_array"] as $receipt ){
+            $receipt = explode(".", $receipt);
+            $invoice_id        = $receipt[0];
+            $receipt_no        = $receipt[1];
+            if(empty($receipt_no)){
+                continue;
+            }
+            $feegroup_result = $this->feetype_model->update_fee_status_selected($invoice_id,$receipt_no );
+        }
     }
-
+    // function update_all_json(){
+    //     $feegroup_result = $this->feetype_model->update_all_json();
+    // }
 }
 
 ?>

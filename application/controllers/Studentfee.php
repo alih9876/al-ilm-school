@@ -509,12 +509,14 @@ class Studentfee extends Admin_Controller
         $this->form_validation->set_rules('student_fees_master_id', $this->lang->line('fee_master'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('fee_groups_feetype_id', $this->lang->line('student'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('amount', $this->lang->line('amount'), 'required|trim|xss_clean|callback_check_deposit');
+        $this->form_validation->set_rules('receipt_no', "Receipt Number", 'required|trim|xss_clean');
         $this->form_validation->set_rules('amount_discount', $this->lang->line('discount'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('amount_fine', $this->lang->line('fine'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('payment_mode', $this->lang->line('payment_mode'), 'required|trim|xss_clean');
         if ($this->form_validation->run() == false) {
             $data = array(
                 'amount'                 => form_error('amount'),
+                'receipt_no'             => form_error('receipt_no'),
                 'student_fees_master_id' => form_error('student_fees_master_id'),
                 'fee_groups_feetype_id'  => form_error('fee_groups_feetype_id'),
                 'amount_discount'        => form_error('amount_discount'),
@@ -535,7 +537,8 @@ class Studentfee extends Admin_Controller
                 'amount_fine'     => $this->input->post('amount_fine'),
                 'description'     => $this->input->post('description') . $collected_by,
                 'payment_mode'    => $this->input->post('payment_mode'),
-                'receipt_no'     => $this->input->post('receipt_no'),
+                'receipt_no'      => $this->input->post('receipt_no'),
+                'fee_finalize'    => 0,
             );
             $data = array(
                 'student_fees_master_id' => $this->input->post('student_fees_master_id'),

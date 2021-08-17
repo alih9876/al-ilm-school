@@ -253,7 +253,7 @@ class Feetype_model extends MY_Model {
         if(isset($_POST['receipt_no_to']) && !empty($_POST['receipt_no_to'])){
             $this->db->where('student_fees_deposite.receipt_no <=', $_POST['receipt_no_to']);
         }
-        $this->db->where('student_fees_deposite.fee_finalize', 0);
+        // $this->db->where('student_fees_deposite.fee_finalize', 0);
         
         // $this->db->where('student_fees_deposite.receipt_no', 368);
         $q = $this->db->get();
@@ -273,19 +273,46 @@ class Feetype_model extends MY_Model {
         return false;
     }
 
-    public function update_fee_status($id) {
-        $array = array('id' => $id);
-        $this->db->set('fee_finalize', 1);
-        $this->db->where($array);
-        $this->db->update('student_fees_deposite');
+    public function update_fee_status($invoice_id,$receipt_no) {
+        $this->db->select('*')->from('student_fees_deposite');
+        $this->db->where('student_fees_deposite.id', $invoice_id);
+        $q = $this->db->get();
+        $result_values = $q->result();
+        foreach($result_values as $result_value){
+            //print_r(); exit;
+            $new_amount_detail = new stdClass;
+            foreach(json_decode($result_value->amount_detail) as $key => $amount_detail){
+                //$amount_detail->receipt_no = "";
+                if($amount_detail->receipt_no==$receipt_no){
+                    $amount_detail->fee_finalize = 1;
+                }
+                $new_amount_detail->$key =  $amount_detail;
+            }
+            $this->db->set('amount_detail', json_encode($new_amount_detail));
+            $this->db->where('id', $result_value->id);
+            $this->db->update('student_fees_deposite');
+            }
     }
 
-    public function update_fee_status_selected($array) {
-        //print_r($array); exit;
-       //$array = array('id' => $id);
-        $this->db->set('fee_finalize', 1);
-        $this->db->where_in('id', $array['id_array']);
-        $this->db->update('student_fees_deposite');
+    public function update_fee_status_selected($invoice_id,$receipt_no) {
+        $this->db->select('*')->from('student_fees_deposite');
+        $this->db->where('student_fees_deposite.id', $invoice_id);
+        $q = $this->db->get();
+        $result_values = $q->result();
+        foreach($result_values as $result_value){
+            //print_r(); exit;
+            $new_amount_detail = new stdClass;
+            foreach(json_decode($result_value->amount_detail) as $key => $amount_detail){
+                //$amount_detail->receipt_no = "";
+                if($amount_detail->receipt_no==$receipt_no){
+                    $amount_detail->fee_finalize = 1;
+                }
+                $new_amount_detail->$key =  $amount_detail;
+            }
+            $this->db->set('amount_detail', json_encode($new_amount_detail));
+            $this->db->where('id', $result_value->id);
+            $this->db->update('student_fees_deposite');
+            }
     }
 
     public function getFeeCommulative()
@@ -319,6 +346,26 @@ class Feetype_model extends MY_Model {
         }
 
         return false;
+    }
+
+    public function update_all_json()
+    {
+        $this->db->select('*')->from('student_fees_deposite');
+        //$this->db->where('student_fees_deposite.id', 3005);
+        $q = $this->db->get();
+        $result_values = $q->result();
+        foreach($result_values as $result_value){
+            //print_r(); exit;
+            $new_amount_detail = new stdClass;
+            foreach(json_decode($result_value->amount_detail) as $key => $amount_detail){
+                $amount_detail->receipt_no = "";
+                $amount_detail->fee_finalize = 0;
+                $new_amount_detail->$key =  $amount_detail;
+            }
+            $this->db->set('amount_detail', json_encode($new_amount_detail));
+            $this->db->where('id', $result_value->id);
+            $this->db->update('student_fees_deposite');
+            }
     }
 
 }
