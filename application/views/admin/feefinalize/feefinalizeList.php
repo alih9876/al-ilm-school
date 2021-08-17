@@ -57,6 +57,16 @@
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="form-group">
+                                    <label>Finalize Status</label>
+                                    <select class="form-control" name="finalize_status" id="">
+                                    <option <?php echo $_POST['finalize_status']==2? "selected" :"";  ?> value="0">Not Finalized</option>
+                                    <option <?php echo $_POST['finalize_status']==1? "selected" :"";  ?> value="1">Finalized</option>
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
                                 <!-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1">
@@ -101,7 +111,11 @@
                                         <th><?php echo "Section"; ?></th>
                                         <th><?php echo "Fee Type"; ?></th>
                                         <th><?php echo "Receipt No."; ?></th>
-                                        <th><?php echo "Date."; ?></th>
+                                        <th><?php echo "Date"; ?></th>
+                                        <th><?php echo "Collected By" ?></th>
+                                        <th><?php echo "Fine"; ?></th>
+                                        <th><?php echo "Discount"; ?></th>
+                                        <th><?php echo "Amount"; ?></th>
                                         <th ><?php echo "Status" ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
@@ -114,7 +128,11 @@
                                             // print_r($amount_detail); exit;
                                             foreach(json_decode($feetype->amount_detail) as $amount_detail){
                                                 //print_r($amount_detail); exitt
-                                                $receipt_no = $feetype->id.".".$amount_detail->receipt_no;;
+                                                $fee_finalize=0;
+                                                $receipt_no = $feetype->id.".".$amount_detail->receipt_no;
+                                                if(isset($_POST['finalize_status']) && $_POST['finalize_status']==1){ $fee_finalize=1; }
+                                                if($amount_detail->fee_finalize==$fee_finalize)
+                                                {
                                             ?>
                                             <tr>
                                                 <td class="mailbox-name">
@@ -137,6 +155,18 @@
                                                 </td>
                                                 <td class="mailbox-name">
                                                     <?php echo $feetype->created_at; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo substr($amount_detail->description, strpos($amount_detail->description, ":") + 1); ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $amount_detail->amount_fine; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $amount_detail->amount_discount; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $amount_detail->amount; ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                     <?php 
@@ -164,6 +194,7 @@
                                                 </td>
                                             </tr>
                                             <?php
+                                        }
                                         }
                                         }
                                     }
