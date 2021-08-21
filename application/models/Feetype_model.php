@@ -332,7 +332,7 @@ class Feetype_model extends MY_Model {
         
         // $this->db->where('student_fees_deposite.receipt_no', 368);
         $q = $this->db->get();
-        $result_value = $q->result();
+        $result_value = $q->result_array();
         // echo "<pre>";
         // print_r($result_value); exit;
         if ($q->num_rows() > 0) {

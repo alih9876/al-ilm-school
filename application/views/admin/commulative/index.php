@@ -18,7 +18,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form id="form1" action="<?php echo site_url('admin/feefinalize') ?>"  method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('admin/CommulativeReport') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php
                             if ($this->session->flashdata('msg')) {
@@ -134,7 +134,7 @@
                                 </div>
                                 <div class="col-sm-3 col-md-3">
                                     <div class="form-group">  
-                                        <label class="checkbox-inline"></label></br><input type="checkbox" name="single_entry" value="1" style="margin-top: 5px;margin-right: 2px;"> <?php echo "Single Entry Per Student"; ?>
+                                        <label class="checkbox-inline"></label></br><input type="checkbox" name="single_entry" value="1" style="margin-top: 5px;margin-right: 2px;" <?php echo isset($_POST['single_entry'])? "checked" :"";  ?> > <?php echo "Single Entry Per Student"; ?>
                                     </div>  
                                 </div>
                                 <div class="col-md-12">
@@ -174,8 +174,8 @@
                                         <th><?php echo "Section"; ?></th>
                                         <th><?php echo "Stage"; ?></th>
                                         <th><?php echo "Admitted"; ?></th>
-                                        <th><?php echo "Status"; ?></th>
                                         <th><?php echo "Fee Type"; ?></th>
+                                        <th><?php echo "Status"; ?></th>
                                         <th><?php echo "Discount"; ?></th>
                                         <th><?php echo "Fine"; ?></th>
                                         <th><?php echo "Total Paid"; ?></th>
@@ -185,61 +185,65 @@
                                 <tbody>
                                     <?php
                                     if($feetypeList){
+                                        $i=1;
                                         foreach ($feetypeList as $feetype) {
-                                            $a = json_decode($feetype->amount_detail);
-                                            foreach($a as $record){
+                                            //$a = json_decode($feetype['amount_detail']);
+                                            foreach($feetype as $record){
                                             ?>
                                             <tr>
                                                 <td class="mailbox-name">
-                                                <?php echo $feetype->id . "/" . $record->inv_no; ?>
+                                                <?php //echo $feetype->id . "/" . $record->inv_no; 
+                                                        echo $i;
+                                                ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
+                                                <a href="#" data-toggle="popover" class="detail_popover"><?php echo $record['firstname']." " .$record['lastname'] ?></a>
                                                     <?php //echo $feetype->class; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->father_name; ?>
+                                                    <?php echo $record['father_name']; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->session; ?>
+                                                    <?php echo $record['session']; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->class; ?>
+                                                    <?php echo $record['class']; ?>
                                                     <!-- <?php //echo $feetype->receipt_no; ?> -->
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->section; ?>
+                                                    <?php echo $record['section']; ?>
                                                 </td>
                                                 <td class="mailbox-name">
                                                     N/A
                                                 </td>
+                                                <td class="mailbox-date">
+                                                    <?php echo $record['admission_date']; ?>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <?php echo $record['type']; ?>
+                                                </td>
                                                 <td class="mailbox-name">
                                                     <?php 
-                                                    if($record->fee_finalize==0){
+                                                    if($record['fee_finalize']==0){
                                                         echo "<span class=\"label label-danger\">Not Finalized</span>";
                                                     }else{
                                                         echo "<span class=\"label label-success\">Finalized</span>";
                                                     }
                                                     ?>
                                                 </td>
-                                                <td class="mailbox-date">
-                                                    <?php echo $feetype->admission_date; ?>
+                                                <td class="mailbox-name">
+                                                    <?php echo $record['amount_discount']; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $feetype->type; ?>
+                                                    <?php echo $record['amount_fine']; ?>
                                                 </td>
                                                 <td class="mailbox-name">
-                                                    <?php echo $record->amount_discount; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record->amount_fine; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record->amount; ?>
+                                                    <?php echo $record['amount']; ?>
                                                 </td>
                                             </tr>
                                             <?php
-                                            }
+                                            $i++;
+;                                            }
                                         }
                                     }
                                     ?>

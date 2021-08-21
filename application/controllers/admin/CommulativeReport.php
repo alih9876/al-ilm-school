@@ -59,6 +59,44 @@ class CommulativeReport extends Admin_Controller {
 //   $this->pagination->initialize($config);
   // $feegroup_result = $this->feetype_model->getFeeByInvoice();
   $data['feetypeList'] = $this->feetype_model->getFeeCommulative();
+  //$data['feetypeList'] = (array) $data['feetypeList'];
+  //print_r($data['feetypeList']); exit;
+  $student = array();
+  if(isset($_POST['single_entry']))
+  {
+    foreach ($data['feetypeList'] as $feetype)
+    {
+      //print_r($feetype); exit;
+      $a = json_decode($feetype['amount_detail']);
+      
+      foreach($a as $record)
+      {
+        $record = (array) $record;
+        if(!isset($student[$feetype['admission_no']][0])){
+          $student[$feetype['admission_no']][0] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$feetype['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$record['amount'],'amount_fine'=>$record['amount_fine'],'amount_discount'=>$record['amount_discount']);
+        }else{
+          $student[$feetype['admission_no']][0]['amount'] += $record['amount'];
+          $student[$feetype['admission_no']][0]['amount_fine'] += $record['amount_fine'];
+          $student[$feetype['admission_no']][0]['amount_discount'] += $record['amount_discount'];
+        }
+      }
+    }
+  }else{
+    foreach ($data['feetypeList'] as $feetype) 
+    {
+      $a = json_decode($feetype['amount_detail']);
+      
+      foreach($a as $record)
+      {
+        $record = (array) $record;
+        $student[$feetype['admission_no']][] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$feetype['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$record['amount'],'amount_fine'=>$record['amount_fine'],'amount_discount'=>$record['amount_discount']);
+        }
+    }
+  }
+  
+  //$single_student = array_keys($single_student);
+  //print_r($student); exit; 
+  $data['feetypeList'] = $student;
   $data['classlist'] = $this->class_model->get();
   $data['sessionlist'] 	= $this->session_model->get();
   $data['feetypeListoption'] = $this->feetype_model->get();
