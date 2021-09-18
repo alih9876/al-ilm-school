@@ -284,7 +284,48 @@ class Subjectgroup_model extends MY_Model {
            } 
        }
 
-        $sql = "SELECT subject_group_subjects.*,subjects.name,subjects.code,subjects.type FROM `subject_group_subjects` INNER JOIN subjects on subjects.id=subject_group_subjects.subject_id WHERE subject_group_id =" . $this->db->escape($subject_group_id) . " and session_id =" . $this->db->escape($this->current_session)."".$subject_groupid_condition;
+        $sql = "SELECT subject_group_subjects.*,subjects.name,subjects.code,subjects.type FROM `subject_group_subjects` INNER JOIN subjects on subjects.id=subject_group_subjects.subject_id WHERE subject_group_id " . (is_array($subject_group_id) ? 'IN ('.implode(",", $subject_group_id).')' : '='.$this->db->escape($subject_group_id))  . " and session_id =" . $this->db->escape($this->current_session)."".$subject_groupid_condition;
+        $query = $this->db->query($sql);
+     
+        return $query->result();
+    }
+
+
+        public function getGroupsubjectsClassWise($subject_group_id) {
+        $class_id="";
+        $subject_groupid_condition="";
+        $userdata = $this->customlib->getUserData();
+        $role_id = $userdata["role_id"];
+       
+        
+        if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+          if($userdata["class_teacher"] == 'yes') {
+
+           
+               $get_class=$this->teacher_model->get_classbysubject_group_id($subject_group_id);
+                if(!empty($get_class)){
+               $class_id=$get_class[0]['class_id'];
+           }
+               $my_classes=$this->teacher_model->my_classes($userdata['id']);
+               if(!empty($my_classes)){
+                if(in_array($class_id,$my_classes)){
+
+                 $subject_groupid_condition="";
+                  
+                }
+               }else{
+
+               
+
+                    $my_subjects=$this->teacher_model->get_subjectby_staffid($userdata['id']);
+                    $subject_groupid_condition=" and subject_group_subjects.id in(".$my_subjects['subject'].")";
+  
+                 }
+             
+           } 
+       }
+
+        $sql = "SELECT DISTINCT subject_group_subjects.*,subjects.name,subjects.code,subjects.type FROM `subject_group_subjects` INNER JOIN subjects on subjects.id=subject_group_subjects.subject_id WHERE subject_group_id  IN ( " . implode(",", $subject_group_id) . " ) and session_id =" . $this->db->escape($this->current_session)."".$subject_groupid_condition;
         $query = $this->db->query($sql);
      
         return $query->result();
@@ -311,7 +352,7 @@ class Subjectgroup_model extends MY_Model {
         return $this->db->select('GROUP_CONCAT(subject_group_id) as subject_group_ids')->from('subject_timetable')->where('staff_id',$staff_id)->group_by('staff_id')->get()->result_array();
 
     }
-    public function getGroupByClassandSection($class_id, $section_id) {
+    public function getGroupByClassandSection($class_id, $section_id='') {
         $return=true;
         $userdata = $this->customlib->getUserData();
         $role_id = $userdata["role_id"];
@@ -347,7 +388,24 @@ class Subjectgroup_model extends MY_Model {
        }
 
         if($return){
-                $sql = "SELECT subject_groups.name, subject_group_class_sections.* from subject_group_class_sections INNER JOIN class_sections on class_sections.id=subject_group_class_sections.class_section_id INNER JOIN subject_groups on subject_groups.id=subject_group_class_sections.subject_group_id WHERE class_sections.class_id=" . $this->db->escape($class_id) . " and class_sections.section_id=" . $this->db->escape($section_id) . " and subject_groups.session_id=" . $this->db->escape($this->current_session) . " ".$subject_groupid_condition." ORDER by subject_groups.id DESC";
+                $sql = "SELECT subject_groups.name, subject_group_class_sections.* from subject_group_class_sections ";
+                // if(!empty($section_id)){
+                    $sql.= " INNER JOIN class_sections on class_sections.id=subject_group_class_sections.class_section_id ";
+                // }
+                $sql.= "INNER JOIN subject_groups on subject_groups.id=subject_group_class_sections.subject_group_id";
+                $whr = array();
+                if(is_array($class_id))
+                    $whr[] =" class_sections.class_id IN (" . implode(",", $class_id)." ) " ;
+                else
+                    $whr[] =" class_sections.class_id = ". $this->db->escape($class_id);
+                if(!empty($section_id)){
+                    $whr[] .= " class_sections.section_id = " . $this->db->escape($section_id);
+                }else{
+                    $whr[] .= " class_sections.section_id IN ( SELECT section_id from class_sections WHERE class_id IN  (" . implode(",", $class_id)." ) )";
+                }
+                $whr[] = "  subject_groups.session_id=" . $this->db->escape($this->current_session) . " ".$subject_groupid_condition;
+                $sql .= " WHERE ".implode(" and ", $whr);
+                $sql .= " ORDER by subject_groups.id DESC";
                 $query = $this->db->query($sql);
                
                 return $query->result_array();

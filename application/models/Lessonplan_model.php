@@ -286,7 +286,7 @@ class Lessonplan_model extends MY_model {
  
     public function getsubject_group_class_sectionsId($class_id,$section_id,$subject_group_id){
    
-   $sql = "SELECT subject_groups.name, subject_group_class_sections.* from subject_group_class_sections INNER JOIN class_sections on class_sections.id=subject_group_class_sections.class_section_id INNER JOIN subject_groups on subject_groups.id=subject_group_class_sections.subject_group_id WHERE class_sections.class_id=" . $this->db->escape($class_id) . " and class_sections.section_id=" . $this->db->escape($section_id) . " and subject_groups.id=" . $this->db->escape($subject_group_id) ."and subject_groups.session_id=" . $this->db->escape($this->current_session) ." ORDER by subject_groups.id DESC";
+  $sql = "SELECT subject_groups.name, subject_group_class_sections.* from subject_group_class_sections INNER JOIN class_sections on class_sections.id=subject_group_class_sections.class_section_id INNER JOIN subject_groups on subject_groups.id=subject_group_class_sections.subject_group_id WHERE class_sections.class_id=" . $this->db->escape($class_id) . " and class_sections.section_id=" . $this->db->escape($section_id) . " and subject_groups.id=" . $this->db->escape($subject_group_id) ."and subject_groups.session_id=" . $this->db->escape($this->current_session) ." ORDER by subject_groups.id DESC";
                 $query = $this->db->query($sql);
                
                 return $query->row_array();

@@ -257,4 +257,28 @@ $this->subjectgroup_model->edit($class_array,$delete_sections, $add_sections, $d
         echo json_encode($data);
     }
 
+    public function getGroupsubjectsClassWise()
+    {
+
+        $subject_groups = $this->input->post('subject_group_id');
+        $data             = $this->subjectgroup_model->getGroupsubjectsClassWise($subject_groups);
+        $subjects = array();
+        if(!empty($data)){
+            foreach ($data as $sgs) {
+                // if(!array_key_exists($sgs['name'], $subject)){
+                    $subjects[$sgs->name][] = $sgs->id.'-'.$sgs->subject_id.'-'.$sgs->subject_group_id;
+                             
+            }
+            echo '<option value="">Select</option>';
+            if(!empty($subjects)){
+                foreach ($subjects as $name=>$sbj) {
+                    echo '<option value="'.implode(",", $sbj).'">'.$name.'</option>';
+                    // $sdata[implode(",", $sbj)] = $name;
+                }
+            }
+        }
+        // print_r($sdata);
+        // echo json_encode($data);
+    }
+
 }

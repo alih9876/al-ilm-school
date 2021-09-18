@@ -24,7 +24,7 @@
                            <div class="form-group">
                           
                                 <label><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
-                                <select autofocus="" id="searchclassid" name="class_id" onchange="getSectionByClass(this.value, 0, 'secid')"  class="form-control" >
+                                <select autofocus="" id="searchclassid" name="class_id[]" multiple class="select2 form-control" >
                                     <option value=""><?php echo $this->lang->line('select'); ?></option>
                                     <?php 
                                     foreach ($classlist as $class) {
@@ -41,9 +41,9 @@
                                 <input type="hidden" id="lesson_subjectid" name="lesson_subjectid"  >
                                 <span class="class_id_error text-danger"><?php echo form_error('class_id'); ?></span>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group" style="display: none;">
                                 <label><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
-                                <select  id="secid" name="section_id" class="form-control" >
+                                <select  id="secid" multiple name="section_id[]" class="form-control" >
                                     <option value=""><?php echo $this->lang->line('select'); ?></option>
                                 </select>
                                 <span class="section_id_error text-danger"></span>
@@ -51,7 +51,7 @@
                             
                             <div class="form-group">
                                 <label><?php echo $this->lang->line('subject') . " " . $this->lang->line('group') ?></label><small class="req"> *</small>
-                                <select  id="subject_group_id" name="subject_group_id" class="form-control" >
+                                <select  id="subject_group_id" multiple name="subject_group_id[]" class="form-control" >
                                     <option value=""><?php echo $this->lang->line('select'); ?></option>
                                 </select>
                                 <span class="section_id_error text-danger"></span>
@@ -134,7 +134,9 @@
                                         <td><?php echo $result_value['subname']; ?></td>
                                         <td><?php 
                                         foreach(($lessonname[$lesson_id]) as $rl_value){
-                                            echo $rl_value['name'].'<br>';
+                                            if(!empty($rl_value['l_num']))
+                                                    echo $rl_value['l_num'].'. ';
+                                                echo $rl_value['name'].'<br>';
                                         }; ?></td>
                                         <td class="mailbox-date pull-right no-print">
                                             <?php if($this->rbac->hasPrivilege('lesson','can_edit')){?>
@@ -182,6 +184,10 @@
 <script>
 $(document).ready(function (e) {
 
+    $(".select2").select2();
+    $("#secid").select2();
+    $("#subject_group_id").select2();
+
         getSectionByClass("<?php echo $class_id ?>", "<?php echo $section_id ?>", 'secid');
        
         getSubjectGroup("<?php echo $class_id ?>", "<?php echo $section_id ?>", "<?php echo $subject_group_id ?>", 'subject_group_id')
@@ -192,7 +198,7 @@ function getSectionByClass(class_id, section_id, select_control) {
         if (class_id != "") {
             $('#' + select_control).html("");
             var base_url = '<?php echo base_url() ?>';
-            var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+            var div_data = '';
             $.ajax({
                 type: "GET",
                 url: base_url + "sections/getByClass",
@@ -211,6 +217,7 @@ function getSectionByClass(class_id, section_id, select_control) {
                         div_data += "<option value=" + obj.section_id + " " + sel + ">" + obj.section + "</option>";
                     });
                     $('#' + select_control).html(div_data);
+                    $('#' + select_control+" option").prop('selected', true);
                 },
                 complete: function () {
                     $('#' + select_control).removeClass('dropdownloading');
@@ -218,20 +225,21 @@ function getSectionByClass(class_id, section_id, select_control) {
             });
         }
     }
- $(document).on('change', '#secid', function () {
+ $(document).on('change', '#searchclassid', function () {
         var class_id = $('#searchclassid').val();
-        var section_id = $(this).val();
-        getSubjectGroup(class_id, section_id, 0, 'subject_group_id');
+        // var section_id = $(this).val();
+        getSectionByClass(class_id, '', 'secid');
+        getSubjectGroup(class_id, '', 0, 'subject_group_id');
     });
   function getSubjectGroup(class_id, section_id, subjectgroup_id, subject_group_target) {
-        if (class_id != "" && section_id != "") {
+        if (class_id != ""/* && section_id != ""*/) {
 
-            var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+            var div_data = '';
 
             $.ajax({
                 type: 'POST',
                 url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
-                data: {'class_id': class_id, 'section_id': section_id},
+                data: {'class_id': class_id, 'section_id': ""},
                 dataType: 'JSON',
                 beforeSend: function () {
                     // setting a timeout
@@ -248,6 +256,9 @@ function getSectionByClass(class_id, section_id, select_control) {
                         div_data += "<option value=" + obj.subject_group_id + " " + sel + ">" + obj.name + "</option>";
                     });
                     $('#' + subject_group_target).html(div_data);
+                    $('#' + subject_group_target+" option").prop('selected', true);
+                    $('#' + subject_group_target).select2();
+                    $('#' + subject_group_target).trigger('change');
                 },
                 error: function (xhr) { // if error occured
                     alert("Error occured.please try again");
@@ -272,21 +283,21 @@ function getSectionByClass(class_id, section_id, select_control) {
     });
 
      function getsubjectBySubjectGroup(class_id, section_id, subject_group_id, subject_group_subject_id, subject_target) {
-        if (class_id != "" && section_id != "" && subject_group_id != "") {
+        if (class_id != ""/* && section_id != "" && subject_group_id != ""*/) {
 
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
-                data: {'subject_group_id': subject_group_id},
-                dataType: 'JSON',
+                url: base_url + 'admin/subjectgroup/getGroupsubjectsClassWise',
+                data: {'subject_group_id[]': subject_group_id},
+                /*dataType: 'JSON',*/
                 beforeSend: function () {
                     // setting a timeout
                     $('#' + subject_target).html("").addClass('dropdownloading');
                 },
                 success: function (data) {
-                    console.log(data);
+                    /*console.log(data);
                     $.each(data, function (i, obj)
                     {
                         var sel = "";
@@ -294,11 +305,11 @@ function getSectionByClass(class_id, section_id, select_control) {
                             sel = "selected";
                         }
                         div_data += "<option value=" + obj.id + " " + sel + ">" + obj.name + "</option>";
-                    });
-                    $('#' + subject_target).html(div_data);
+                    });*/
+                    $('#' + subject_target).html(data);
                 },
                 error: function (xhr) { // if error occured
-                    alert("Error occured.please try again");
+                    // alert("Error occured.please try again");
 
                 },
                 complete: function () {
@@ -312,7 +323,7 @@ add_lesson();
     function add_lesson(){ 
         var id=makeid(8);
     
-         $('#lesson_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("lesson").' '.$this->lang->line('name'); ?></label><small class="req"> *</small><br><input type="text" name="lessons[]" class="lessinput" /> <span  onclick="remove_lesson('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
+         $('#lesson_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("lesson").' '.$this->lang->line('name'); ?> & Number</label><small class="req"> *</small><br><input type="text"  placeholder="Less Name" name="lessons[]" class="lessinput" /><input type="text" name="l_nums[]" class="lessinput" placeholder="Less Number" style="maring-top:2px" /> <span  onclick="remove_lesson('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
 
         
     

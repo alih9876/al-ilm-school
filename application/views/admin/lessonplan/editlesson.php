@@ -72,7 +72,7 @@
                                 
                             </div>
 							<?php foreach($editlessonname as $editlessonname_value){ ?>
-                            <div class="form-group" id="<?php echo $editlessonname_value['id']; ?>"><label><?php echo $this->lang->line('lesson')." ".$this->lang->line('name'); ?></label><small class="req"> *</small><input type="text" name="lessons_<?php echo $editlessonname_value['id']; ?>" value="<?php echo $editlessonname_value['name']; ?>"  style="width:95%" />  <?php if($this->rbac->hasPrivilege('lesson','can_delete')){ 
+                            <div class="form-group" id="<?php echo $editlessonname_value['id']; ?>"><label><?php echo $this->lang->line('lesson')." ".$this->lang->line('name'); ?></label><small class="req"> *</small><input type="text" name="lessons_<?php echo $editlessonname_value['id']; ?>" value="<?php echo $editlessonname_value['name']; ?>"  style="width:95%" /><input type="text" name="lesson_nums_<?php echo $editlessonname_value['id']; ?>" value="<?php echo $editlessonname_value['l_num']; ?>"  style="width:95%" />  <?php if($this->rbac->hasPrivilege('lesson','can_delete')){ 
 ?><span  onclick="remove_lesson('<?php echo $editlessonname_value['id']; ?>')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span><?php } ?></div>
 							<?php } ?>
 							
@@ -322,7 +322,8 @@ function getSectionByClass(class_id, section_id, select_control) {
     function add_lesson(){ 
         var id=makeid(8);
    
-         $('#lesson_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("lesson").' '.$this->lang->line('name'); ?></label><small class="req"> *</small><br><input type="text" name="lessons[]" class="lessinput" /> <span  onclick="remove_lesson('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
+        $('#lesson_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("lesson").' '.$this->lang->line('name'); ?> & Number</label><small class="req"> *</small><br><input type="text"  placeholder="Less Name" name="lessons[]" class="lessinput" /><input type="text" name="l_nums[]" class="lessinput" placeholder="Less Number" style="maring-top:2px" /> <span  onclick="remove_lesson('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
+
 
     
 	}

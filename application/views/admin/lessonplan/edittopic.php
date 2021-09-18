@@ -72,7 +72,7 @@
                                 
                             </div>							
 							<?php foreach($edittopicname as $edittopicname_value){ ?>
-                            <div class="form-group" id="<?php echo $edittopicname_value['id']; ?>"><label><?php echo $this->lang->line("topic")." ".$this->lang->line('name'); ?></label><small class="req"> *</small><input type="text" name="topic_<?php echo $edittopicname_value['id']; ?>" value="<?php echo $edittopicname_value['name']; ?>" style="width:95%" /><?php if($this->rbac->hasPrivilege('topic','can_delete')){?><span  onclick="remove_topic('<?php echo $edittopicname_value['id']; ?>')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span> <?php } ?></div>				
+                            <div class="form-group" id="<?php echo $edittopicname_value['id']; ?>"><label><?php echo $this->lang->line("topic")." ".$this->lang->line('name'); ?></label><small class="req"> *</small><input type="text" name="topic_<?php echo $edittopicname_value['id']; ?>" value="<?php echo $edittopicname_value['name']; ?>" style="width:95%" /><input type="text" name="topic_num_<?php echo $edittopicname_value['id']; ?>" value="<?php echo $edittopicname_value['t_num']; ?>" style="width:95%" /><?php if($this->rbac->hasPrivilege('topic','can_delete')){?><span  onclick="remove_topic('<?php echo $edittopicname_value['id']; ?>')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span> <?php } ?></div>				
 							
 							<?php } ?>
 							
@@ -387,7 +387,8 @@ function getSectionByClass(class_id, section_id, select_control) {
     function add_topic(){
         
         var id=makeid(8);
-        $('#topic_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("topic")." ".$this->lang->line("name"); ?></label><small class="req"> *</small><input type="text" name="topic[]" style="width:95%" /><span  onclick="remove_topic('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
+        
+        $('#topic_result').append('<div class="form-group" id="'+id+'"><label><?php echo $this->lang->line("topic")." ".$this->lang->line('name'); ?> & Number</label><small class="req"> *</small><input type="text" name="topic[]" class="lessinput" placeholder="Topic Name" /><input type="text" name="t_nums[]" class="lessinput" placeholder="Topic Number" style="maring-top:2px" /><span  onclick="remove_topic('+id+')" class="section_id_error text-danger">&nbsp;<i class="fa fa-remove"></i></span></div>');
     }
 
     function remove_topic(id){

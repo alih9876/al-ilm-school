@@ -2411,15 +2411,19 @@ public function sync_attendance()
 
         $check_auth_client = $this->auth_model->check_auth_client();
         if ($check_auth_client == true) {
-                // print_r($_POST);
+                // print_r($_POST['attendance']);
             $response = array('status' => 200, 'message' => 'Authorized.');
             if ($response['status'] == 200) {
                 $ab = $this->input->post('attendance');
                     // print_r(json_decode($ab));
-                $attendances = $this->input->post('attendance');
-                $attendances = json_decode($attendances);
+                    // exit;
+                $attendances = $_POST['attendance'];//$this->input->post('attendance');
+                $attendances = explode(",", $attendances);
+                $count = 0;
+                // print_r($attendances);exit;
                 if(!empty($attendances))
                 {
+
                     foreach ($attendances as $att) {
                         $log = explode(";", $att);
                         $data = array();
@@ -2441,6 +2445,7 @@ public function sync_attendance()
                         }
                         if(!empty($data)){
                            $this->student_model->add_attendance($data);
+                           $count++;
                                  // echo 'added';
                        }
                    }
@@ -2448,7 +2453,7 @@ public function sync_attendance()
 
                     // $_POST = json_decode(file_get_contents("php://input"), true);
                     // $this->conference_model->updatehistory($insert_data);
-               $array = array('status' => 1, 'msg' => 'Success');
+               $array = array('status' => 1, 'msg' => 'Success', 'synced' => $count);
 
 
                     // json_output(200, array('status' => 200, 'message' => 'Good One.'));
