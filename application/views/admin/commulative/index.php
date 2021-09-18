@@ -134,7 +134,7 @@
                                 </div>
                                 <div class="col-sm-3 col-md-3">
                                     <div class="form-group">  
-                                        <label class="checkbox-inline"></label></br><input type="checkbox" name="single_entry" value="1" style="margin-top: 5px;margin-right: 2px;" <?php echo isset($_POST['single_entry'])? "checked" :"";  ?> > <?php echo "Single Entry Per Student"; ?>
+                                        <label class="checkbox-inline"></label></br><input type="checkbox" id="single_entry" name="single_entry" value="1" style="margin-top: 5px;margin-right: 2px;" <?php echo isset($_POST['single_entry'])? "checked" :"";  ?> > <?php echo "Single Entry Per Student"; ?>
                                     </div>  
                                 </div>
                                 <div class="col-md-12">
@@ -163,7 +163,7 @@
                     <div class="box-body">
                         <div class="download_label"><?php echo $this->lang->line('fees_type_list'); ?></div>
                         <div class="mailbox-messages table-responsive">
-                            <table class="table table-striped table-bordered table-hover example">
+                            <table class="table table-striped table-bordered table-hover examplee ajaxCommulativeData">
                                 <thead>
                                     <tr>
                                         <th><?php echo "id"; ?></th>
@@ -183,70 +183,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php
-                                    if($feetypeList){
-                                        $i=1;
-                                        foreach ($feetypeList as $feetype) {
-                                            //$a = json_decode($feetype['amount_detail']);
-                                            foreach($feetype as $record){
-                                            ?>
-                                            <tr>
-                                                <td class="mailbox-name">
-                                                <?php //echo $feetype->id . "/" . $record->inv_no; 
-                                                        echo $i;
-                                                ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                <a href="#" data-toggle="popover" class="detail_popover"><?php echo $record['firstname']." " .$record['lastname'] ?></a>
-                                                    <?php //echo $feetype->class; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['father_name']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['session']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['class']; ?>
-                                                    <!-- <?php //echo $feetype->receipt_no; ?> -->
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['section']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    N/A
-                                                </td>
-                                                <td class="mailbox-date">
-                                                    <?php echo $record['admission_date']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['type']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php 
-                                                    if($record['fee_finalize']==0){
-                                                        echo "<span class=\"label label-danger\">Not Finalized</span>";
-                                                    }else{
-                                                        echo "<span class=\"label label-success\">Finalized</span>";
-                                                    }
-                                                    ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['amount_discount']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['amount_fine']; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $record['amount']; ?>
-                                                </td>
-                                            </tr>
-                                            <?php
-                                            $i++;
-;                                            }
-                                        }
-                                    }
-                                    ?>
+                                   
 
                                 </tbody>
                             </table><!-- /.table -->
