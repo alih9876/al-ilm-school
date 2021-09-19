@@ -139,7 +139,7 @@ class Feefinalize extends Admin_Controller {
                 }
             }
         }
-
+        //print_r($fee_data); exit;
         $output = array("data" => $fee_data);
         echo json_encode($output);exit();
  
