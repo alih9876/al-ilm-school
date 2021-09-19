@@ -228,7 +228,7 @@ class Feetype_model extends MY_Model {
 
         return $return_array;
     }
-    public function getFeeByInvoice()
+    public function getFeeByInvoice($date_from="",$date_to="")
     {
         $this->db->select('`student_fees_deposite`.*,students.firstname,students.lastname,students.admission_no,student_session.class_id,classes.class,sections.section,student_session.section_id,student_session.student_id,`fee_groups`.`name`, `feetype`.`type`, `feetype`.`code`,student_fees_master.student_session_id')->from('student_fees_deposite');
         $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = student_fees_deposite.fee_groups_feetype_id');
@@ -241,21 +241,16 @@ class Feetype_model extends MY_Model {
 
         $this->db->join('sections', 'sections.id= student_session.section_id');
         $this->db->join('students', 'students.id=student_session.student_id');
-        if((isset($_POST['date_from']) && !empty($_POST['date_from'])) && (isset($_POST['date_to']) && !empty($_POST['date_to']))){
-            $first_date = date('Y-m-d', strtotime($_POST['date_from']));
-            $last_date  = date('Y-m-d', strtotime($_POST['date_to']));
+        if((isset($date_from) && !empty($date_from))){
+            $first_date = date('Y-m-d', strtotime($date_from));
+            //$last_date  = date('Y-m-d', strtotime($_POST['date_to']));
             $this->db->where('student_fees_deposite.created_at >=', $first_date);
+            //$this->db->where('student_fees_deposite.created_at <=', $last_date);
+        }
+        if((isset($date_to) && !empty($date_to))){
+            $last_date  = date('Y-m-d', strtotime($date_to));
             $this->db->where('student_fees_deposite.created_at <=', $last_date);
         }
-        if(isset($_POST['receipt_no_from']) && !empty($_POST['receipt_no_from'])){
-            $this->db->where('student_fees_deposite.receipt_no >=', $_POST['receipt_no_from']);
-        }
-        if(isset($_POST['receipt_no_to']) && !empty($_POST['receipt_no_to'])){
-            $this->db->where('student_fees_deposite.receipt_no <=', $_POST['receipt_no_to']);
-        }
-        // $this->db->where('student_fees_deposite.fee_finalize', 0);
-        
-        // $this->db->where('student_fees_deposite.receipt_no', 368);
         $q = $this->db->get();
         $result_value = $q->result();
         // echo "<pre>";

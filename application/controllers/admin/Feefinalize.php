@@ -15,9 +15,9 @@ class Feefinalize extends Admin_Controller {
         if (!$this->rbac->hasPrivilege('fees_type', 'can_view')) {
             access_denied();
         }
-       
-        $feegroup_result = $this->feetype_model->getFeeByInvoice();
-        $data['feetypeList'] = $feegroup_result;
+        $data=array();
+        // $feegroup_result = $this->feetype_model->getFeeByInvoice();
+        // $data['feetypeList'] = $feegroup_result;
         // print("<pre>".print_r($data,true)."<pre>"); exit;
         // echo "<pre>";
         //print_r($_POST); exit;
@@ -95,16 +95,52 @@ class Feefinalize extends Admin_Controller {
         foreach ($_POST["id_array"] as $receipt ){
             $receipt = explode(".", $receipt);
             $invoice_id        = $receipt[0];
-            $receipt_no        = $receipt[1];
-            if(empty($receipt_no)){
-                continue;
-            }
-            $feegroup_result = $this->feetype_model->update_fee_status_selected($invoice_id,$receipt_no );
+            $receipt_no        = $receipt[1];        
+            $feegroup_result = $this->feetype_model->update_fee_status($invoice_id,$receipt_no);
         }
     }
     // function update_all_json(){
     //     $feegroup_result = $this->feetype_model->update_all_json();
     // }
+    function ajaxFeeFinalize(){
+        $feegroup_result = $this->feetype_model->getFeeByInvoice($_GET['date_from'],$_GET['date_to']);
+        $data['feetypeList'] = $feegroup_result;
+        $fee_data = array();
+        if($data['feetypeList']){
+            foreach ($data['feetypeList'] as $feetype)
+            {
+                //$amount_details = json_decode($feetype->amount_detail);
+                // print_r($amount_detail); exit;
+                foreach(json_decode($feetype->amount_detail) as $amount_detail)
+                {
+                    //print_r($amount_detail); exitt
+                    $fee_finalize=0;
+                    $receipt_no = $feetype->id.".".$amount_detail->receipt_no;
+                    if(isset($_GET['finalize_status']) && $_GET['finalize_status']==1){ $fee_finalize=1; }
+                    if($amount_detail->fee_finalize==$fee_finalize)
+                    {  
+                        $fee_data[] = array(    $feetype->id."/".$amount_detail->receipt_no,
+                                                $feetype->firstname." " .$feetype->lastname,
+                                                $feetype->class,
+                                                $feetype->section,
+                                                $feetype->type,
+                                                (empty($amount_detail->receipt_no)?'N/A': $amount_detail->receipt_no),
+                                                $feetype->created_at,
+                                                substr($amount_detail->description, strpos($amount_detail->description, ":") + 1),
+                                                $amount_detail->amount_fine,
+                                                $amount_detail->amount_discount,
+                                                $amount_detail->amount,
+                                                ($amount_detail->fee_finalize==0?"<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),
+                                                ($amount_detail->fee_finalize==0?"<a data-placement=\"left\" href=\"#\" onclick=\"change_fee_status($receipt_no);\" class=\"btn btn-default btn-xs\"  data-toggle=\"tooltip\" title=\"Edit\"><i class=\"fa fa-pencil\"></i></a><input type=\"checkbox\" class=\"finalize-selected\" name=\"finalize\" value=\"$receipt_no\">":"<input type=\"checkbox\" class=\"finalize-selected disabled\" disabled=\"disabled\" checked=\"checked\" \">")
+                                            );
+                    }
+                }
+            }
+        }
+        $output = array("data" => $fee_data);
+        echo json_encode($output);exit();
+ 
+    }
 }
 
 ?>

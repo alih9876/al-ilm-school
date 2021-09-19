@@ -27,7 +27,7 @@
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
-                            <div class="col-sm-6 col-md-3">
+                            <!-- <div class="col-sm-6 col-md-3">
                                 <?php //print_r(isset($_POST['receipt_no'])?$_POST['receipt_no'] :""); exit; ?>
                                 <div class="form-group">
                                     <label>Receipt No. From</label>
@@ -42,27 +42,27 @@
                                     <input name="receipt_no_to" placeholder="" type="integer" value="<?php echo isset($_POST['receipt_no_to'])?$_POST['receipt_no_to'] :"";  ?>" class="form-control">
                                     <span class="text-danger"></span>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-sm-6 col-md-3">
                                 <div class="form-group">
                                     <label>Date From</label>
-                                    <input name="date_from" placeholder="" type="text" value="<?php echo isset($_POST['date_from'])?$_POST['date_from'] :"";  ?>" class="form-control date"  autocomplete="off">
+                                    <input name="date_from" id="date_from" placeholder="" type="text" value="<?php echo isset($_POST['date_from'])?$_POST['date_from'] :"";  ?>" class="form-control date"  autocomplete="off">
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="form-group">
                                     <label>Date To</label>
-                                    <input name="date_to" placeholder="" type="text" value="<?php echo isset($_POST['date_to'])?$_POST['date_to'] :"";  ?>" class="form-control date" >
+                                    <input name="date_to" id="date_to" placeholder="" type="text" value="<?php echo isset($_POST['date_to'])?$_POST['date_to'] :"";  ?>" class="form-control date" >
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
                                 <div class="form-group">
                                     <label>Finalize Status</label>
-                                    <select class="form-control" name="finalize_status" id="">
-                                    <option <?php echo $_POST['finalize_status']==2? "selected" :"";  ?> value="0">Not Finalized</option>
-                                    <option <?php echo $_POST['finalize_status']==1? "selected" :"";  ?> value="1">Finalized</option>
+                                    <select class="form-control" name="finalize_status" id="finalize_status">
+                                    <option <?php echo (isset($_POST['finalize_status']) && $_POST['finalize_status']==2? "selected" :"");  ?> value="0">Not Finalized</option>
+                                    <option <?php echo  (isset($_POST['finalize_status']) && $_POST['finalize_status']==1? "selected" :"");  ?> value="1">Finalized</option>
                                     </select>
                                     <span class="text-danger"></span>
                                 </div>
@@ -102,7 +102,7 @@
                     <div class="box-body">
                         <div class="download_label"><?php echo $this->lang->line('fees_type_list'); ?></div>
                         <div class="mailbox-messages table-responsive">
-                            <table class="table table-striped table-bordered table-hover example">
+                            <table class="table table-striped table-bordered table-hover ajaxFeeFinalize">
                                 <thead>
                                     <tr>
                                         <th><?php echo 'Receipt ID' ?></th>
@@ -121,85 +121,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php
-                                    if($feetypeList){
-                                        foreach ($feetypeList as $feetype) {
-                                            //$amount_details = json_decode($feetype->amount_detail);
-                                            // print_r($amount_detail); exit;
-                                            foreach(json_decode($feetype->amount_detail) as $amount_detail){
-                                                //print_r($amount_detail); exitt
-                                                $fee_finalize=0;
-                                                $receipt_no = $feetype->id.".".$amount_detail->receipt_no;
-                                                if(isset($_POST['finalize_status']) && $_POST['finalize_status']==1){ $fee_finalize=1; }
-                                                if($amount_detail->fee_finalize==$fee_finalize)
-                                                {
-                                            ?>
-                                            <tr>
-                                                <td class="mailbox-name">
-                                                    <?php echo $feetype->id."/".$amount_detail->receipt_no; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feetype->firstname." " .$feetype->lastname ?></a>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $feetype->class; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $feetype->section; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $feetype->type; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo (empty($amount_detail->receipt_no)?'N/A': $amount_detail->receipt_no); ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $feetype->created_at; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo substr($amount_detail->description, strpos($amount_detail->description, ":") + 1); ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $amount_detail->amount_fine; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $amount_detail->amount_discount; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php echo $amount_detail->amount; ?>
-                                                </td>
-                                                <td class="mailbox-name">
-                                                    <?php 
-                                                    if($amount_detail->fee_finalize==0){
-                                                        echo "<span class=\"label label-danger\">Not Finalized</span>";
-                                                    }else{
-                                                        echo "<span class=\"label label-success\">Finalized</span>";
-                                                    }
-                                                    ?>
-                                                </td>
-
-                                                <td class="mailbox-date pull-right">
-                                                    <?php
-                                                    if ($this->rbac->hasPrivilege('fees_type', 'can_edit')) {
-                                                        ?>
-                                                        <a data-placement="left" href="#" onclick="change_fee_status(<?php echo  $receipt_no; ?>);" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
-                                                            <i class="fa fa-pencil"></i>
-                                                        </a>
-                                                    <?php } ?>
-                                                    <?php
-                                                    if ($this->rbac->hasPrivilege('fees_type', 'can_delete')) {
-                                                        ?>
-                                                        <input type="checkbox" class="finalize-selected" name="finalize" value="<?php echo $receipt_no; ?>">
-                                                    <?php } ?>
-                                                </td>
-                                            </tr>
-                                            <?php
-                                        }
-                                        }
-                                        }
-                                    }
-                                    ?>
-
+                                   
                                 </tbody>
                             </table><!-- /.table -->
 
@@ -227,7 +149,7 @@
 	
 	
     function change_fee_status(id){
-        alert(id);
+        //alert(id);
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
         if(result){
             $.ajax({

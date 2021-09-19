@@ -110,7 +110,21 @@ $(document).ready(function () {
                   }
     
             },
-        } );
+        });
+        $('.ajaxFeeFinalize').DataTable({
+            "ajax": {
+
+                url : "http://localhost/wca/admin/Feefinalize/ajaxFeeFinalize",
+                type : 'GET',
+                dataType: "json",
+                data:{
+                    "finalize_status":$('#finalize_status').val(),
+                    "date_from":$('#date_from').val(),
+                    "date_to":$('#date_to').val()
+                  }
+    
+            },
+        });
     });
 
 
