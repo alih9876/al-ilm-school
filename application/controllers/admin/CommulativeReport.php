@@ -106,10 +106,11 @@ $this->load->view('layout/footer');
         foreach($a as $record)
         {
           $record = (array) $record;
-          $student[$feetype['admission_no']][] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$feetype['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$record['amount'],'amount_fine'=>$record['amount_fine'],'amount_discount'=>$record['amount_discount']);
+          $student[$feetype['admission_no']][] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$record['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$record['amount'],'amount_fine'=>$record['amount_fine'],'amount_discount'=>$record['amount_discount']);
           }
       }
     }
+   
     $student_data=array();
     if($student){
       $i=1;
@@ -117,11 +118,12 @@ $this->load->view('layout/footer');
           //$a = json_decode($feetype['amount_detail']);
           foreach($feetype as $record){
             $i;
-            $student_data[] =  array($i,$record['firstname']." ".$record['lastname'], $record['father_name'],$record['session'],$record['class'],"N/A",$record['section'],$record['admission_date'],$record['type'],$record['fee_finalize'],$record['amount_discount'],$record['amount_fine'],$record['amount']);
+            $student_data[] =  array($i,$record['firstname']." ".$record['lastname'], $record['father_name'],$record['session'],$record['class'],"N/A",$record['section'],$record['admission_date'],$record['type'],($record['fee_finalize']==0?"<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),$record['amount_discount'],$record['amount_fine'],$record['amount']);
             $i++;
           }
       }
     }
+   //print_r($student_data); exit;
   $output = array("data" => $student_data);
   echo json_encode($output);exit();
   }
