@@ -131,10 +131,11 @@ $this->load->view('layout/footer');
           //$a = json_decode($feetype['amount_detail']);
           foreach($feetype as $record){
             $i;
+
             if(!isset($record['fee_finalize']))
               $record['fee_finalize'] = 0;
             $student_data[] =  array($i,$record['firstname']." ".$record['lastname'], $record['father_name'],$record['session'],$record['class'],"N/A",$record['section'],$record['admission_date'],$record['type'],($record['fee_finalize']==0?"<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),$record['amount'],$record['amount_dip'],$record['balance']);
-            $i++;
+
           }
       }
     }
