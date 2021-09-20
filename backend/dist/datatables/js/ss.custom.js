@@ -98,11 +98,13 @@ $(document).ready(function () {
             ]
         ]
         //var fd = new FormData(document.getElementById('form1'));
-        var checked = $('#single_entry').is(":checked")
+        var checked = $('#single_entry').is(":checked");
+        // var base_url = '<?php echo base_url() ?>';
+        // alert(url_link);
         $('.ajaxCommulativeData').DataTable( {
             "ajax": {
 
-                url : "http://localhost/wca/admin/CommulativeReport/ajaxCommulativeData",
+                url : "CommulativeReport/ajaxCommulativeData",
                 type : 'GET',
                 dataType: "json",
                 data:{
@@ -114,7 +116,7 @@ $(document).ready(function () {
         $('.ajaxFeeFinalize').DataTable({
             "ajax": {
 
-                url : "http://localhost/wca/admin/Feefinalize/ajaxFeeFinalize",
+                url : "Feefinalize/ajaxFeeFinalize",
                 type : 'GET',
                 dataType: "json",
                 data:{
