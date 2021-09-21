@@ -218,8 +218,59 @@
 
 <script type="application/javascript">
 	
+<<<<<<< HEAD
 	$(document).ready( function () {
    
+=======
+	$(document).ready(function () {
+    //     function getSectionByClass(class_id, section_id) {
+    //     if (class_id != "" && section_id != "") {
+    //         $('#section_id').html("");
+    //         var base_url = '<?php echo base_url() ?>';
+    //         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+    //         $.ajax({
+    //             type: "GET",
+    //             url: base_url + "sections/getByClass",
+    //             data: {'class_id': class_id},
+    //             dataType: "json",
+    //             success: function (data) {
+    //                 $.each(data, function (i, obj)
+    //                 {
+    //                     var sel = "";
+    //                     if (section_id == obj.section_id) {
+    //                         sel = "selected";
+    //                     }
+    //                     div_data += "<option value=" + obj.section_id + " " + sel + ">" + obj.section + "</option>";
+    //                 });
+    //                 $('#section_id').append(div_data);
+    //             }
+    //         });
+    //     }
+    // }
+    //     var class_id = $('#class_id').val();
+    //     var section_id = '<?php echo set_value('section_id') ?>';
+    //     getSectionByClass(class_id, section_id);
+    //     $(document).on('change', '#class_id', function (e) {
+    //         $('#section_id').html("");
+    //         var class_id = $(this).val();
+    //         var base_url = '<?php echo base_url() ?>';
+    //         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
+    //         $.ajax({
+    //             type: "GET",
+    //             url: base_url + "sections/getByClass",
+    //             data: {'class_id': class_id},
+    //             dataType: "json",
+    //             success: function (data) {
+    //                 $.each(data, function (i, obj)
+    //                 {
+    //                     div_data += "<option value=" + obj.section_id + ">" + obj.section + "</option>";
+    //                 });
+    //                 $('#section_id').append(div_data);
+    //             }
+    //         });
+    //     });
+    // });
+>>>>>>> 38f5124 (filter and tooltip)
     function change_fee_status(id){
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
         if(result){
