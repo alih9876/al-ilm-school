@@ -267,6 +267,7 @@ $language_name = $language["short_code"];
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
                                                 <td class="text text-left"></td>
+                                                <td class="text text-left"></td>
                                                 <td class="text text-right"><?php 
                                                     echo (number_format($fee_discount, 2, '.', ''));
                                                     ?></td>
@@ -473,6 +474,7 @@ $language_name = $language["short_code"];
 
 
                                     <tr class="box box-solid total-bg">
+                                        <td align="left" ></td>
                                         <td align="left" ></td>
                                         <td align="left" ></td>
                                         <td align="left" ></td>
