@@ -200,6 +200,7 @@
                                         <th><?php echo "Fee Type"; ?></th>
                                         <th><?php echo "Status"; ?></th>
                                         <th><?php echo "Total"; ?></th>
+                                        <th><?php echo "Discount"; ?></th>
                                         <th><?php echo "Paid"; ?></th>
                                         <th><?php echo "Balance"; ?></th>
                                         
@@ -232,65 +233,9 @@
 </div><!-- /.content-wrapper -->
 
 <script type="application/javascript">
-	
-<<<<<<< HEAD
-<<<<<<< HEAD
-	$(document).ready( function () {
-   
-=======
-	$(document).ready(function () {
-    //     function getSectionByClass(class_id, section_id) {
-    //     if (class_id != "" && section_id != "") {
-    //         $('#section_id').html("");
-    //         var base_url = '<?php echo base_url() ?>';
-    //         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
-    //         $.ajax({
-    //             type: "GET",
-    //             url: base_url + "sections/getByClass",
-    //             data: {'class_id': class_id},
-    //             dataType: "json",
-    //             success: function (data) {
-    //                 $.each(data, function (i, obj)
-    //                 {
-    //                     var sel = "";
-    //                     if (section_id == obj.section_id) {
-    //                         sel = "selected";
-    //                     }
-    //                     div_data += "<option value=" + obj.section_id + " " + sel + ">" + obj.section + "</option>";
-    //                 });
-    //                 $('#section_id').append(div_data);
-    //             }
-    //         });
-    //     }
-    // }
-    //     var class_id = $('#class_id').val();
-    //     var section_id = '<?php echo set_value('section_id') ?>';
-    //     getSectionByClass(class_id, section_id);
-    //     $(document).on('change', '#class_id', function (e) {
-    //         $('#section_id').html("");
-    //         var class_id = $(this).val();
-    //         var base_url = '<?php echo base_url() ?>';
-    //         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
-    //         $.ajax({
-    //             type: "GET",
-    //             url: base_url + "sections/getByClass",
-    //             data: {'class_id': class_id},
-    //             dataType: "json",
-    //             success: function (data) {
-    //                 $.each(data, function (i, obj)
-    //                 {
-    //                     div_data += "<option value=" + obj.section_id + ">" + obj.section + "</option>";
-    //                 });
-    //                 $('#section_id').append(div_data);
-    //             }
-    //         });
-    //     });
-    // });
->>>>>>> 38f5124 (filter and tooltip)
-=======
-	$(document).ready( function () {
-   
->>>>>>> 54da2e5 (error fixed')
+    
+    $(document).ready(function () {
+
     function change_fee_status(id){
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
         if(result){
@@ -315,12 +260,7 @@
             });
         }
     }
-    });
- </script>
- <script type="application/javascript">
-	
-	
-    function finalize_selected(){
+function finalize_selected(){
     var result = confirm("<?php echo "Do you want to Finalize All Selected?"; ?> ");
     let array = [];
     $("input:checkbox[name=finalize]:checked").each(function(){
@@ -352,8 +292,6 @@
             });
         }
     }
- </script>
-<script type="text/javascript">
     $(document).ready(function () {
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy',]) ?>';
 
@@ -368,8 +306,6 @@
         });
 
     });
-</script>
-<script>
     $(document).ready(function () {
         $('.detail_popover').popover({
             placement: 'right',
@@ -381,4 +317,5 @@
             }
         });
     });
+});
 </script>
