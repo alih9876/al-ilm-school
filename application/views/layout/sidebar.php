@@ -231,7 +231,7 @@
 								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feereminder/setting'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees') . " " . $this->lang->line('reminder'); ?></a></li>
 								<?php
 							}
-							if($this->rbac->hasPrivilege('fees_carry_forward','can_view')){
+							if($this->rbac->hasPrivilege('fee_finalize','can_view')){
 								?>
 								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feefinalize'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo  "Finalize" . " " .  $this->lang->line('fees'); ?></a></li>
 								<?php
@@ -1166,7 +1166,7 @@
 										<?php echo $this->lang->line('audit') . " " . $this->lang->line('trail') . " " . $this->lang->line('report'); ?></a></li>
 								<?php
 							}
-							if ($this->rbac->hasPrivilege('human_resource', 'can_view')) {
+							if ($this->rbac->hasPrivilege('commulative_report', 'can_view')) {
 								?>
 								<li class="<?php echo set_Submenu('admin/CommulativeReport'); ?>"><a href="<?php echo base_url(); ?>admin/CommulativeReport"><i class="fa fa-angle-double-right"></i>
 										<?php echo "Commulative Report"; ?></a></li>
