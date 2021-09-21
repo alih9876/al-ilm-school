@@ -322,10 +322,6 @@ $language_name = $language["short_code"];
 
 
                                                             <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?></a>
-                                                        </td>
-                                                        <td class="text text-left">
-                                                           <?php 
-                                                            if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==0) {echo "<span class=\"label label-danger\">Not Finalized</span>"; }else if(isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==1){ echo "<span class=\"label label-success\">Finalized</span>";}else{echo ""; } ?></a>
                                                             <div class="fee_detail_popover" style="display: none">
                                                                 <?php
                                                                 if ($fee_deposits_value->description == "") {
@@ -339,6 +335,10 @@ $language_name = $language["short_code"];
                                                                 }
                                                                 ?>
                                                             </div>
+                                                        </td>
+                                                        <td class="text text-left">
+                                                           <?php 
+                                                            if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==0) {echo "<span class=\"label label-danger\">Not Finalized</span>"; }else if(isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==1){ echo "<span class=\"label label-success\">Finalized</span>";}else{echo ""; } ?></a>
                                                         </td>
                                                         <td class="text text-left">
                                                            <?php 

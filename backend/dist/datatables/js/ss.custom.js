@@ -79,43 +79,25 @@ $(document).ready(function () {
                 },
             ]
         });
-        var data = [
-            [
-                "Tiger Nixon",
-                "System Architect",
-                "Edinburgh",
-                "5421",
-                "2011/04/25",
-                "$3,120"
-            ],
-            [
-                "Garrett Winters",
-                "Director",
-                "Edinburgh",
-                "8422",
-                "2011/07/25",
-                "$5,300"
-            ]
-        ]
-        //var fd = new FormData(document.getElementById('form1'));
         var checked = $('#single_entry').is(":checked");
-        // var base_url = '<?php echo base_url() ?>';
-        // alert(url_link);
+
         $('.ajaxCommulativeData').DataTable( {
             "ajax": {
-
                 url : "CommulativeReport/ajaxCommulativeData",
                 type : 'GET',
                 dataType: "json",
                 data:{
-                    "single_entry":checked
+                    "single_entry":checked,
+                    "session_id":$('#session_id').val(),
+                    "class_id":$('#class_id').val(),
+                    "feetype_id":$('#feetype_id').val(),
+                    "section_id":$('#section_id').val(),
                   }
     
             },
         });
         $('.ajaxFeeFinalize').DataTable({
             "ajax": {
-
                 url : "Feefinalize/ajaxFeeFinalize",
                 type : 'GET',
                 dataType: "json",

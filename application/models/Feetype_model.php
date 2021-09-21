@@ -310,7 +310,7 @@ class Feetype_model extends MY_Model {
             }
     }
 
-    public function getFeeCommulative()
+    public function getFeeCommulative($session_id="",$class_id="",$feetype_id="",$section_id="")
     {
         $this->db->select('`student_fees_deposite`.*,sessions.session,students.firstname,students.lastname,students.father_name,students.admission_no,students.admission_date,student_session.class_id,classes.class,sections.section,student_session.section_id,student_session.student_id,`fee_groups`.`name`, `feetype`.`type`, `feetype`.`code`,student_fees_master.student_session_id')->from('student_fees_deposite');
         $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = student_fees_deposite.fee_groups_feetype_id');
@@ -324,6 +324,18 @@ class Feetype_model extends MY_Model {
         $this->db->join('sections', 'sections.id= student_session.section_id');
         $this->db->join('students', 'students.id=student_session.student_id');
         // $this->db->where('student_fees_deposite.fee_finalize', 0);
+        if($session_id!=""){
+            $this->db->where('sessions.id',$session_id);
+        }
+        if($class_id!=""){
+            $this->db->where('classes.id',$class_id);
+        }
+        if($feetype_id!=""){
+            $this->db->where('feetype.id',$feetype_id);
+        }
+        if($section_id!=""){
+            $this->db->where('sections.id',$section_id);
+        }
         
         // $this->db->where('student_fees_deposite.receipt_no', 368);
         $q = $this->db->get();
