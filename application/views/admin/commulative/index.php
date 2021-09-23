@@ -36,7 +36,22 @@
                                             <?php
                                             foreach ($sessionlist as $sessions) {
                                                 ?>
-                                                <option value="<?php echo $sessions['id'] ?>" <?php if (set_value('session_id') == $sessions['id']) echo "selected=selected" ?>><?php echo $sessions['session'] ?></option>
+                                                <option value="<?php echo $sessions['id'] ?>" 
+                                                <?php
+                                                    if(!empty(set_value('session_id'))){
+                                                        if(set_value('session_id') == $sessions['id'])
+                                                        { 
+                                                            echo "selected=selected"; 
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        if ($sessions['active'] != 0)
+                                                         {
+                                                            echo "selected=selected";
+                                                        }
+                                                    }
+                                                ?>><?php echo $sessions['session'] ?></option>
                                                 <?php
                                                 $count++;
                                             } 

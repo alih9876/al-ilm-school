@@ -119,19 +119,21 @@ class Feefinalize extends Admin_Controller {
                     if(isset($_GET['finalize_status']) && $_GET['finalize_status']==1){ $fee_finalize=1; }
                     if($amount_detail->fee_finalize==$fee_finalize)
                     {  
-                        $fee_data[] = array(    $feetype->id."/".$amount_detail->receipt_no,
+                        $fee_data[] = array(    
+                                                ($amount_detail->fee_finalize==0?"<input type=\"checkbox\" class=\"finalize-selected\" name=\"finalize\" value=\"$receipt_no\">":"<input type=\"checkbox\" class=\"finalize-selected disabled\" disabled=\"disabled\" checked=\"checked\" \">"),
+                                                $feetype->id."/".$amount_detail->receipt_no,
                                                 $feetype->firstname." " .$feetype->lastname,
                                                 $feetype->class,
                                                 $feetype->section,
                                                 $feetype->type,
                                                 (empty($amount_detail->receipt_no)?'N/A': $amount_detail->receipt_no),
-                                                $feetype->created_at,
+                                                date("d-m-Y H:i:s", strtotime($feetype->created_at)),
                                                 substr($amount_detail->description, strpos($amount_detail->description, ":") + 1),
                                                 $amount_detail->amount_fine,
                                                 $amount_detail->amount_discount,
                                                 $amount_detail->amount,
                                                 ($amount_detail->fee_finalize==0?"<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),
-                                                ($amount_detail->fee_finalize==0?"<a data-placement=\"left\" href=\"#\" onclick=\"change_fee_status($receipt_no);\" class=\"btn btn-default btn-xs\"  data-toggle=\"tooltip\" title=\"Edit\"><i class=\"fa fa-pencil\"></i></a><input type=\"checkbox\" class=\"finalize-selected\" name=\"finalize\" value=\"$receipt_no\">":"<input type=\"checkbox\" class=\"finalize-selected disabled\" disabled=\"disabled\" checked=\"checked\" \">")
+                                                ($amount_detail->fee_finalize==0?"<a data-placement=\"left\" href=\"#\" onclick=\"change_fee_status($receipt_no);\" class=\"btn btn-default btn-xs\"  data-toggle=\"tooltip\" title=\"Finalize Fee\"><i class=\"fa fa-check\"></i></a>":"<a data-placement=\"left\" href=\"#\" class=\"btn btn-default brn-success btn-xs\"  data-toggle=\"tooltip\" title=\"Fee Filnalized\"><i style=\"color: #66aa18 !important;\" class=\"fa fa-check\"></i></a>")
                                             );
                     }
                 }

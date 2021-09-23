@@ -105,6 +105,7 @@
                             <table class="table table-striped table-bordered table-hover ajaxFeeFinalize">
                                 <thead>
                                     <tr>
+                                        <th></th>
                                         <th><?php echo 'Receipt ID' ?></th>
                                         <th><?php echo $this->lang->line('name'); ?></th>
                                         <th><?php echo "Class"; ?></th>
