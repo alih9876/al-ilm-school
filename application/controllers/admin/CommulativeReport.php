@@ -75,19 +75,23 @@ $this->load->view('layout/footer');
 
   public function ajaxCommulativeData()
   {
+    ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
     //print_r($_GET); exit;
     $data['feetypeList'] = $this->feetype_model->getFeeCommulative($_GET['session_id'],$_GET['class_id'],$_GET['feetype_id'],$_GET['section_id']);
+    
     //$data['feetypeList'] = (array) $data['feetypeList'];
-    //print_r($data['feetypeList']); exit;
+    // print_r($data['feetypeList']); exit;
     $student_data=array();
     $student = array();
     if(!empty($data['feetypeList']))
     {
       if(isset($_GET['single_entry']) && $_GET['single_entry']=="true")
       {
+
         foreach ($data['feetypeList'] as $feetype)
         {
-          //print_r($feetype); exit;
           $a = json_decode($feetype['amount_detail']);
           
           foreach($a as $record)
@@ -103,6 +107,7 @@ $this->load->view('layout/footer');
           }
         }
       }else{
+
         foreach ($data['feetypeList'] as $feetype) 
         {
           $a = json_decode($feetype['amount_detail']);
@@ -110,23 +115,43 @@ $this->load->view('layout/footer');
           foreach($a as $record)
           {
             $record = (array) $record;
-            $student[$feetype['admission_no']][] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$record['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$record['amount'],'amount_fine'=>$record['amount_fine'],'amount_discount'=>$record['amount_discount']);
+            $darr = array( 
+              'firstname'=>$feetype['firstname'],
+              'lastname'=>$feetype['lastname'],
+              'father_name'=>$feetype['father_name'],
+              'session'=>$feetype['session'],
+              'class'=>$feetype['class'],
+              'section'=>$feetype['section'],
+              'admission_date'=>$feetype['admission_date'],
+              'type'=>$feetype['type'],
+              'amount'=>$record['amount'],
+              'amount_fine'=>$record['amount_fine'],
+              'amount_discount'=>$record['amount_discount']
+            );
+            if(isset($record['fee_finalize']))
+              $darr['fee_finalize'] = $record['fee_finalize'];
+            $student[$feetype['admission_no']][] = $darr;
+            
             }
         }
+
       }
     }
     if(!empty($student)){
+
       $i=1;
       foreach ($student as $feetype) {
           //$a = json_decode($feetype['amount_detail']);
           foreach($feetype as $record){
             $i;
-            $student_data[] =  array($i,$record['firstname']." ".$record['lastname'], $record['father_name'],$record['session'],$record['class'],"N/A",$record['section'],$record['admission_date'],$record['type'],($record['fee_finalize']==0?"<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),$record['amount_discount'],$record['amount_fine'],$record['amount']);
+            $darr =  array($i,$record['firstname']." ".$record['lastname'], $record['father_name'],$record['session'],$record['class'],"N/A",$record['section'],$record['admission_date'],$record['type'],(isset($record['fee_finalize']) && $record['fee_finalize']==0 ? "<span class=\"label label-danger\">Not Finalized</span>":"<span class=\"label label-success\">Finalized</span>"),$record['amount_discount'],$record['amount_fine'],$record['amount']);
+            $student_data[] =  $darr;
+           
             $i++;
           }
       }
     }
-   //print_r($student_data); exit;
+   // print_r($student_data); exit;
   $output = array("data" => $student_data);
   echo json_encode($output);exit();
   }
