@@ -234,6 +234,7 @@
 <script type="application/javascript">
 	
 <<<<<<< HEAD
+<<<<<<< HEAD
 	$(document).ready( function () {
    
 =======
@@ -286,6 +287,10 @@
     //     });
     // });
 >>>>>>> 38f5124 (filter and tooltip)
+=======
+	$(document).ready( function () {
+   
+>>>>>>> 54da2e5 (error fixed')
     function change_fee_status(id){
     var result = confirm("<?php echo "Do you want to Finalize Fee?"; ?> ");
         if(result){
