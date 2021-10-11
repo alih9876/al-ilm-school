@@ -30,17 +30,17 @@ class Feetype_model extends MY_Model {
      * @param $id
      */
     public function remove($id) {
-		$this->db->trans_start(); # Starting Transaction
+        $this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
         //=======================Code Start===========================
         $this->db->where('id', $id);
         $this->db->where('is_system', 0);
         $this->db->delete('feetype');
-		$message      = DELETE_RECORD_CONSTANT." On  fee type id ".$id;
+        $message      = DELETE_RECORD_CONSTANT." On  fee type id ".$id;
         $action       = "Delete";
         $record_id    = $id;
         $this->log($message, $record_id, $action);
-		//======================Code End==============================
+        //======================Code End==============================
         $this->db->trans_complete(); # Completing transaction
         /*Optional*/
         if ($this->db->trans_status() === false) {
@@ -59,51 +59,51 @@ class Feetype_model extends MY_Model {
      * @param $data
      */
     public function add($data) {
-		$this->db->trans_start(); # Starting Transaction
+        $this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
         //=======================Code Start===========================
         if (isset($data['id'])) {
             $this->db->where('id', $data['id']);
             $this->db->update('feetype', $data);
-			$message      = UPDATE_RECORD_CONSTANT." On  fee type id ".$data['id'];
-			$action       = "Update";
-			$record_id    = $data['id'];
-			$this->log($message, $record_id, $action);
-			//======================Code End==============================
+            $message      = UPDATE_RECORD_CONSTANT." On  fee type id ".$data['id'];
+            $action       = "Update";
+            $record_id    = $data['id'];
+            $this->log($message, $record_id, $action);
+            //======================Code End==============================
 
-			$this->db->trans_complete(); # Completing transaction
-			/*Optional*/
+            $this->db->trans_complete(); # Completing transaction
+            /*Optional*/
 
-			if ($this->db->trans_status() === false) {
-				# Something went wrong.
-				$this->db->trans_rollback();
-				return false;
+            if ($this->db->trans_status() === false) {
+                # Something went wrong.
+                $this->db->trans_rollback();
+                return false;
 
-			} else {
-				//return $return_value;
-			}
+            } else {
+                //return $return_value;
+            }
         } else {
             $this->db->insert('feetype', $data);
             $id=$this->db->insert_id();
-			$message      = INSERT_RECORD_CONSTANT." On  fee type id ".$id;
-			$action       = "Insert";
-			$record_id    = $id;
-			$this->log($message, $record_id, $action);
-			//echo $this->db->last_query();die;
-			//======================Code End==============================
+            $message      = INSERT_RECORD_CONSTANT." On  fee type id ".$id;
+            $action       = "Insert";
+            $record_id    = $id;
+            $this->log($message, $record_id, $action);
+            //echo $this->db->last_query();die;
+            //======================Code End==============================
 
-			$this->db->trans_complete(); # Completing transaction
-			/*Optional*/
+            $this->db->trans_complete(); # Completing transaction
+            /*Optional*/
 
-			if ($this->db->trans_status() === false) {
-				# Something went wrong.
-				$this->db->trans_rollback();
-				return false;
+            if ($this->db->trans_status() === false) {
+                # Something went wrong.
+                $this->db->trans_rollback();
+                return false;
 
-			} else {
-				//return $return_value;
-			}
-			return $id;;
+            } else {
+                //return $return_value;
+            }
+            return $id;;
         }
     }
 
