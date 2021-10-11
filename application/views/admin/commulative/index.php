@@ -199,9 +199,9 @@
                                         <th><?php echo "Admitted"; ?></th>
                                         <th><?php echo "Fee Type"; ?></th>
                                         <th><?php echo "Status"; ?></th>
-                                        <th><?php echo "Discount"; ?></th>
-                                        <th><?php echo "Fine"; ?></th>
-                                        <th><?php echo "Total Paid"; ?></th>
+                                        <th><?php echo "Total"; ?></th>
+                                        <th><?php echo "Paid"; ?></th>
+                                        <th><?php echo "Balance"; ?></th>
                                         
                                     </tr>
                                 </thead>
