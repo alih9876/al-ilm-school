@@ -266,8 +266,8 @@ function attendencereport() {
         $class = $this->input->post('class_id');
         $section = $this->input->post('section_id');
         $date = $this->input->post('date');
-        $student_list = $this->stuattendence_model->get();
-        $data['studentlist'] = $student_list;
+        // $resultlist = $this->stuattendence_model->searchAttendenceClassSection($class, $section, date('Y-m-d', $this->customlib->datetostrtotime($date)));
+        // $data['studentlist'] = $resultlist;
         $data['class_id'] = $class;
         $data['section_id'] = $section;
         $data['date'] = $date;
