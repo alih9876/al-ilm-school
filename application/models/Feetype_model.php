@@ -164,8 +164,8 @@ class Feetype_model extends MY_Model {
         $query        = $this->db->get();
         $result_value = $query->result();
 //   echo $this->db->last_query();die;
-        echo "<pre>";
-        print_r(count($result_value)); exit;
+        // echo "<pre>";
+        // print_r(count($result_value)); exit;
         $return_array = array();
         if (!empty($result_value)) {
              $st_date = strtotime($start_date);
@@ -312,47 +312,124 @@ class Feetype_model extends MY_Model {
 
     public function getFeeCommulative($session_id="",$class_id="",$feetype_id="",$section_id="")
     {
-        $this->db->select('`student_fees_deposite`.*,sessions.session,students.firstname,fee_groups_feetype.amount,students.lastname,students.father_name,students.admission_no,students.admission_date,student_session.class_id,classes.class,sections.section,student_session.section_id,student_session.student_id,`fee_groups`.`name`, `feetype`.`type`, `feetype`.`code`,student_fees_master.student_session_id')->from('student_fees_deposite');
-        $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = student_fees_deposite.fee_groups_feetype_id');
+        // $this->db->select('`student_fees_deposite`.*,sessions.session,students.firstname,fee_groups_feetype.amount,students.lastname,students.father_name,students.admission_no,students.admission_date,student_session.class_id,classes.class,sections.section,student_session.section_id,student_session.student_id,`fee_groups`.`name`, `feetype`.`type`, `feetype`.`code`,student_fees_master.student_session_id')->from('student_fees_deposite');
+        // $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = student_fees_deposite.fee_groups_feetype_id');
 
-        $this->db->join('fee_groups', 'fee_groups.id = fee_groups_feetype.fee_groups_id');
-        $this->db->join('feetype', 'feetype.id = fee_groups_feetype.feetype_id');
-        $this->db->join('student_fees_master', 'student_fees_master.id=student_fees_deposite.student_fees_master_id');
-        $this->db->join('student_session', 'student_session.id= student_fees_master.student_session_id');
-        $this->db->join('classes', 'classes.id= student_session.class_id');
-        $this->db->join('sessions', 'sessions.id= student_session.session_id');
-        $this->db->join('sections', 'sections.id= student_session.section_id');
-        $this->db->join('students', 'students.id=student_session.student_id');
-        // $this->db->where('student_fees_deposite.fee_finalize', 0);
+        // $this->db->join('fee_groups', 'fee_groups.id = fee_groups_feetype.fee_groups_id');
+        // $this->db->join('feetype', 'feetype.id = fee_groups_feetype.feetype_id');
+        // $this->db->join('student_fees_master', 'student_fees_master.id=student_fees_deposite.student_fees_master_id');
+        // $this->db->join('student_session', 'student_session.id= student_fees_master.student_session_id');
+        // $this->db->join('fee_session_groups', 'student_fees_master.fee_session_group_id=fee_session_groups.id');
+        // $this->db->join('classes', 'classes.id= student_session.class_id');
+        // $this->db->join('sessions', 'sessions.id= student_session.session_id');
+        // $this->db->join('sections', 'sections.id= student_session.section_id');
+        // $this->db->join('students', 'students.id=student_session.student_id');
+        // // $this->db->where('student_fees_deposite.fee_finalize', 0);
+        $where = "";
+        // if($session_id!="" || $class_id!="" || $section_id!=""){
+
+        // }
+        //     $this->db->where('sessions.id',$session_id);
+        // }
         if($session_id!=""){
-            $this->db->where('sessions.id',$session_id);
+            $where .= " AND `sessions`.id = " . $session_id . "";
         }
         if($class_id!=""){
-            $this->db->where('classes.id',$class_id);
+            $where .= " AND `classes`.id = " . $class_id . "";
         }
         if($feetype_id!=""){
-            $this->db->where('feetype.id',$feetype_id);
+            $where .= " AND `feetype`.id = " . $feetype_id . "";
         }
         if($section_id!=""){
-            $this->db->where('sections.id',$section_id);
+            $where .= " AND `sections`.id = " . $section_id . "";
         }
         
-        // $this->db->where('student_fees_deposite.receipt_no', 368);
-        $q = $this->db->get();
-        $result_value = $q->result_array();
-        // echo "<pre>";
-        // print_r($result_value); exit;
-        if ($q->num_rows() > 0) {
-            // $result = $q->row();
-            // $res    = json_decode($result->amount_detail);
-            // $a      = (array) $res;
-        //     echo "<pre>";
-        //print_r($result_value); exit;
-        return $result_value;
+        // // $this->db->where('student_fees_deposite.receipt_no', 368);
+        // $q = $this->db->get();
+        // $result_value = $q->result_array();
+        // // echo "<pre>";
+        // // print_r($result_value); exit;
+        // if ($q->num_rows() > 0) {
+        //     // $result = $q->row();
+        //     // $res    = json_decode($result->amount_detail);
+        //     // $a      = (array) $res;
+        // //     echo "<pre>";
+        // //print_r($result_value); exit;
+        // return $result_value;
+                
+        // }
+        // $sql= "SELECT `student_fees_master`.*,fee_groups.name,students.firstname,students.father_name
+        // FROM `student_fees_master` 
+        // INNER JOIN fee_session_groups on student_fees_master.fee_session_group_id=fee_session_groups.id 
+        // INNER JOIN students on student_fees_master.student_session_id=students.id
+        // INNER JOIN fee_groups on fee_groups.id=fee_session_groups.fee_groups_id
+        // INNER JOIN student_session on student_session.id=student_fees_master.student_session_id
+        // INNER JOIN sessions on sessions.id= student_session.session_id
+        // INNER JOIN sections on sections.id= student_session.section_id
+        // INNER JOIN classes on classes.id= student_session.section_id
+        // -- INNER JOIN students on students.id=student_session.student_id
+        // WHERE 1 = 1 
+        // AND  `sessions`.id = " . $session_id . "
+        // ORDER BY `student_fees_master`.`id`";
+        // $query  = $this->db->query($sql);
+        // $result = $query->result();
+        // // print_r($result); exit;  AND `feetype`.id = " . $feetype_id . "
+        // if (!empty($result)) {
+        //     foreach ($result as $result_key => $result_value) {
+               
+        //         $fee_session_group_id   = $result_value->fee_session_group_id;
+        //         $student_fees_master_id = $result_value->id;
+        //         $result_value->fees     = $this->getDueFeeByFeeSessionGroup($fee_session_group_id, $student_fees_master_id);
+
+        //         if ($result_value->is_system != 0) {
+        //             $result_value->fees[0]->amount = $result_value->amount;
+        //         }
+        //     }
+        // }
+     
+        //  print_r($result); exit;
+        //////
+        $sql = "SELECT student_fees_master.*,fee_groups_feetype.id as `fee_groups_feetype_id`,fee_groups_feetype.amount,fee_groups_feetype.due_date,fee_groups_feetype.fee_groups_id,fee_groups.name,
+        fee_groups_feetype.feetype_id,feetype.code,feetype.type,sessions.session,classes.class,sections.section,students.*, student_fees_deposite.fee_finalize, 
+         IFNULL(student_fees_deposite.id,0) as `student_fees_deposite_id`, IFNULL(student_fees_deposite.receipt_no,0) as `receipt_no`, IFNULL(student_fees_deposite.amount_detail,0) as `amount_detail` FROM `student_fees_master` 
+        INNER JOIN fee_session_groups on fee_session_groups.id = student_fees_master.fee_session_group_id 
+        INNER JOIN fee_groups_feetype on  fee_groups_feetype.fee_session_group_id = fee_session_groups.id  
+        INNER JOIN student_session on student_session.id= student_fees_master.student_session_id
+        INNER JOIN sessions on sessions.id= student_session.session_id
+        INNER JOIN classes on classes.id= student_session.class_id
+        INNER JOIN sections on sections.id= student_session.section_id
+        INNER JOIN fee_groups on fee_groups.id=fee_groups_feetype.fee_groups_id 
+        INNER JOIN feetype on feetype.id=fee_groups_feetype.feetype_id 
+        INNER JOIN students on students.id=student_fees_master.student_session_id
+        LEFT JOIN student_fees_deposite on student_fees_deposite.student_fees_master_id=student_fees_master.id and student_fees_deposite.fee_groups_feetype_id=fee_groups_feetype.id 
+        WHERE 1=1 ".  $where ."
+        order by  students.admission_no ASC,fee_groups_feetype.due_date ASC";
+        
+
+        $query = $this->db->query($sql);
+        $result = $query->result_array();
+        if (count($result) > 0) {
+ 
+                    return $result;
                 
         }
-
         return false;
+    }
+
+    public function getDueFeeByFeeSessionGroup($fee_session_groups_id, $student_fees_master_id)
+    {
+        $sql = "SELECT student_fees_master.*,fee_groups_feetype.id as `fee_groups_feetype_id`,fee_groups_feetype.amount,fee_groups_feetype.due_date,fee_groups_feetype.fee_groups_id,fee_groups.name,fee_groups_feetype.feetype_id,feetype.code,feetype.type,
+         IFNULL(student_fees_deposite.id,0) as `student_fees_deposite_id`, IFNULL(student_fees_deposite.receipt_no,0) as `receipt_no`, IFNULL(student_fees_deposite.amount_detail,0) as `amount_detail` FROM `student_fees_master` 
+        INNER JOIN fee_session_groups on fee_session_groups.id = student_fees_master.fee_session_group_id 
+        INNER JOIN fee_groups_feetype on  fee_groups_feetype.fee_session_group_id = fee_session_groups.id  
+        INNER JOIN fee_groups on fee_groups.id=fee_groups_feetype.fee_groups_id INNER JOIN feetype on feetype.id=fee_groups_feetype.feetype_id 
+        LEFT JOIN student_fees_deposite on student_fees_deposite.student_fees_master_id=student_fees_master.id and student_fees_deposite.fee_groups_feetype_id=fee_groups_feetype.id 
+        WHERE student_fees_master.fee_session_group_id =" . $fee_session_groups_id . 
+        " and student_fees_master.id=" . $student_fees_master_id . " 
+        order by fee_groups_feetype.due_date ASC";
+
+        $query = $this->db->query($sql);
+        return $query->result();
     }
 
     public function update_all_json()

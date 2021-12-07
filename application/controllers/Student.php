@@ -1612,6 +1612,51 @@ class Student extends Admin_Controller
         }
     }
 
+    public function student_addfee($id)
+    {
+        if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+            access_denied();
+        }
+                $data['sch_setting']     = $this->sch_setting_detail;
+               
+        $data['title'] = 'Student Detail';
+
+        $student         = $this->student_model->getByStudentSession($id);
+        $data['student'] = $student;
+
+        $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
+
+        $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
+
+        $data['student_discount_fee'] = $student_discount_fee;
+        $data['student_due_fee']      = $student_due_fee;
+        $category                     = $this->category_model->get();
+        $data['categorylist']         = $category;
+        $class_section                = $this->student_model->getClassSection($student["class_id"]);
+        $data["class_section"]        = $class_section;
+        $session                      = $this->setting_model->getCurrentSession();
+        $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        $data["studentlistbysection"] = $studentlistbysection;
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup();
+        $data['feemasterList'] = $feegroup_result;
+        $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudent($id);
+        $resultlist = array_column($resultlist, 'fee_session_group_id');
+        $resultlistinfo=array();
+        foreach($resultlistarray as $key => $value)
+        {
+            $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
+        }
+        // print_r($resultlistinfo);
+        // exit;
+        $data['student_session_id'] = $id;
+        $data['resultlist'] = $resultlist;
+        $data['resultlistinfo'] = $resultlistinfo;
+        // print_r($data['resultlist']); exit;
+        $this->load->view('layout/header', $data);
+        $this->load->view('studentfee/studentNewfee', $data);
+        $this->load->view('layout/footer', $data);
+    }
+
     public function getByClassAndSection()
     {
         $class      = $this->input->get('class_id');

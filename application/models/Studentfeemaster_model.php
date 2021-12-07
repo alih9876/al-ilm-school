@@ -66,6 +66,37 @@ class Studentfeemaster_model extends MY_Model
         $query = $this->db->query($sql);
         return $query->result_array();
     }
+    public function searchAssignFeeByStudent($id)
+    {
+        $sql = "SELECT IFNULL(`student_fees_master`.`id`, '0') as `student_fees_master_id`,`classes`.`id` AS `class_id`,`student_fees_master`.`fee_session_group_id`,`student_fees_master`.`amount`,"
+        . " `student_session`.`id` as `student_session_id`, `students`.`id`, "
+        . "`classes`.`class`, `sections`.`id` AS `section_id`, `sections`.`section`, "
+        . "`students`.`id`, `students`.`admission_no`, `students`.`roll_no`,"
+        . " `students`.`admission_date`, `students`.`firstname`, `students`.`lastname`,"
+        . " `students`.`image`, `students`.`mobileno`, `students`.`email`, `students`.`state`,"
+        . " `students`.`city`, `students`.`pincode`, `students`.`religion`, `students`.`dob`, "
+        . "`students`.`current_address`, `students`.`permanent_address`,"
+        . " IFNULL(students.category_id, 0) as `category_id`,"
+        . " IFNULL(categories.category, '') as `category`,"
+        . " `students`.`adhar_no`, `students`.`samagra_id`,"
+        . " `students`.`bank_account_no`, `students`.`bank_name`, `students`.`ifsc_code`,"
+        . " `students`.`guardian_name`, `students`.`guardian_relation`, `students`.`guardian_phone`,"
+        . " `students`.`guardian_address`, `students`.`is_active`, `students`.`created_at`,"
+        . " `students`.`updated_at`, `students`.`father_name`, `students`.`rte`,"
+        . " `students`.`gender` FROM `students` JOIN `student_session` "
+        . "ON `student_session`.`student_id` = `students`.`id` JOIN `classes` "
+        . "ON `student_session`.`class_id` = `classes`.`id` JOIN `sections` "
+        . "ON `sections`.`id` = `student_session`.`section_id` LEFT JOIN `categories` "
+        . "ON `students`.`category_id` = `categories`.`id` LEFT JOIN student_fees_master on"
+        . " student_fees_master.student_session_id=student_session.id"
+        . " WHERE `student_session`.`session_id` =  " . $this->current_session
+        . " and `students`.`id` = " . $id
+            . " and `students`.`is_active` =  'yes'";
+        $sql .= " ORDER BY `students`.`id`";
+
+        $query = $this->db->query($sql);
+        return $query->result_array();
+    }
 
     public function add($data) {
 
@@ -80,6 +111,25 @@ class Studentfeemaster_model extends MY_Model
             return $this->db->insert_id();
         }
     }
+
+    public function ifStudentFeeExist($fee_session_group_id,$student_session_id) {
+        // print_r($fee_session_group_id);
+        // print_r($student_session_id); exit;
+        $this->db->where('student_session_id', $student_session_id);
+        $this->db->where('fee_session_group_id', $fee_session_group_id);
+        $q = $this->db->get('student_fees_master');
+        // print_r($q); exit;
+        // $query = $this->db->query($q);
+        // $result = $query->result_array();
+        // return json_encode($result,true); exit;
+        // return $query->result_array();
+        if ($q->num_rows() > 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    
 
     public function addPreviousBal($student_data, $due_date)
     {
@@ -191,6 +241,28 @@ class Studentfeemaster_model extends MY_Model
 		$message      = DELETE_RECORD_CONSTANT." On  student fees master ".$fee_session_groups;
         $action       = "Delete";
         $record_id    = $fee_session_groups;
+        $this->log($message, $record_id, $action);
+		//======================Code End==============================
+        $this->db->trans_complete(); # Completing transaction
+        /*Optional*/
+        if ($this->db->trans_status() === false) {
+            # Something went wrong.
+            $this->db->trans_rollback();
+            return false;
+        } else {
+        //return $return_value;
+        }
+    }
+    public function deleteByStudentSession($student_session_id)
+    {
+		$this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        //=======================Code Start===========================
+        $this->db->where('student_session_id', $student_session_id);
+        $this->db->delete('student_fees_master');
+		$message      = DELETE_RECORD_CONSTANT." On  student fees master ".$student_session_id;
+        $action       = "Delete";
+        $record_id    = $student_session_id;
         $this->log($message, $record_id, $action);
 		//======================Code End==============================
         $this->db->trans_complete(); # Completing transaction

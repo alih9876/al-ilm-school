@@ -546,6 +546,7 @@ class Studentfee extends Admin_Controller
                 'amount_detail'          => $json_array,
                 'receipt_no'            => $this->input->post('receipt_no'),
             );
+            // echo json_encode($data);
 
             $send_to        = $this->input->post('guardian_phone');
             $email          = $this->input->post('guardian_email');
@@ -681,6 +682,7 @@ class Studentfee extends Admin_Controller
                         'student_session_id'   => $value,
                         'fee_session_group_id' => $fee_session_groups,
                     );
+                    // print_r($insert_array); exit;
                     $inserted_id = $this->studentfeemaster_model->add($insert_array);
 
                     $preserve_record[] = $inserted_id;
@@ -693,6 +695,83 @@ class Studentfee extends Admin_Controller
             $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
             echo json_encode($array);
         }
+    }
+
+    public function addfeegroup_student()
+    {
+        // print_r($_POST); exit;
+        $insert_array= array();
+       
+        foreach($_POST['selected'] as $key => $value){
+            // foreach($value as $key2 => $value2){
+            //     $insert_array[$key][$key2] = $value2;
+            // }
+            //print_r($value['student_session_id']); exit;
+            //print_r($this->studentfeemaster_model->ifStudentFeeExist($value['fee_session_group_id'],$value['student_session_id'])); exit;            
+            if($this->studentfeemaster_model->ifStudentFeeExist($value['fee_session_group_id'],$value['student_session_id']))
+            {
+               
+                // $this->studentfeemaster_model->deleteByStudentSession($_POST['student_session_id']);
+                $inserted_id = $this->studentfeemaster_model->add(array('fee_session_group_id'=>$value['fee_session_group_id'],'amount'=>$value['amount_discount'],'student_session_id'=>$value['student_session_id']));
+                // print_r($inserted_id); exit;
+                if($value['amount_discount']>0)
+                {
+                    $json_array               = array(
+                        'amount'          => 0,
+                        'date'            => date('Y-m-d'),
+                        'amount_discount' => $value['amount_discount'],
+                        'amount_fine'     => 0,
+                        'description'     => 'Discount on Fees Add' ,
+                        'payment_mode'    => 'Cash',
+                        'receipt_no'      => 1,
+                        'fee_finalize'    => 1,
+                    );
+                    $data = array(
+                        'student_fees_master_id' => $inserted_id,
+                        'fee_groups_feetype_id'  => $value['fee_session_group_id'],
+                        'amount_detail'          => $json_array,
+                        'receipt_no'            => 1,
+                    );
+                    $inserted_id    = $this->studentfeemaster_model->fee_deposit($data, 00000000000000 , '');
+                }
+            }
+        }
+        
+        //print_r($insert_array); exit;
+        // $insert_array = array(
+        //     'student_session_id'   => $value,
+        //     'fee_session_group_id' => $fee_session_groups,
+        // );
+
+        // $inserted_id = $this->studentfeemaster_model->add($insert_array);
+        // //print_r($_POST['selected']); exit;
+
+    
+        //     $student_session_id     = $this->input->post('student_session_id');
+        //     $fee_session_groups     = $this->input->post('fee_session_groups');
+        //     $student_sesssion_array = isset($student_session_id) ? $student_session_id : array();
+        //     $student_ids            = $this->input->post('student_ids');
+        //     $delete_student         = array_diff($student_ids, $student_sesssion_array);
+
+        //     $preserve_record = array();
+        //     if (!empty($student_sesssion_array)) {
+        //         foreach ($student_sesssion_array as $key => $value) {
+        //             $insert_array = array(
+        //                 'student_session_id'   => $value,
+        //                 'fee_session_group_id' => $fee_session_groups,
+        //             );
+        //             $inserted_id = $this->studentfeemaster_model->add($insert_array);
+
+        //             $preserve_record[] = $inserted_id;
+        //         }
+        //     }
+        //     if (!empty($delete_student)) {
+        //         $this->studentfeemaster_model->delete($fee_session_groups, $delete_student);
+        //     }
+
+            $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
+            echo json_encode($array);
+        
     }
 
     public function geBalanceFee()
