@@ -162,7 +162,7 @@ $language_name = $language["short_code"];
                             <div class="box box-primary">
                                 <div class="box-header ptbnull">
                                     <h3 class="box-title titlefix"><?php echo $this->lang->line('fees_master_list') . " : " . $this->setting_model->getCurrentSessionName(); ?></h3>
-                                    <button type="button" class="btn btn-sm btn-warning collectSelected pull-right"  id="collect_fees" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.." autocomplete="off"><i class="fa fa-money"></i> Collect Fee</button>
+                                    <button type="button" class="btn btn-sm btn-warning collectSelected pull-right"  id="collect_fees" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.." autocomplete="off"><i class="fa fa-money"></i> Assign Fee</button>
                                     <input type="hidden" id="student_session_id" name="student_session_id" id="" value="<?php echo $student_session_id; ?>">
                                 </div><!-- /.box-header -->
 
@@ -182,7 +182,7 @@ $language_name = $language["short_code"];
                                                     <th><?php echo $this->lang->line('fees_code'); ?></th>
 
                                                     <th class="text-right">Actual Fees</th>
-                                                    <th >Discount</th>
+                                                    <th >Fee</th>
                                                 </tr>
                                             </thead>
                                             <tbody>

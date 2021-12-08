@@ -1623,6 +1623,9 @@ class Student extends Admin_Controller
 
         $student         = $this->student_model->getByStudentSession($id);
         $data['student'] = $student;
+        $id = $student['id'];
+        /*var_dump($student);
+        exit;*/
 
         $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
 
@@ -1648,7 +1651,7 @@ class Student extends Admin_Controller
         }
         // print_r($resultlistinfo);
         // exit;
-        $data['student_session_id'] = $id;
+        $data['student_session_id'] = $student['student_session_id'];
         $data['resultlist'] = $resultlist;
         $data['resultlistinfo'] = $resultlistinfo;
         // print_r($data['resultlist']); exit;

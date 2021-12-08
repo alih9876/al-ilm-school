@@ -199,6 +199,7 @@ $language_name = $language["short_code"];
                                     $alot_fee_discount = 0;
 
                                     foreach ($student_due_fee as $key => $fee) {
+                                        print_r($fee->fees);continue;
 
                                         foreach ($fee->fees as $fee_key => $fee_value) {
                                             $fee_paid = 0;
