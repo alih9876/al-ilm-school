@@ -119,6 +119,8 @@ $this->load->view('layout/footer');
           foreach($a as $record)
           {
             $record = (array) $record;
+            if(!isset($record['fee_finalize']))
+                $record['fee_finalize'] = '';
             $student[$feetype['admission_no']][] = array('firstname'=>$feetype['firstname'],'lastname'=>$feetype['lastname'],'father_name'=>$feetype['father_name'],'session'=>$feetype['session'],'class'=>$feetype['class'],'section'=>$feetype['section'],'fee_finalize'=>$record['fee_finalize'],'admission_date'=>$feetype['admission_date'],'type'=>$feetype['type'],'amount'=>$total_amount,'amount_dip'=>($record['amount']+$record['amount_discount']),'balance'=>($total_amount-($record['amount']+$record['amount_discount'])));
             $total_amount = $total_amount - ($record['amount']+$record['amount_discount']);
           }

@@ -3859,3 +3859,10 @@ input[type=checkbox], input[type=radio] {
 
 .upload_app_logo{overflow: hidden;width: 100%;white-space: nowrap;text-overflow: ellipsis;}
 .task-single-inline-wrap p img{width: 100%; height: auto;}
+.list-user-img {
+    margin: 5px auto;
+    width: 60px;
+        padding: 1px;
+    border: 1px solid #d2d6de;
+}
+

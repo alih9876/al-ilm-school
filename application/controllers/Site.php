@@ -35,6 +35,16 @@ class Site extends Public_Controller {
         }
     }
 
+    function process_present_students(){
+        $sch_setting = $this->setting_model->getSchoolDetail();
+        $logs = $this->stuattendence_model->periodic_biometric_students($sch_setting->session_id);
+    }
+    function process_absent_students(){
+        $sch_setting = $this->setting_model->getSchoolDetail();
+        $logs = $this->stuattendence_model->process_absent_students($sch_setting->session_id);
+    }
+
+
     function login() {
 // print_r($_POST); exit;
 $app_name=$this->setting_model->get();

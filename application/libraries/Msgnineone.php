@@ -26,8 +26,6 @@ class Msgnineone
 
     public function sendSMS($to, $message)
     {
-        echo $message;
-        return;
         $postData = array(
             "sender"  => "SOCKET",
             'route'   => $this->route,
@@ -38,7 +36,7 @@ class Msgnineone
 
 $mykey = $this->authKey;
 $SMSurl = 'http://zitasms.com/api/premium.php?api='.$mykey.'&numbers='.$to.'&text='.urlencode($message);
-$SMSurl = 'http://gateway.wca.edu.pk/services/send.php?key=e2448105c9d3afcd237c2bd065668133d8e6fc08&number='.$to.'&message='.urlencode($message).'&devices=5|0';
+$SMSurl = 'http://gateway.wca.edu.pk/services/send.php?key=e2448105c9d3afcd237c2bd065668133d8e6fc08&number='.$to.'&message='.urlencode($message).'&devices=8|0';
 // exit;
 $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL,$SMSurl);
@@ -62,8 +60,6 @@ $response = curl_exec ($ch);
     }
     public function sendSMSWCA($to, $message)
     {
-        echo $message;
-        return;
         $postData = array(
             "sender"  => "SOCKET",
             'route'   => $this->route,
@@ -73,7 +69,7 @@ $response = curl_exec ($ch);
         );
 
         $mykey = $this->authKey;
-        $SMSurl = 'http://gateway.wca.edu.pk/services/send.php?key=e2448105c9d3afcd237c2bd065668133d8e6fc08&number='.$to.'&message='.urlencode($message).'&devices=5|0';
+        $SMSurl = 'http://gateway.wca.edu.pk/services/send.php?key=e2448105c9d3afcd237c2bd065668133d8e6fc08&number='.$to.'&message='.urlencode($message).'&devices=8|0';
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL,$SMSurl);
         curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);

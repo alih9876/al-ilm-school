@@ -235,7 +235,7 @@ class Webservice extends CI_Controller
 
                     if(!empty($custom_fields)){
                       foreach ($custom_fields as $custom_key => $custom_value) {
-                         
+
                           $custom_fields[$custom_key]= $student_result->{$custom_key};
                           
                       }
@@ -2431,33 +2431,51 @@ public function sync_attendance()
                             $biometric_id = $log[0];
                             $this->db->where('id', $biometric_id);
                             $bd = $this->db->get('biometric_master');
+                            // echo 'hello'.$biometric_id;
                             $bd = $bd->row();
-                            // print_r($bd);
-                            $utype = $bd->utype;
-                            $data['utype'] = $utype;
+                            if(empty($bd)){
+                                if($biometric_id <= 14559){
+                                    $this->db->where('biometric_id', $biometric_id);
+                                    $abd = $this->db->get('students');
+
+                                    $abd = $abd->row();
+                                    if(!empty($abd)){
+                                        $utype = 1;
+                                        $bd->user_id = $abd->id;
+                                        $data['utype'] = $utype;
+                                    }
+                                }
+                                
+                            }else{
+                                $utype = $bd->utype;
+                                $data['utype'] = $utype;
+                            }
+
+                            
                             if($utype == 1){
                                 $data['student_id'] = $bd->user_id;
                             }elseif($utype == 2){
                                 $data['staff_id'] = $bd->user_id;
                             }
+                            $data['raw_data'] = $att;
                             $data['log_time'] = $log[1];
                             $data['device'] = $log[2];
                         }
                         if(!empty($data)){
-                           $this->student_model->add_attendance($data);
-                           $count++;
+                         $this->student_model->add_attendance($data);
+                         $count++;
                                  // echo 'added';
-                       }
-                   }
-               }
+                     }
+                 }
+             }
 
                     // $_POST = json_decode(file_get_contents("php://input"), true);
                     // $this->conference_model->updatehistory($insert_data);
-               $array = array('status' => 1, 'msg' => 'Success', 'synced' => $count);
+             $array = array('status' => 1, 'msg' => 'Success', 'synced' => $count);
 
 
                     // json_output(200, array('status' => 200, 'message' => 'Good One.'));
-               json_output($response['status'], $array);
+             json_output($response['status'], $array);
                     // echo json_encode($array)
                     /*return $this->output
     ->set_status_header('200')

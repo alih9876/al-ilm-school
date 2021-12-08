@@ -357,13 +357,14 @@ class Mailsmsconf
                     
                     $myDateTime = DateTime::createFromFormat('m.d.Y', $date);
                     $mdt = $myDateTime->format('Y-m-d');
-                    $qr = "SELECT * FROM `student_attendences` WHERE `biometric_device_data` LIKE '%\"student_id\":\"".$student_result_v->id."%'  AND `attendence_type_id` = 1 AND `date` = '".$mdt."'";
+                    $qr = "SELECT * FROM `student_attendences` WHERE `biometric_device_data` LIKE '%\"student_id\":\"".$student_result_v->id."%'  AND `date` = '".$mdt."' AND (`attendence_type_id` = 1 OR `attendence_type_id` = 3)";
                     $gres = $this->CI->db->query($qr);
                     // var_dump($gres);exit;
                     $time = '';
                     if($gres->num_rows() > 0){
                         $tm = $gres->row();
                         $time = date('H:i:s', strtotime($tm->check_time));
+                        $atype = $tm->attendence_type_id;
                     }
                     else{
                         $npa[$student_result_v->id] = $student_result_v->firstname.' '.$student_result_v->lastname;
@@ -378,6 +379,7 @@ class Mailsmsconf
                     $detail = array(
                         'date'                => $myDateTime->format('d-m-Y'),
                         'time'                => $time,
+                        'atype'                => $atype,
                         'parent_app_key'      => $student_result_v->parent_app_key,
                         'firstname'           => $student_result_v->firstname,
                         'lastname'            => $student_result_v->lastname,

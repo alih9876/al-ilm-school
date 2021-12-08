@@ -99,6 +99,9 @@ Se
                         <a class="pull-right" href="<?php echo site_url('admin/stuattendence/process_logs_students') ?>">
                             <button class="btn btn-success">Process Students Logs</button>
                         </a>
+                        <a class="pull-right" href="#" data-target="#resetModal" data-toggle="modal">
+                            <button class="btn btn-warning">Reset Logs</button>
+                        </a>
                     </div>
                     </div>
                     <form id='form1' action="<?php echo site_url('admin/stuattendence/battendencereport') ?>"  method="post" accept-charset="utf-8">
@@ -233,6 +236,28 @@ Se
                 ?>
                 </section>
             </div>
+            <div class="modal fade" id="resetModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content ">
+            <div class="modal-header">
+                <h4 class="modal-title" id="defaultModalLabel">Reset Logs</h4>
+            </div>
+            <form class="" method="POST" action="<?php echo site_url('admin/stuattendence/reset_logs') ?>">
+            <div class="modal-body">                
+                    <div class="form-group">
+                        <label>Date</label>
+                            <input type="date" class="form-control" name="date" required>
+                    </div>
+                </form>
+            
+            <div class="modal-footer">
+                <button type="submit" class="btn-save btn btn-link waves-effect">Reset</button>
+                <button type="button" class="btn btn-link waves-effect" data-dismiss="modal">CLOSE</button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
             <script type="text/javascript">
                 $(document).ready(function () {
                     var section_id_post = '<?php echo $section_id; ?>';

@@ -261,6 +261,7 @@ class Student extends Admin_Controller
         $vehroute_result            = $this->vehroute_model->get();
         $data['vehroutelist']       = $vehroute_result;
         $custom_fields              = $this->customfield_model->getByBelong('students');
+        $data['shifts'] = $this->stuattendence_model->get_shifts();
 
         foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
             if ($custom_fields_value['validation']) {
@@ -368,6 +369,7 @@ class Student extends Admin_Controller
             $category_id       = $this->input->post('category_id');
             $religion          = $this->input->post('religion');
             $mobileno          = $this->input->post('mobileno');
+            $shift_id          = $this->input->post('shift_id');
             $email             = $this->input->post('email');
             $admission_date    = $this->input->post('admission_date');
             $height            = $this->input->post('height');
@@ -517,6 +519,19 @@ class Student extends Admin_Controller
                     $bi = $this->db->insert_id();
                     $this->db->where('id',$insert_id);
                     $this->db->update('students',['biometric_id'=>$bi]);
+                    if($shift_id > 0){
+                        $shift_insert = array(
+                            'shift_id' => $shift_id,
+                            'student_id' => $insert_id
+                        );
+                        $this->db->insert('student_shifts', $shift_insert);
+                    }
+
+                    
+
+
+                    
+                    
                 }
                 $this->student_model->add_student_session($data_new);
                 $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
@@ -834,22 +849,22 @@ class Student extends Admin_Controller
     }
 
     public function generate_bids(){
-    $student = $this->db->get('students');
-    $students = $student->result();
-    foreach ($students as $student) {
-        if(empty($student->biometric_id)){
-            $biometric_insert = array(
-                'utype' => 1,
-                'user_id' => $student->id
-            );
-            $bi = $this->db->insert('biometric_master', $biometric_insert);
-            $bi = $this->db->insert_id();
-            $this->db->where('id',$student->id);
-            $this->db->update('students',['biometric_id'=>$bi]);
+        $student = $this->db->get('students');
+        $students = $student->result();
+        foreach ($students as $student) {
+            if(empty($student->biometric_id)){
+                $biometric_insert = array(
+                    'utype' => 1,
+                    'user_id' => $student->id
+                );
+                $bi = $this->db->insert('biometric_master', $biometric_insert);
+                $bi = $this->db->insert_id();
+                $this->db->where('id',$student->id);
+                $this->db->update('students',['biometric_id'=>$bi]);
+            }
         }
-    }
 
-}
+    }
 
     public function handle_mother_upload()
     {
@@ -1155,9 +1170,12 @@ class Student extends Admin_Controller
         }
         $data['title']   = 'Edit Student';
         $data['id']      = $id;
+
         $student         = $this->student_model->get($id);
+
         $genderList      = $this->customlib->getGender();
         $data['student'] = $student;
+        // var_dump($student);exit;
 
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
         $data['genderList']      = $genderList;
@@ -1181,6 +1199,7 @@ class Student extends Admin_Controller
         $data['siblings_counts']    = count($siblings);
         $custom_fields              = $this->customfield_model->getByBelong('students');
         $data['sch_setting']        = $this->sch_setting_detail;
+        $data['shifts'] = $this->stuattendence_model->get_shifts();
 
         foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
             if ($custom_fields_value['validation']) {
@@ -1300,6 +1319,7 @@ class Student extends Admin_Controller
             }
 
             $house             = $this->input->post('house');
+            $shift_id             = $this->input->post('shift_id');
             $blood_group       = $this->input->post('blood_group');
             $measurement_date  = $this->input->post('measure_date');
             $roll_no           = $this->input->post('roll_no');
@@ -1478,6 +1498,18 @@ class Student extends Admin_Controller
                 $student_sibling = $this->student_model->add($update_student);
             } else {
 
+            }
+// echo $shift_id;exit;
+            if($shift_id > 0){
+                $this->db->where('student_id', $student_id);
+                $this->db->delete('student_shifts');
+                $shift_insert = array(
+                    'shift_id' => $shift_id,
+                    'student_id' => $student_id
+                );
+                // print_r($shift_insert);exit;
+                $a = $this->db->insert('student_shifts', $shift_insert);
+                // var_dump($a);exit;
             }
 
             $this->session->set_flashdata('msg', '<div student="alert alert-success text-left">' . $this->lang->line('update_message') . '</div>');

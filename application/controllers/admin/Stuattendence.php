@@ -70,8 +70,8 @@ class Stuattendence extends Admin_Controller {
         $class = $this->input->post('class_id');
         $section = $this->input->post('section_id');
         $date = $this->input->post('date');
-        $student_list = $this->stuattendence_model->get();
-        $data['studentlist'] = $student_list;
+        // $student_list = $this->stuattendence_model->get();
+        // $data['studentlist'] = $student_list;
         $data['class_id'] = $class;
         $data['section_id'] = $section;
         $data['date'] = $date;
@@ -458,9 +458,21 @@ function classattendencereport() {
         redirect('admin/stuattendence/battendencereport','refresh');
     }
 
+    
+
+
+    function reset_logs(){        
+        $date = $this->input->post('date');
+        // echo $date;exit;
+        $this->db->query("UPDATE biometric_logs SET posted= 0 WHERE cast(log_time as date) = '$date'");
+        $this->db->query("DELETE FROM student_attendences WHERE date = '$date'");
+        $this->db->query("DELETE FROM staff_attendance WHERE date = '$date'");
+        redirect('admin/stuattendence/battendencereport','refresh');
+    }
+
     function battendencereport() {
 
-        if (!$this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
+        if (!$this->rbac->hasPrivilege('general_setting', 'can_edit')) {
             access_denied();
         }
         
@@ -500,8 +512,8 @@ function classattendencereport() {
             $class = $this->input->post('class_id');
             $section = $this->input->post('section_id');
             $date = $this->input->post('date');
-            $student_list = $this->stuattendence_model->get();
-            $data['studentlist'] = $student_list;
+            // $student_list = $this->stuattendence_model->get(); 
+            // $data['studentlist'] = $student_list;
             $data['class_id'] = $class;
             $data['section_id'] = $section;
             $data['date'] = $date;

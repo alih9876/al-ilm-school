@@ -325,7 +325,9 @@
 								}
 								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
 									?>
+
 									<li class="<?php echo set_Submenu('stuattendence/battendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/battendencereport"><i class="fa fa-angle-double-right"></i> <?php echo 'Biometric Logs'/*$this->lang->line('attendance_by_date')*/; ?></a></li>
+
 									<li class="<?php echo set_Submenu('stuattendence/shifts'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/shifts"><i class="fa fa-angle-double-right"></i> <?php echo 'Shifts'/*$this->lang->line('attendance_by_date')*/; ?></a></li>
 									<?php
 								}

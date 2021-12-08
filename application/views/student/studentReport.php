@@ -124,6 +124,7 @@
                                 <tr>
                                     <th><?php echo $this->lang->line('section'); ?></th>
 									
+                                    <th>Image</th>
                                     <th><?php echo $this->lang->line('admission_no'); ?></th>
 									
                                     <th><?php echo $this->lang->line('student_name'); ?></th>
@@ -152,7 +153,23 @@
                                     foreach ($resultlist as $student) {        ?>
                                 <tr>
                                     <td><?php echo $student['section']; ?></td>
-									
+									<td>
+                                        <a id="download" href="<?php
+                        if (!empty($student['image'])) {
+                            echo base_url() . $student['image'];
+                        } else {
+                            echo base_url() . "uploads/student_images/no_image.png";
+                        }
+                        ?>" download="<?php echo $student['firstname'] . " " . $student['lastname'].' FN= '.$student['father_name']. ' C= ' . $student['class'] . "(" . $student['section'] . ")". ' - '. $student['admission_no'] .'.jpeg'?>">
+             <img class="profile-user-img list-user-img img-responsive" src="<?php
+                        if (!empty($student['image'])) {
+                            echo base_url() . $student['image'];
+                        } else {
+                            echo base_url() . "uploads/student_images/no_image.png";
+                        }
+                        ?>" alt="User profile picture"> 
+                        </a>                          
+                                    </td>
                                     <td><?php echo $student['admission_no']; ?></td>
 									
                                     <td>

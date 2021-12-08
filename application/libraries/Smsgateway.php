@@ -946,6 +946,9 @@ class Smsgateway
         foreach ($student_detail as $key => $value) {
             $template = str_replace('{{' . $key . '}}', $value, $template);
         }
+        if(isset($student_detail['atype']) && $student_detail['atype'] == 3){
+          $template = str_replace('present', 'present (Late) ', $template);  
+        }
         return $template;
 
     }

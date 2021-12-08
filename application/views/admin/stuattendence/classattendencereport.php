@@ -165,7 +165,7 @@
                                                 foreach ($attendencetypeslist as $key => $value) {
                                                  //   echo "<pre>";
                                                    // print_r($value);
-                                                    if (strip_tags($value["key_value"]) != "E") {
+                                                    if (strip_tags($value["key_value"]) != "E" && strip_tags($value["key_value"]) != "Out") {
                                                         ?>
                                                         <th colspan="" ><br/><span data-toggle="tooltip" title="<?php echo "Total " . $value["type"]; ?>"><?php echo strip_tags($value["key_value"]); ?>
 
@@ -255,6 +255,7 @@
                                                         <th><?php print_r($monthAttendance[$i][$student_value['student_session_id']]['absent']); ?></th>
                                                         <th><?php print_r($monthAttendance[$i][$student_value['student_session_id']]['holiday']); ?></th>
                                                        <th><?php print_r($monthAttendance[$i][$student_value['student_session_id']]['half_day']); ?></th>
+                                                       <!-- <th></th> -->
 
                                                         <?php
                                                         foreach ($attendence_array as $at_key => $at_value) {
