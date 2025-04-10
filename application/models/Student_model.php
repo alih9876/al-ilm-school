@@ -46,7 +46,7 @@ class Student_model extends MY_Model
         $this->db->join('student_session', 'student_session.student_id = students.id');
         $this->db->join('classes', 'student_session.class_id = classes.id');
         $this->db->join('sections', 'sections.id = student_session.section_id');
-        $this->db->join('categories', 'students.category_id = categories.id', 'left');
+        //$this->db->join('categories', 'students.category_id = categories.id', 'left');
         $this->db->join('users', 'users.user_id = students.id', 'left');
         $this->db->where('student_session.session_id', $this->current_session);
         $this->db->where('students.is_active', 'yes');
@@ -415,8 +415,8 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         $this->db->order_by('students.admission_no', 'asc');
 
         $query = $this->db->get();
-
-        return $query->result_array();
+        if($query)
+            return $query->result_array();
     }
 
     public function searchByClassSectionWithoutCurrent($class_id = null, $section_id = null, $student_id = null)
@@ -523,7 +523,8 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         $this->db->order_by('students.id');
         $query = $this->db->get();
        // echo $this->db->last_query();die;
-        return $query->result_array();
+       if($query)
+            return $query->result_array();
     }
 
     public function admission_report($searchterm, $carray = null, $condition = null)
