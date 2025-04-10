@@ -270,7 +270,7 @@ foreach($teachers_summaryvalue['summary_report'] as$summary_report_key=>$summary
         $('#syllabus_result').html('');
         $.ajax({
             type: "POST",
-            url: base_url + "admin/syllabus/get_subject_syllabus",
+            url: base_url + "wadmin/syllabus/get_subject_syllabus",
             data: {'id': id},           
             success: function (data) {
                 $('#syllabus_result').html(data);
@@ -358,7 +358,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
+                url: base_url + 'wadmin/subjectgroup/getGroupByClassandSection',
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -406,7 +406,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
+                url: base_url + 'wadmin/subjectgroup/getGroupsubjects',
                 data: {'subject_group_id': subject_group_id},
                 dataType: 'JSON',
                 beforeSend: function () {

@@ -191,7 +191,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
 
                                                     <td style="text-transform: capitalize;">
-                                                        <span data-toggle="popover" class="detail_popover" data-original-title="" title=""><a href="<?php echo base_url() ?>admin/staff/profile/<?php echo $value['staff_id']; ?>"><?php echo $value['name'] . " " . $value['surname']; ?></a></span>
+                                                        <span data-toggle="popover" class="detail_popover" data-original-title="" title=""><a href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $value['staff_id']; ?>"><?php echo $value['name'] . " " . $value['surname']; ?></a></span>
                                                         <div class="fee_detail_popover" style="display: none"><?php echo $this->lang->line('staff_id'); ?><?php echo ": " . $value['employee_id']; ?></div>
                                                     </td>
                                                     <td>

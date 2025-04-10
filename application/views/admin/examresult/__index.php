@@ -13,7 +13,7 @@
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examresult') ?>" method="post" class="form-horizontal">
+                        <form role="form" action="<?php echo site_url('wadmin/examresult') ?>" method="post" class="form-horizontal">
 
                             <?php echo $this->customlib->getCSRF(); ?>
 
@@ -87,7 +87,7 @@
 
                     </div>
                 </div>
-                <form method="post" action="<?php echo site_url('admin/examgroup/entrymarks') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/examgroup/entrymarks') ?>" id="assign_form">
 
 
                     <?php
@@ -916,7 +916,7 @@ function findExamPercentage($exams, $find_exam_percentage) {
 
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/examresult/getStudentByClassBatch",
+                url: baseurl + "wadmin/examresult/getStudentByClassBatch",
                 data: {'class_id': class_id, "section_id": section_id, "session_id": session_id},
                 dataType: "JSON",
                 beforeSend: function () {
@@ -1004,7 +1004,7 @@ function findExamPercentage($exams, $find_exam_percentage) {
 
     //         $.ajax({
     //             type: "POST",
-    //             url: baseurl + "admin/examresult/getStudentByClassBatch",
+    //             url: baseurl + "wadmin/examresult/getStudentByClassBatch",
     //             data: {'class_id': class_id, "batch_id": batch_id},
     //             dataType: "JSON",
     //             beforeSend: function () {
@@ -1039,7 +1039,7 @@ function findExamPercentage($exams, $find_exam_percentage) {
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/examresult/getExamGroupByStudent",
+                url: baseurl + "wadmin/examresult/getExamGroupByStudent",
                 data: {'student_id': student_id},
                 dataType: "JSON",
                 beforeSend: function () {

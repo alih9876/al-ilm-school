@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-md-12">
                 <!-- left column -->
-                <form id="form1" action="<?php echo site_url('admin/notification/setting') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                <form id="form1" action="<?php echo site_url('wadmin/notification/setting') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-commenting-o"></i> <?php echo $this->lang->line('notification_setting'); ?></h3>
@@ -109,7 +109,7 @@
 <div class="modal fade" id="templateModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="<?php echo site_url('admin/notification/savetemplate') ?>" method="post" id="templateForm">
+            <form action="<?php echo site_url('wadmin/notification/savetemplate') ?>" method="post" id="templateForm">
 
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
@@ -136,7 +136,7 @@
             $.ajax({
                 type: 'POST',
                 dataType: 'JSON',
-                url: baseurl+"admin/notification/gettemplate",
+                url: baseurl+"wadmin/notification/gettemplate",
                 data: {'id':id},
                 beforeSend: function() {
                 },

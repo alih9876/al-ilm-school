@@ -155,18 +155,52 @@ $language_name = $language["short_code"];
                                 <div style="background: #dadada; height: 1px; width: 100%; clear: both; margin-bottom: 10px;"></div>
                             </div>
                         </div>
+
+                      <?php  
+                      $TOTAL_BALANCE = 0;
+                      foreach ($student_due_fee as $key => $fee) {   
+                                      
+                                        foreach ($fee->fees as $fee_key => $fee_value) {
+                                            $fee_paid = 0;
+                                            $fee_discount = 0;
+                                            $fee_fine = 0;
+
+                                            if (!empty($fee_value->amount_detail)) {
+                                                $fee_deposits = json_decode(($fee_value->amount_detail));
+
+                                                foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
+                                                    $fee_paid = $fee_paid + $fee_deposits_value->amount;
+                                                    $fee_discount = $fee_discount + $fee_deposits_value->amount_discount;
+                                                    $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
+                                                }
+                                            }
+                                            $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
+                                            $TOTAL_BALANCE = $TOTAL_BALANCE + $feetype_balance; 
+                                        }}?>
+
                         <div class="row no-print">
                             <div class="col-md-12 mDMb10">
                                 <a href="#" class="btn btn-sm btn-info printSelected"><i class="fa fa-print"></i> <?php echo $this->lang->line('print_selected'); ?> </a>
 
                                 <button type="button" class="btn btn-sm btn-warning collectSelected" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.."><i class="fa fa-money"></i> <?php echo $this->lang->line('collect')." ".$this->lang->line('selected')?></button>
 
+                              <?php  if ($hasVouchers == 0  && $TOTAL_BALANCE > 0 && $this->rbac->hasPrivilege('student_instalment_plan', 'can_add')) {
+                                     
+                                          ?>
+                                <a href="<?php echo base_url(); ?>student/existing_student_addfee_with_voucher/<?php echo $studentSessionID ?>/<?php echo $studentID ?>/<?php echo  $TOTAL_BALANCE ?>"
+                                       class="btn btn-success btn-sm" data-toggle="tooltip"
+                                       title="Convert To Instalments" data-original-title="">
+                                        Convert To Instalments
+                                    </a>
+                                    <?php } ?>
                                 <span class="pull-right"><?php echo $this->lang->line('date'); ?>: <?php echo date($this->customlib->getSchoolDateFormat()); ?></span>
                             </div>
                         </div>
+                        <?php
+                if (isset($student_due_fee)) {  ?>
                         <div class="table-responsive">
                             <div class="download_label"><?php echo $this->lang->line('student_fees') . ": " . $student['firstname'] . " " . $student['lastname'] ?> </div>
-                            <table class="table table-striped table-bordered table-hover example table-fixed-header">
+                            <table class="table table-striped table-bordered table-hover example">
                                 <thead class="header">
                                     <tr>
                                         <th style="width: 10px"><input type="checkbox" id="select_all"/></th>
@@ -199,7 +233,7 @@ $language_name = $language["short_code"];
                                     $alot_fee_discount = 0;
 
                                     foreach ($student_due_fee as $key => $fee) {
-                                        print_r($fee->fees);continue;
+                                        // print_r($fee->fees);continue;
 
                                         foreach ($fee->fees as $fee_key => $fee_value) {
                                             $fee_paid = 0;
@@ -289,6 +323,7 @@ $language_name = $language["short_code"];
                                                 </td>
                                                 <td>
                                                     <div class="btn-group pull-right">
+                                                        
                                                         <button type="button" data-student_session_id="<?php echo $fee->student_session_id; ?>" data-student_fees_master_id="<?php echo $fee->id; ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id; ?>"
                                                                 data-group="<?php echo $fee_value->name; ?>"
                                                                 data-type="<?php echo $fee_value->code; ?>"
@@ -506,6 +541,8 @@ $language_name = $language["short_code"];
                             </table>
                         </div>
                     </div>
+                    <?php
+                }?>
                     <!-- /.box-body -->
                 </div>
 
@@ -1083,13 +1120,13 @@ $language_name = $language["short_code"];
 
 <script type="text/javascript">
     $(document).ready(function () {
-        $.extend($.fn.dataTable.defaults, {
-            searching: false,
-            ordering: false,
-            paging: false,
-            bSort: false,
-            info: false
-        });
+        // $.extend($.fn.dataTable.defaults, {
+        //     searching: false,
+        //     ordering: false,
+        //     paging: false,
+        //     bSort: false,
+        //     info: false
+        // });
     });
     $(document).ready(function () {
         $('.table-fixed-header').fixedHeader();

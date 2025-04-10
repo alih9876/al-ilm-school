@@ -6,6 +6,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         <h1>
             <i class="fa fa-money"></i> <?php echo $this->lang->line('fees_collection'); ?> </h1>
     </section>
+
     <!-- Main content -->
     <section class="content">
         <div class="row">
@@ -136,6 +137,22 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php echo $currency_symbol; ?> <?php echo $this->lang->line('collect_fees'); ?>
                                                     </a>
         <?php } ?>
+
+        <?php if ($this->rbac->hasPrivilege('fee_voucher', 'can_add')) { ?>
+                                                       
+                                                       <a  href="<?php echo base_url(); ?>studentfee/addvoucher/<?php echo $student['student_session_id'] ?>" class="btn btn-info btn-xs" data-toggle="tooltip" title="" data-original-title="">
+                                                       <?php echo $currency_symbol; ?> <?php echo "Collect Vouchers"; ?>
+                                                       </a>
+           <?php } ?>
+
+           
+        <?php if ($this->rbac->hasPrivilege('fee_voucher', 'can_view')) { ?>
+                                                       
+                                                       <a  href="<?php echo base_url(); ?>studentfee/student_fee_vouchers/<?php echo $student['student_session_id'] ?>" class="btn btn-info btn-xs" data-toggle="tooltip" title="" data-original-title="">
+                                                       <?php echo "Fee Vouchers"; ?>
+                                                       </a>
+           <?php } ?>
+
                                             </td>
 
                                         </tr>

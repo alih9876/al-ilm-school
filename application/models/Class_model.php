@@ -39,6 +39,9 @@ class Class_model extends MY_Model
         return $classlist;
     }
 
+    ////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
     public function get($id = null, $classteacher = null)
     {
 
@@ -47,7 +50,10 @@ class Class_model extends MY_Model
         $role_id = $userdata["role_id"];
         $carray  = array();
 
-        if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+        // print_r($userdata["role_id"]);
+        // exit;
+        if (!isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+          
             if ($userdata["class_teacher"] == 'yes') {
 
                 $classlist = $this->teacher_model->get_teacherrestricted_mode($userdata["id"]);
@@ -55,7 +61,7 @@ class Class_model extends MY_Model
             }
 
         } else {
-
+           
             $this->db->select()->from('classes');
             if ($id != null) {
                 $this->db->where('id', $id);
@@ -72,6 +78,9 @@ class Class_model extends MY_Model
 
         return $classlist;
     }
+    ////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////
 
     /**
      * This function will delete the record based on the id

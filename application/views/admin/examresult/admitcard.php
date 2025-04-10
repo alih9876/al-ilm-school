@@ -13,7 +13,7 @@
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examresult/admitcard') ?>" method="post" class="row">
+                        <form role="form" action="<?php echo site_url('wadmin/examresult/admitcard') ?>" method="post" class="row">
 
                             <?php echo $this->customlib->getCSRF(); ?>
 
@@ -131,7 +131,7 @@
 
                 if (isset($studentList)) {
                     ?>
-                    <form method="post" action="<?php echo base_url('admin/examresult/printCard') ?>" id="printCard">
+                    <form method="post" action="<?php echo base_url('wadmin/examresult/printCard') ?>" id="printCard">
 <input type="hidden" name="admitcard_template" value="<?php echo $admitcard_template;?>">
                         <div  class="" >
                            <div class="box-header ptbnull"></div> 
@@ -256,7 +256,7 @@
 
     //         $.ajax({
     //             type: "POST",
-    //             url: baseurl + "admin/examgroup/getExamGroupByClassSection",
+    //             url: baseurl + "wadmin/examgroup/getExamGroupByClassSection",
     //             data: {'class_id': class_id, "section_id": section_id, "session_id": session_id},
     //             dataType: "JSON",
     //             beforeSend: function () {
@@ -326,7 +326,7 @@
 
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/examgroup/getExamByExamgroup",
+                url: base_url + "wadmin/examgroup/getExamByExamgroup",
                 data: {'exam_group_id': exam_group_id},
                 dataType: "json",
                 beforeSend: function () {
@@ -372,6 +372,7 @@
             },
             success: function (response)
             {
+              
       Popup(response.page);
                 // $('.rrrrrr').html(response.page);
 
@@ -403,6 +404,7 @@ $(document).on('click','#select_all', function(){
     function Popup(data)
     {
 
+     
         var frame1 = $('<iframe />');
         frame1[0].name = "frame1";
 
@@ -421,13 +423,16 @@ $(document).on('click','#select_all', function(){
         frameDoc.document.write('</body>');
         frameDoc.document.write('</html>');
         frameDoc.document.close();
-        setTimeout(function () {
-            window.frames["frame1"].focus();
+    
+        window.frames["frame1"].focus();
             window.frames["frame1"].print();
             frame1.remove();
+            
+        setTimeout(function () {
+       
         }, 500);
 
-
+        // alert("1234")
         return true;
     }
 </script>

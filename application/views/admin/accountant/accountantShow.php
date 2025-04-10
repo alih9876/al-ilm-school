@@ -52,7 +52,7 @@
         var teacher_name = '<?php echo $accountant["name"] ?>';
         $.ajax({
             type: "post",
-            url: base_url + "admin/accountant/getlogindetail",
+            url: base_url + "wadmin/accountant/getlogindetail",
             data: {'accountant_id': accountant_id},
             dataType: "json",
             success: function (response) {

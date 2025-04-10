@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-md-12">
                 <!-- left column -->
-                <form id="form1" action="<?php echo site_url('admin/feereminder/setting') ?>"  id="feereminder" name="feereminder" method="post" accept-charset="utf-8">
+                <form id="form1" action="<?php echo site_url('wadmin/feereminder/setting') ?>"  id="feereminder" name="feereminder" method="post" accept-charset="utf-8">
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"> <?php echo $this->lang->line('fees')." ".$this->lang->line('reminder'); ?></h3>

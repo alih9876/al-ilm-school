@@ -76,7 +76,9 @@
                                     <thead>
                                         <tr>
                                             <th><?php echo $this->lang->line('subject') ?></th>
+                                        
                                             <th><?php echo $this->lang->line('question') ?></th>
+                                            <th><?php echo "Question Type" ?></th>
                                             <th><?php echo $this->lang->line('answer') ?></th>
 
                                             <th class="pull-right no-print"><?php echo $this->lang->line('action'); ?></th>
@@ -89,15 +91,20 @@
                                             ?>
                                             <tr>
                                                 <td class="mailbox-name"> <?php echo $subject_value->name; ?></td>
+                                            
                                                 <td class="mailbox-name"> <?php echo readmorelink($subject_value->question); ?></td>
+                                                <td class="mailbox-name"> <?php echo $subject_value->question_type; ?></td>
+                                            
                                                 <td class="mailbox-name"> <?php echo findOption($questionOpt, $subject_value->correct); ?></td>
+                                            
+
                                                 <td class="pull-right">
                                                     <?php if ($this->rbac->hasPrivilege('question_bank', 'can_edit')) {?>
                                                         <button type="button" data-placement="left" class="btn btn-default btn-xs question-btn-edit" data-toggle="tooltip" id="load" data-recordid="<?php echo $subject_value->id; ?>" title="<?php echo $this->lang->line('edit'); ?>" ><i class="fa fa-pencil"></i></button>
                                                     <?php }
                                                     if ($this->rbac->hasPrivilege('question_bank', 'can_delete')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/question/delete/<?php echo $subject_value->id; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/question/delete/<?php echo $subject_value->id; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php }?>
@@ -144,7 +151,7 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title"><?php echo $this->lang->line('question') ?></h4>
                 </div>
-                <form action="<?php echo site_url('admin/question/add'); ?>" method="POST" id="formsubject">
+                <form action="<?php echo site_url('wadmin/question/add'); ?>" method="POST" id="formsubject">
                     <div class="modal-body">
                         <input type="hidden" name="recordid" value="0">
                         <input type="hidden" name="subject" value="0" id="subject">
@@ -183,6 +190,19 @@
                             </select>
                             <span class="text text-danger subject_id_error"></span>
                         </div>
+
+                        <div class="form-group">
+                            <label for="subject_id"><?php echo "Question Type" ?></label><small class="req"> *</small>
+
+                            <select class="form-control" name="question_type" id="question_type">
+                                <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                <option selected value="<?php echo "MCQs"; ?>"><?php echo "MCQs Type"; ?></option>
+                                <option value="<?php echo "Short"; ?>"><?php echo "Short Type"; ?></option>
+                                <option value="<?php echo "Long"; ?>"><?php echo "Long Type"; ?></option>
+                            </select>
+                            <span class="text text-danger question_type_error"></span>
+                        </div>
+
                         <div id="editorContainer"  style="display: none">
                             <div id="toolbarLocation"></div>
                             <div id="example" class="wrs_div_box" contenteditable="true" tabindex="0" spellcheck="false" role="textbox" aria-label="Rich Text Editor, example" title="Rich Text Editor, example">
@@ -202,6 +222,7 @@
                             <textarea class="form-control ckeditor" id="question_textbox" name="question"></textarea>
                             <span class="text text-danger question_error"></span>
                         </div>
+                        <div id="MCQsDiv">
                         <?php
                         foreach ($questionOpt as $question_opt_key => $question_opt_value) {
                             ?>
@@ -231,7 +252,7 @@
                             </select>
                             <span class="text text-danger correct_error"></span>
                         </div>
-
+                </div>
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Saving..."><?php echo $this->lang->line('save') ?></button>
@@ -288,6 +309,20 @@
 <script type="text/javascript" src="<?php echo base_url() ?>backend/math/js/prism.js"></script>
 <script type="text/javascript">
     $(document).ready(function () {
+      
+        $(document).on('change', '#question_type', function () {
+            var type = $(this).val();
+            if(type === 'MCQs'){
+                $('#MCQsDiv').css('display','block');
+            }
+            else{
+                $('#MCQsDiv').css('display','none');
+            }
+       
+
+        });
+
+
         $('#myModal').modal({
             backdrop: 'static',
             keyboard: false,
@@ -316,7 +351,7 @@
             console.log('clicked');
             $.ajax({
                 type: 'POST',
-                url: baseurl + "admin/question/sync_questions/"+$('#sync_subject').val(),
+                url: baseurl + "wadmin/question/sync_questions/"+$('#sync_subject').val(),
                 dataType: 'JSON',
                 beforeSend: function () {
                     $this.button('loading');
@@ -338,26 +373,38 @@
             $('input[name=recordid]').val(recordid);
             $.ajax({
                 type: 'POST',
-                url: baseurl + "admin/question/getQuestionByID",
+                url: baseurl + "wadmin/question/getQuestionByID",
                 data: {'recordid': recordid},
                 dataType: 'JSON',
                 beforeSend: function () {
                     $this.button('loading');
                 },
                 success: function (data) {
-
+               
                     if (data.status) {
                         $('select[name=subject_id]').val(data.result.subject_id);
                         $('#edit_chapter').val(data.result.chapter_id);
                         $('#subject_id').trigger('change');
                         
                         $('select[name=correct]').val(data.result.correct);
+                        $('select[name=question_type]').val(data.result.question_type);
                         CKEDITOR.instances['question_textbox'].setData(data.result.question);
                         CKEDITOR.instances['opt_a_textbox'].setData(data.result.opt_a);
                         CKEDITOR.instances['opt_b_textbox'].setData(data.result.opt_b);
                         CKEDITOR.instances['opt_c_textbox'].setData(data.result.opt_c);
                         CKEDITOR.instances['opt_d_textbox'].setData(data.result.opt_d);
                         CKEDITOR.instances['opt_e_textbox'].setData(data.result.opt_e);
+                  
+                        var questiontype =    $('select[name=question_type]').val();
+                        // alert(questiontype)
+        if(questiontype === 'MCQs'){
+                $('#MCQsDiv').css('display','block');
+            }
+            else{
+                $('#MCQsDiv').css('display','none');
+            }
+
+
                         $('#myModal').modal('show');
                         
                         /* Update Editor for Mathtype*/
@@ -449,7 +496,7 @@
     function getImages(page,query=""){
        $.ajax({
         type: "POST",
-        url: baseurl+'admin/question/getimages',
+        url: baseurl+'wadmin/question/getimages',
         data:{page:page, query:query},
             dataType: "JSON", // serializes the form's elements.
             beforeSend: function () {
@@ -560,7 +607,7 @@ $(document).on('change', '#subject_id', function(){
     $("#chapter_div").hide();
     $.ajax({
         type: 'GET',
-        url: baseurl + "admin/question/get_chapters/"+subject,
+        url: baseurl + "wadmin/question/get_chapters/"+subject,
         dataType: 'JSON',
         beforeSend: function () {
 

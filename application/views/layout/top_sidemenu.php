@@ -4,8 +4,6 @@
         ?>
         <li class="removehover">
             <a data-toggle="modal" data-target="#sessionModal"><span><?php echo $this->lang->line('current_session') . ": " . $this->setting_model->getCurrentSessionName(); ?></span><i class="fa fa-pencil pull-right"></i></a>
-
-
         </li>
     <?php } ?>
    
@@ -26,79 +24,79 @@
 
             <?php } if ($this->rbac->hasPrivilege('income', 'can_add')) { ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/income"> &nbsp;<i class="fa fa-usd"></i> <?php echo $this->lang->line('add_income'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/income"> &nbsp;<i class="fa fa-usd"></i> <?php echo $this->lang->line('add_income'); ?></a></li>
             <?php } ?>
             <?php if ($this->rbac->hasPrivilege('expense', 'can_view')) { ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/expense"><i class="fa fa-credit-card"></i><?php echo $this->lang->line('add_expense'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/expense"><i class="fa fa-credit-card"></i><?php echo $this->lang->line('add_expense'); ?></a></li>
 
             <?php } if ($this->rbac->hasPrivilege('student_attendance', 'can_view')) { ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/stuattendence"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('student_attendance'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/stuattendence"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('student_attendance'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('staff_attendance', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/staffattendance"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('staff_attendance'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/staffattendance"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('staff_attendance'); ?></a></li>
 
             <?php } if ($this->rbac->hasPrivilege('staff', 'can_view')) { ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/staff"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('staff_directory'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/staff"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('staff_directory'); ?></a></li>
 
             <?php
             }
             if ($this->rbac->hasPrivilege('exam', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/examgroup"><i class="fa fa-map-o"></i><?php echo $this->lang->line('exam')." ".$this->lang->line('group'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/examgroup"><i class="fa fa-map-o"></i><?php echo $this->lang->line('exam')." ".$this->lang->line('group'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('exam_schedule', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/examresult"><i class="fa fa-columns"></i><?php echo $this->lang->line('exam')." ".$this->lang->line('result'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/examresult"><i class="fa fa-columns"></i><?php echo $this->lang->line('exam')." ".$this->lang->line('result'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('class_timetable', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/timetable/create"><i class="fa fa-calendar-times-o"></i><?php echo $this->lang->line('class_timetable'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/timetable/create"><i class="fa fa-calendar-times-o"></i><?php echo $this->lang->line('class_timetable'); ?></a></li>
 
             <?php } if ($this->rbac->hasPrivilege('admission_enquiry', 'can_view')) { ?>           
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/enquiry"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('admission_enquiry'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/enquiry"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('admission_enquiry'); ?></a></li>
                 <?php
             }
             if ($this->rbac->hasPrivilege('complaint', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/complaint"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('complain'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/complaint"><i class="fa fa-calendar-check-o"></i><?php echo $this->lang->line('complain'); ?></a></li>
 
 <?php } if ($this->rbac->hasPrivilege('upload_content', 'can_view')) { ?>
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/content"><i class="fa fa-download"></i><?php echo $this->lang->line('upload_content'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/content"><i class="fa fa-download"></i><?php echo $this->lang->line('upload_content'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('item_stock', 'can_add')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/itemstock"><i class="fa fa-object-group"></i><?php echo $this->lang->line('add_item_stock'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/itemstock"><i class="fa fa-object-group"></i><?php echo $this->lang->line('add_item_stock'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('notice_board', 'can_view')) {
                 ?>
 
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/notification"><i class="fa fa-bullhorn"></i><?php echo $this->lang->line('notice_board'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/notification"><i class="fa fa-bullhorn"></i><?php echo $this->lang->line('notice_board'); ?></a></li>
 
                 <?php
             }
             if ($this->rbac->hasPrivilege('email_sms', 'can_view')) {
                 ?>
-                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>admin/mailsms/compose"><i class="fa fa-envelope-o"></i><?php echo $this->lang->line('send_email_/_sms'); ?></a></li>
+                <li role="presentation"><a style="color:#282828; font-family: 'Roboto-Bold';padding:6px 20px;" role="menuitem" tabindex="-1" href="<?php echo base_url(); ?>wadmin/mailsms/compose"><i class="fa fa-envelope-o"></i><?php echo $this->lang->line('send_email_/_sms'); ?></a></li>
 <?php } ?>
         </ul>
     </li>

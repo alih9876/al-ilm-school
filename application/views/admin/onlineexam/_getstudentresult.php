@@ -76,7 +76,7 @@ if (!empty($question_result)) {
 
                 <div>
 
-        <?php echo readmorelink($question_value->question, site_url('admin/question/read/' . $question_value->question_id)); ?>
+        <?php echo readmorelink($question_value->question, site_url('wadmin/question/read/' . $question_value->question_id)); ?>
                     <p>
 
  

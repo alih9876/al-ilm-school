@@ -63,7 +63,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         }
                                         ?>
                                         <div class="studentname">
-                                            <a  href="<?php echo base_url() . "admin/staff/profile/" . $svalue["id"] ?>">
+                                            <a  href="<?php echo base_url() . "wadmin/staff/profile/" . $svalue["id"] ?>">
                                                 <div class="icon"><img src="<?php echo base_url() . "uploads/staff_images/" . $image; ?>" alt="User Image"></div>
                                                 <div class="student-tittle"><?php echo $svalue['name'] . " " . $svalue['surname']; ?></div></a>
                                         </div>
@@ -232,7 +232,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                  if($logged_in_User_Role->id == 7){
                                 if ($a) {
                                     ?> 
-                                    <li class="pull-right"><a href="<?php echo base_url('admin/staff/disablestaff/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('disable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_disable_record');?>')"></i> <i class="fa fa-thumbs-o-down"></i></a></li>
+                                    <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/disablestaff/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('disable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_disable_record');?>')"></i> <i class="fa fa-thumbs-o-down"></i></a></li>
 
 
 
@@ -240,7 +240,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 }
                             }else{
                                 ?> 
-                                    <li class="pull-right"><a href="<?php echo base_url('admin/staff/disablestaff/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('disable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_disable_record');?>')"></i> <i class="fa fa-thumbs-o-down"></i></a></li>
+                                    <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/disablestaff/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('disable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_disable_record');?>')"></i> <i class="fa fa-thumbs-o-down"></i></a></li>
 
 
 
@@ -252,10 +252,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             if ($a) {
                                 ?>
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/delete/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_delete_record'); ?>');"></i><i class="fa fa-trash"></i></a></li>  
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/delete/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom"  title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_delete_record'); ?>');"></i><i class="fa fa-trash"></i></a></li>  
 
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/enablestaff/' . $id); ?>" class="text-green" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('enable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure').' '.$this->lang->line('you_want_to_enable_this_record'); ?>');"><i class="fa fa-thumbs-o-up"></i></a></li>  
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/enablestaff/' . $id); ?>" class="text-green" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('enable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure').' '.$this->lang->line('you_want_to_enable_this_record'); ?>');"><i class="fa fa-thumbs-o-up"></i></a></li>  
 
 
                                 <?php
@@ -264,12 +264,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             if($this->rbac->hasPrivilege('staff', 'can_delete')) {
                           ?>
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/delete/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_delete_record'); ?>');"></i><i class="fa fa-trash"></i></a></li>  
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/delete/' . $id); ?>" class="text-red" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure_delete_record'); ?>');"></i><i class="fa fa-trash"></i></a></li>  
                             <?php } 
                             if($this->rbac->hasPrivilege('disable_staff', 'can_view')) {
                             ?>
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/enablestaff/' . $id); ?>" class="text-green" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('enable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure').' '.$this->lang->line('you_want_to_enable_this_record'); ?>');"><i class="fa fa-thumbs-o-up"></i></a></li>  
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/enablestaff/' . $id); ?>" class="text-green" data-toggle="tooltip" data-placement="bottom" title="<?php echo $this->lang->line('enable'); ?>" onclick="return confirm('<?php echo $this->lang->line('are_you_sure').' '.$this->lang->line('you_want_to_enable_this_record'); ?>');"><i class="fa fa-thumbs-o-up"></i></a></li>  
 
 
                                 <?php  
@@ -298,7 +298,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 ?>
 
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/edit/' . $id); ?>" data-toggle="tooltip" data-placement="bottom" title="<?php echo "Edit"; ?>" title="<?php echo $this->lang->line('edit'); ?>" class="text-light" ><i class="fa fa-pencil"></i></a></li>
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/edit/' . $id); ?>" data-toggle="tooltip" data-placement="bottom" title="<?php echo "Edit"; ?>" title="<?php echo $this->lang->line('edit'); ?>" class="text-light" ><i class="fa fa-pencil"></i></a></li>
                                 <?php
                             } 
                             }else{
@@ -306,7 +306,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 ?>
 
 
-                                <li class="pull-right"><a href="<?php echo base_url('admin/staff/edit/' . $id); ?>" data-toggle="tooltip" data-placement="bottom" title="<?php echo "Edit"; ?>" title="<?php echo $this->lang->line('edit'); ?>" class="text-light" ><i class="fa fa-pencil"></i></a></li>
+                                <li class="pull-right"><a href="<?php echo base_url('wadmin/staff/edit/' . $id); ?>" data-toggle="tooltip" data-placement="bottom" title="<?php echo "Edit"; ?>" title="<?php echo $this->lang->line('edit'); ?>" class="text-light" ><i class="fa fa-pencil"></i></a></li>
                                 <?php
                            
                             }
@@ -651,14 +651,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <div class="col-md-3 col-sm-6">
                                                 <div class="staffprofile">
                                                     <h5><?php echo $this->lang->line('resume'); ?></h5>
-                                                    <a href="<?php echo base_url(); ?>admin/staff/download/<?php echo $staff['id'] . "/" . $staff['resume']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                    <a href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $staff['id'] . "/" . $staff['resume']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                         <i class="fa fa-download"></i></a>
                                                     <?php
                                                     if (
                                                             $this->rbac->hasPrivilege('staff', 'can_edit')
                                                     ) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/staff/doc_delete/<?php echo $staff['id'] . "/1/" . $staff['resume']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/staff/doc_delete/<?php echo $staff['id'] . "/1/" . $staff['resume']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i></a>
                                                     <?php } ?>
                                                     <div class="icon">
@@ -672,14 +672,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <div class="col-md-3 col-sm-6">
                                                 <div class="staffprofile">
                                                     <h5><?php echo $this->lang->line('joining_letter'); ?></h5>
-                                                    <a href="<?php echo base_url(); ?>admin/staff/download/<?php echo $staff['id'] . "/" . $staff['joining_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                    <a href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $staff['id'] . "/" . $staff['joining_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                         <i class="fa fa-download"></i></a>
                                                     <?php
                                                     if (
                                                             $this->rbac->hasPrivilege('staff', 'can_edit')
                                                     ) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/staff/doc_delete/<?php echo $staff['id'] . "/2/" . $staff['joining_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/staff/doc_delete/<?php echo $staff['id'] . "/2/" . $staff['joining_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a> 
                                                     <?php } ?>
@@ -693,14 +693,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <div class="col-md-3 col-sm-6">
                                                 <div class="staffprofile">
                                                     <h5>resignation_letter</h5>
-                                                    <a href="<?php echo base_url(); ?>admin/staff/download/<?php echo $staff['id'] . "/" . $staff['resignation_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                    <a href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $staff['id'] . "/" . $staff['resignation_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                         <i class="fa fa-download"></i></a>
                                                     <?php
                                                     if (
                                                             $this->rbac->hasPrivilege('staff', 'can_edit')
                                                     ) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/staff/doc_delete/<?php echo $staff['id'] . "/3/" . $staff['resignation_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/staff/doc_delete/<?php echo $staff['id'] . "/3/" . $staff['resignation_letter']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i></a> 
                                                     <?php } ?>
                                                     <div class="icon">
@@ -713,14 +713,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <div class="col-md-3 col-sm-6">
                                                 <div class="staffprofile">
                                                     <h5><?php echo $this->lang->line('other_documents'); ?></h5>
-                                                    <a href="<?php echo base_url(); ?>admin/staff/download/<?php echo $staff['id'] . "/" . $staff['other_document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                    <a href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $staff['id'] . "/" . $staff['other_document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                         <i class="fa fa-download"></i></a>
                                                     <?php
                                                     if (
                                                             $this->rbac->hasPrivilege('staff', 'can_edit')
                                                     ) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/staff/doc_delete/<?php echo $staff['id'] . "/4/" . $staff['other_document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/staff/doc_delete/<?php echo $staff['id'] . "/4/" . $staff['other_document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i></a> 
                                                     <?php } ?>
                                                     <div class="icon">
@@ -771,7 +771,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                             <span class="time"><a class="defaults-c text-right" data-toggle="tooltip" title="" onclick="delete_timeline('<?php echo $value['id']; ?>')" data-original-title="Delete"><i class="fa fa-trash"></i></a></span>
                                                         <?php } ?>
                                                         <?php if (!empty($value["document"])) { ?>
-                                                            <span class="time"><a class="defaults-c text-right" data-toggle="tooltip" title="" href="<?php echo base_url() . "admin/timeline/download_staff_timeline/" . $value["id"] . "/" . $value["document"] ?>" data-original-title="Download"><i class="fa fa-download"></i></a></span>
+                                                            <span class="time"><a class="defaults-c text-right" data-toggle="tooltip" title="" href="<?php echo base_url() . "wadmin/timeline/download_staff_timeline/" . $value["id"] . "/" . $value["document"] ?>" data-original-title="Download"><i class="fa fa-download"></i></a></span>
                                                         <?php } ?>
                                                         <h3 class="timeline-header text-aqua"> <?php echo $value['title']; ?> </h3>
                                                         <div class="timeline-body">
@@ -1055,7 +1055,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <td><small style="text-transform: capitalize;" <?php echo $label ?>><?php echo $status[$value["status"]]; ?></small></td>
                                                     <td class="text-right"><a href="#leavedetails" onclick="getRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" ><i class="fa fa-eye"></i></a>
                                                         <?php if (!empty($value['document_file'])) { ?>
-                                                            <a href="<?php echo base_url(); ?>admin/staff/download/<?php echo $value['staff_id'] . "/" . $value['document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                            <a href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $value['staff_id'] . "/" . $value['document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                                 <i class="fa fa-download"></i>
                                                             </a>   
                                                         <?php } ?>
@@ -1143,7 +1143,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 <h4 class="modal-title title text-center transport_fees_title"></h4>
             </div>
 
-                    <form  id="timelineform" name="timelineform" method="post" action="<?php echo base_url() . "admin/timeline/add_staff_timeline" ?>"  enctype="multipart/form-data">
+                    <form  id="timelineform" name="timelineform" method="post" action="<?php echo base_url() . "wadmin/timeline/add_staff_timeline" ?>"  enctype="multipart/form-data">
                          <div class="modal-body pt0 pb0">   
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div id='timeline_hide_show'>                                                    
@@ -1290,7 +1290,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/timeline/add_staff_timeline") ?>",
+                url: "<?php echo site_url("wadmin/timeline/add_staff_timeline") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -1312,7 +1312,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         successMsg(data.message);
 
                         $.ajax({
-                            url: '<?php echo base_url(); ?>admin/timeline/staff_timeline/' + staff_id,
+                            url: '<?php echo base_url(); ?>wadmin/timeline/staff_timeline/' + staff_id,
                             success: function (res) {
                                 $('#timeline_list').html(res);
                                 $('#myTimelineModal').modal('toggle');
@@ -1342,7 +1342,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url('admin/staff/change_password/') ?>" + staff_id,
+                url: "<?php echo site_url('wadmin/staff/change_password/') ?>" + staff_id,
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -1383,10 +1383,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         if (confirm('<?php echo $this->lang->line("delete_confirm") ?>')) {
 
             $.ajax({
-                url: '<?php echo base_url(); ?>admin/timeline/delete_staff_timeline/' + id,
+                url: '<?php echo base_url(); ?>wadmin/timeline/delete_staff_timeline/' + id,
                 success: function (res) {
                     $.ajax({
-                        url: '<?php echo base_url(); ?>admin/timeline/staff_timeline/' + staff_id,
+                        url: '<?php echo base_url(); ?>wadmin/timeline/staff_timeline/' + staff_id,
                         success: function (res) {
                             $('#timeline_list').html(res);
 
@@ -1516,7 +1516,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         $('input:radio[name=status]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'wadmin/leaverequest/leaveRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",
@@ -1552,7 +1552,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/staff/ajax_attendance/' + id,
+            url: base_url + 'wadmin/staff/ajax_attendance/' + id,
             type: 'POST',
             data: {id: id, year: year},
             //dataType: "json",
@@ -1571,7 +1571,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/payroll/payslipView',
+            url: base_url + 'wadmin/payroll/payslipView',
             type: 'POST',
             data: {payslipid: id},
             //dataType: "json",
@@ -1597,7 +1597,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/payroll/payslipView',
+            url: base_url + 'wadmin/payroll/payslipView',
             type: 'POST',
             data: {payslipid: id},
             //dataType: "json",

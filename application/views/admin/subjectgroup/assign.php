@@ -15,7 +15,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
                     <div class="box-body">
-                        <form role="form" action="<?php echo site_url('admin/subjectgroup/assign/' . $id) ?>" method="post" class="form-horizontal">
+                        <form role="form" action="<?php echo site_url('wadmin/subjectgroup/assign/' . $id) ?>" method="post" class="form-horizontal">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="form-group">
                                 <div class="col-sm-3">
@@ -104,7 +104,7 @@ $count++;
 
                     </div>
                 </div>
-                <form method="post" action="<?php echo site_url('admin/subjectgroup/addsubjectgroup') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/subjectgroup/addsubjectgroup') ?>" id="assign_form">
 
 
                     <?php

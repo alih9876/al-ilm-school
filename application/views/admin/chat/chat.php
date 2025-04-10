@@ -83,7 +83,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form id="addUser" action="<?php echo site_url('admin/chat/adduser') ?>" method="POST">
+        <form id="addUser" action="<?php echo site_url('wadmin/chat/adduser') ?>" method="POST">
 
             <div class="modal-content">
                 <div class="modal-header">
@@ -186,7 +186,7 @@ $(document).on('click','.input_submit',function(e) {
 
             $.ajax({
                 type: "POST",
-                url: base_url + 'admin/chat/searchuser',
+                url: base_url + 'wadmin/chat/searchuser',
                 data: {'keyword': keyword},
                 dataType: "JSON",
                 beforeSend: function () {
@@ -215,7 +215,7 @@ $(document).on('click','.input_submit',function(e) {
 
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/myuser',
+            url: base_url + 'wadmin/chat/myuser',
             data: {},
             dataType: "JSON",
             beforeSend: function () {
@@ -247,7 +247,7 @@ $(document).on('click','.input_submit',function(e) {
         var $this = $(this);
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/getChatRecord',
+            url: base_url + 'wadmin/chat/getChatRecord',
             data: {'chat_connection_id': chat_connection_id},
             dataType: "JSON",
             beforeSend: function () {
@@ -311,7 +311,7 @@ if(chat_connection_id > 0 && chat_to_user > 0){
 
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/newMessage',
+            url: base_url + 'wadmin/chat/newMessage',
             data: {'chat_connection_id': chat_connection_id, 'message': message, 'chat_to_user': chat_to_user, 'time': date_time_temp},
             dataType: "JSON",
             beforeSend: function () {
@@ -348,7 +348,7 @@ if(chat_connection_id > 0 && chat_to_user > 0){
         var last_chat_id = $("input[name='last_chat_id']").val();
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/chatUpdate',
+            url: base_url + 'wadmin/chat/chatUpdate',
             data: {'chat_connection_id': chat_connection_id, 'chat_to_user': chat_to_user, 'last_chat_id': last_chat_id},
             dataType: "JSON",
             beforeSend: function () {
@@ -496,7 +496,7 @@ if(chat_connection_id > 0 && chat_to_user > 0){
     function getChatNotification() {
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/mychatnotification',
+            url: base_url + 'wadmin/chat/mychatnotification',
             data: {},
             dataType: "JSON",
             beforeSend: function () {
@@ -568,7 +568,7 @@ if(chat_connection_id > 0 && chat_to_user > 0){
 
         $.ajax({
             type: "POST",
-            url: base_url + 'admin/chat/mynewuser',
+            url: base_url + 'wadmin/chat/mynewuser',
             data: {'users': users_Array},
             dataType: "JSON",
             beforeSend: function () {

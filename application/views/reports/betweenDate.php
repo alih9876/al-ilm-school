@@ -1,9 +1,7 @@
 
 <script type="text/javascript"> 
-
-            $('.date').datepicker(format: datetime_format,
-                locale:
-                        '<?php echo $language_name ?>').trigger('change');</script>
+            $('.date').datepicker(format: datetime_format,locale:'<?php echo $language_name ?>').trigger('change');
+</script>
 <div class="col-sm-6 col-md-3">
     <div class="form-group">
         <label><?php echo $this->lang->line('date_from'); ?></label>

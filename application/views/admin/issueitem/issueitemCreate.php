@@ -21,7 +21,7 @@
                     </div><!-- /.box-header -->
                     <!-- form start -->
 
-                    <form  action="<?php echo site_url('admin/issueitem/add') ?>"  id="issueitem" name="employeeform" method="post" accept-charset="utf-8">
+                    <form  action="<?php echo site_url('wadmin/issueitem/add') ?>"  id="issueitem" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <div class="row">
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -190,7 +190,7 @@
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
             $.ajax({
                 type: "GET",
-                url: base_url + "admin/itemstock/getItemByCategory",
+                url: base_url + "wadmin/itemstock/getItemByCategory",
                 data: {'item_category_id': item_category_id_post},
                 dataType: "json",
                 success: function (data) {
@@ -228,7 +228,7 @@
             var div_data = '';
             $.ajax({
                 type: "GET",
-                url: base_url + "admin/item/getAvailQuantity",
+                url: base_url + "wadmin/item/getAvailQuantity",
                 data: {'item_id': item_id},
                 dataType: "json",
                 success: function (data) {
@@ -253,7 +253,7 @@
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/issueitem/getUser",
+            url: base_url + "wadmin/issueitem/getUser",
             data: {'usertype': usertype},
             dataType: "json",
             success: function (data) {

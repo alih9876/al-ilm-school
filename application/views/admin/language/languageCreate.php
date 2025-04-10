@@ -17,7 +17,7 @@
                         </div>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form id="form1" action="<?php echo site_url('admin/language/create') ?>"  id="employeeform" name="employeeform" class="form-horizontal form-label-left" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/language/create') ?>"  id="employeeform" name="employeeform" class="form-horizontal form-label-left" method="post" accept-charset="utf-8">
                         <div class="box-body">  
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="form-group">

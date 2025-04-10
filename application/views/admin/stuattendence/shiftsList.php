@@ -19,7 +19,7 @@
                             <div class="box-header with-border">
                                 <h3 class="box-title"><?php //echo $title;       ?><?php echo 'Add Shift' ?></h3>
                             </div><!-- /.box-header -->
-                            <form id="form1" action="<?php echo base_url() ?>admin/stuattendence/shifts"  method="post" accept-charset="utf-8">
+                            <form id="form1" action="<?php echo base_url(); ?>wadmin/stuattendence/shifts"  method="post" accept-charset="utf-8">
                                 <div class="box-body">
                                     <?php if ($this->session->flashdata('msg')) { ?>
                                         <?php echo $this->session->flashdata('msg') ?>
@@ -153,14 +153,14 @@
                                             <?php
                                             if ($this->rbac->hasPrivilege('class', 'can_edit')) {
                                                 ?>  
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/stuattendence/shifts/<?php echo $shift->id; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/stuattendence/shifts/<?php echo $shift->id; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                     <i class="fa fa-pencil"></i>
                                                 </a>
                                                 <?php
                                             }
                                             if ($this->rbac->hasPrivilege('class', 'can_delete')) {
                                                 ?>  
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/stuattendence/delete_shift/<?php echo $shift->id; ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/stuattendence/delete_shift/<?php echo $shift->id; ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                     <i class="fa fa-remove"></i>
                                                 </a>
                                             <?php } ?>

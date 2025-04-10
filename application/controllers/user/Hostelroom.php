@@ -57,7 +57,7 @@ class Hostelroom extends Student_Controller {
             );
             $this->hostelroom_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">Hostel Room added successfully</div>');
-            redirect('admin/hostelroom/index');
+            redirect('wadmin/hostelroom/index');
         }
     }
 
@@ -92,14 +92,14 @@ class Hostelroom extends Student_Controller {
             );
             $this->hostelroom_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">Hostel Room updated successfully</div>');
-            redirect('admin/hostelroom/index');
+            redirect('wadmin/hostelroom/index');
         }
     }
 
     function delete($id) {
         $data['title'] = 'Fees Master List';
         $this->hostelroom_model->remove($id);
-        redirect('admin/hostelroom/index');
+        redirect('wadmin/hostelroom/index');
     }
 
 }

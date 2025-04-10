@@ -75,7 +75,7 @@
                                                                 <a data-placement="left" href="#addleave" onclick="editRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>" ><i class="fa fa-pencil"></i></a>
                                                             <?php } ?>
                                                             <?php if (!empty($value['document_file'])) { ?>
-                                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/staff/download/<?php echo $value['staff_id'] . "/" . $value['document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/staff/download/<?php echo $value['staff_id'] . "/" . $value['document_file']; ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                                     <i class="fa fa-download"></i>
                                                                 </a>  
                                                             <?php } ?>                               
@@ -376,7 +376,7 @@
         $('input:radio[name=status]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'wadmin/leaverequest/leaveRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",
@@ -425,7 +425,7 @@
         var $this = $(this);
         $this.button('loading');
         $.ajax({
-            url: '<?php echo site_url("admin/leaverequest/leaveStatus") ?>',
+            url: '<?php echo site_url("wadmin/leaverequest/leaveStatus") ?>',
             type: 'post',
             data: $('#leavedetails_form').serialize(),
             dataType: 'json',
@@ -472,7 +472,7 @@
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/leaverequest/addLeave") ?>",
+                url: "<?php echo site_url("wadmin/leaverequest/addLeave") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -510,7 +510,7 @@
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/staff/getEmployeeByRole",
+            url: base_url + "wadmin/staff/getEmployeeByRole",
             data: {'role': role},
             dataType: "json",
             success: function (data) {
@@ -533,7 +533,7 @@
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/staff/getEmployeeByRole",
+            url: base_url + "wadmin/staff/getEmployeeByRole",
             data: {'role': role},
             dataType: "json",
             success: function (data) {
@@ -558,7 +558,7 @@
     function getLeaveTypeDDL(id, lid = '') {
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/countLeave/' + id,
+            url: base_url + 'wadmin/leaverequest/countLeave/' + id,
             type: 'POST',
             data: {lid: lid},
             //dataType: "json",
@@ -583,7 +583,7 @@
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'wadmin/leaverequest/leaveRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",

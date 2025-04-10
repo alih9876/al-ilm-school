@@ -253,7 +253,7 @@
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/module/changeStatus",
+            url: base_url + "wadmin/module/changeStatus",
             data: {'id': rowid, 'status': status, 'role': role},
             dataType: "json",
             success: function (data) {
@@ -270,7 +270,7 @@ function changeStudentStatus(rowid, status, role) {
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/module/changeStudentStatus",
+            url: base_url + "wadmin/module/changeStudentStatus",
             data: {'id': rowid, 'status': status, 'role': role},
             dataType: "json",
             success: function (data) {
@@ -287,7 +287,7 @@ function changeStudentStatus(rowid, status, role) {
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/module/changeStudentStatus",
+            url: base_url + "wadmin/module/changeStudentStatus",
             data: {'id': rowid, 'status': status, 'role': role},
             dataType: "json",
             success: function (data) {

@@ -93,10 +93,10 @@ Se
                       <div class="box-header with-border">
                       <div class="row">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
-                        <a class="pull-right" href="<?php echo site_url('admin/stuattendence/process_logs') ?>">
+                        <a class="pull-right" href="<?php echo site_url('wadmin/stuattendence/process_logs') ?>">
                             <button class="btn btn-success">Process Teachers Logs</button>
                         </a>
-                        <a class="pull-right" href="<?php echo site_url('admin/stuattendence/process_logs_students') ?>">
+                        <a class="pull-right" href="<?php echo site_url('wadmin/stuattendence/process_logs_students') ?>">
                             <button class="btn btn-success">Process Students Logs</button>
                         </a>
                         <a class="pull-right" href="#" data-target="#resetModal" data-toggle="modal">
@@ -104,7 +104,7 @@ Se
                         </a>
                     </div>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/stuattendence/battendencereport') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('wadmin/stuattendence/battendencereport') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
@@ -242,7 +242,7 @@ Se
             <div class="modal-header">
                 <h4 class="modal-title" id="defaultModalLabel">Reset Logs</h4>
             </div>
-            <form class="" method="POST" action="<?php echo site_url('admin/stuattendence/reset_logs') ?>">
+            <form class="" method="POST" action="<?php echo site_url('wadmin/stuattendence/reset_logs') ?>">
             <div class="modal-body">                
                     <div class="form-group">
                         <label>Date</label>

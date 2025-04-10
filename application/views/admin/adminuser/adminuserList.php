@@ -23,7 +23,7 @@
                         <h3 class="box-title"><?php echo $this->lang->line('add_admin_user'); ?></h3>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form id="form1" action="<?php echo site_url('admin/adminuser/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/adminuser/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">                            
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -87,7 +87,7 @@
                                                 </td>												
                                                 <td class="mailbox-date pull-right no-print">
                                                     <?php if ($admin['username'] != "Admin") { ?>
-                                                        <a href="<?php echo base_url(); ?>admin/adminuser/delete/<?php echo $admin['id'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/adminuser/delete/<?php echo $admin['id'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php } ?>

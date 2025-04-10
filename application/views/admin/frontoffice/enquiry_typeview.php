@@ -23,7 +23,7 @@
                         <h3 class="box-title">Add Enquiry Type --r</h3>
                     </div><!-- /.box-header -->
 
-                    <form id="form1" action="<?php echo site_url('admin/enquirytype') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
+                    <form id="form1" action="<?php echo site_url('wadmin/enquirytype') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                         <div class="box-body">                        
                             <?php echo $this->session->flashdata('msg') ?>
                             <div class="form-group">
@@ -93,10 +93,10 @@
 
 
                                                 <td class="mailbox-date pull-right">
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/enquirytype/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/enquirytype/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/enquirytype/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/enquirytype/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
 

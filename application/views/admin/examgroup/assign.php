@@ -15,7 +15,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
                     <div class="box-body">
-                        <form role="form" action="<?php echo site_url('admin/examgroup/assign/' . $id) ?>" method="post" class="form-horizontal">
+                        <form role="form" action="<?php echo site_url('wadmin/examgroup/assign/' . $id) ?>" method="post" class="form-horizontal">
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <input type="hidden" name="examgroup_id" value="<?php echo $examgroup->id; ?>">
@@ -77,7 +77,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                     </div>
                 </div>
-                <form method="post" action="<?php echo site_url('admin/examgroup/addstudent') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/examgroup/addstudent') ?>" id="assign_form">
 
 
                     <?php
@@ -284,7 +284,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 //
 //            $.ajax({
 //                type: "POST",
-//                url: baseurl + "admin/batchsubject/getBatchByClass",
+//                url: baseurl + "wadmin/batchsubject/getBatchByClass",
 //                data: {'class_id': class_id},
 //                dataType: "JSON",
 //                beforeSend: function () {

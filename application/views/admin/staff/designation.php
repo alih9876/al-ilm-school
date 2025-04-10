@@ -21,7 +21,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $title; ?></h3>
                         </div> 
-                        <form id="form1" action="<?php echo site_url('admin/designation/designation') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8"  enctype="multipart/form-data">
+                        <form id="form1" action="<?php echo site_url('wadmin/designation/designation') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8"  enctype="multipart/form-data">
                             <div class="box-body">
                                 <?php if ($this->session->flashdata('msg')) { ?>
                                     <?php echo $this->session->flashdata('msg') ?>
@@ -114,11 +114,11 @@ if (($this->rbac->hasPrivilege('designation', 'can_add')) || ($this->rbac->hasPr
                                            <!--  <td><?php echo $this->lang->line($value['is_active']) ?></td> -->
                                             <td class="mailbox-date pull-right no-print">
                                         <?php if ($this->rbac->hasPrivilege('designation', 'can_edit')) { ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/designation/designationedit/<?php echo $value['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/designation/designationedit/<?php echo $value['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
                                         <?php } if ($this->rbac->hasPrivilege('designation', 'can_delete')) { ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/designation/designationdelete/<?php echo $value['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>')";>
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/designation/designationdelete/<?php echo $value['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>')";>
                                                         <i class="fa fa-remove"></i>
                                                     </a>
     <?php } ?>

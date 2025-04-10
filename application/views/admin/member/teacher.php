@@ -113,7 +113,7 @@
 
                 <input type="hidden" name="click_member_id" value="0" id="click_member_id">
                 <!-- content goes here -->
-                <form action="<?php echo site_url('admin/member/addteacher') ?>" id="add_member" method="post">
+                <form action="<?php echo site_url('wadmin/member/addteacher') ?>" id="add_member" method="post">
                     <input type="hidden" name="member_id" value="0" id="member_id">
                     <div class="form-group">
                         <label for="exampleInputEmail1"><?php echo $this->lang->line('library_card_no'); ?></label>
@@ -167,7 +167,7 @@
             $this.button('loading');
             $.ajax({
                 type: "POST",
-                url: '<?php echo site_url('admin/member/surrender') ?>',
+                url: '<?php echo site_url('wadmin/member/surrender') ?>',
                 data: {'member_id': memberid}, // serializes the form's elements.
                 dataType: 'JSON',
                 success: function (response)

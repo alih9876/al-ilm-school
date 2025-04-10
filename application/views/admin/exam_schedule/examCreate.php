@@ -24,7 +24,7 @@
                         <div class="box-tools pull-right">
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/examschedule/create') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
+                    <form action="<?php echo site_url('wadmin/examschedule/create') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
                         <?php echo $this->customlib->getCSRF(); ?>
                         <div class="box-body">
                             <div class="row">
@@ -109,7 +109,7 @@
                             <?php
                             if (!empty($examSchedule)) {
                                 ?>
-                                <form role="form" id="" class="addschedule-form" method="post" action="<?php echo site_url('admin/examschedule/create') ?>">
+                                <form role="form" id="" class="addschedule-form" method="post" action="<?php echo site_url('wadmin/examschedule/create') ?>">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <input type="hidden" name="class_id" value="<?php echo $class_id; ?>">
                                     <input type="hidden" name="section_id" value="<?php echo $section_id; ?>">

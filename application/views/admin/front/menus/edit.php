@@ -22,7 +22,7 @@
                         <h3 class="box-title">Edit Menu --r</h3>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form id="form1" action="<?php echo site_url('admin/front/menus/edit/' . $result['slug']) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/front/menus/edit/' . $result['slug']) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -120,10 +120,10 @@
                                         </td>
 
                                         <td class="mailbox-date pull-right no-print">
-                                            <a href="<?php echo base_url(); ?>admin/front/menus/edit/<?php echo $menu['slug'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                            <a href="<?php echo base_url(); ?>wadmin/front/menus/edit/<?php echo $menu['slug'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                 <i class="fa fa-pencil"></i>
                                             </a>
-                                            <a href="<?php echo base_url(); ?>admin/front/menus/delete/<?php echo $menu['slug'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                            <a href="<?php echo base_url(); ?>wadmin/front/menus/delete/<?php echo $menu['slug'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                 <i class="fa fa-remove"></i>
                                             </a>
                                         </td>
@@ -177,7 +177,7 @@
         },
     });
     function updateRow(parameters) {
-        var urls = baseurl + "admin/front/menus/updatePosition";
+        var urls = baseurl + "wadmin/front/menus/updatePosition";
 
         $.ajax({
             data: {'row': parameters},

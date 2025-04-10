@@ -522,7 +522,7 @@ function check_in_array($find, $array) {
 $("#sendform").on('submit', (function (e) {
 e.preventDefault();
     $.ajax({
-    url: '<?php echo base_url() ?>admin/mailsms/test_sms',
+    url: '<?php echo base_url(); ?>wadmin/mailsms/test_sms',
     type: "POST",
     data: new FormData(this),
     dataType: 'json',

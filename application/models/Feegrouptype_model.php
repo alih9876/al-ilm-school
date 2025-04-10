@@ -23,6 +23,41 @@ class Feegrouptype_model extends CI_Model {
         return $query->row();
     }
 
+
+    public function getAnnualGroupData($groupid = null,$typeid = null) {
+        $this->db->select()->from('fee_groups_feetype');
+        $this->db->where('fee_groups_id', $groupid);
+        $this->db->where('feetype_id', $typeid);
+        $this->db->where('session_id', $this->current_session);
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
+    public function getAdmissionGroupData($groupid = null,$typeid = null) {
+        $this->db->select()->from('fee_groups_feetype');
+        $this->db->where('fee_groups_id', $groupid);
+        $this->db->where('feetype_id', $typeid);
+        $this->db->where('session_id', $this->current_session);
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
+
+    public function getTutionGroupData($groupids = array(),$typeid = null) {
+        $this->db->select()->from('fee_groups_feetype');
+        // $this->db->where('fee_groups_id', $groupid);
+        $this->db->where_in('fee_groups_id', $groupids);
+        $this->db->where('feetype_id', $typeid);
+        $this->db->where('session_id', $this->current_session);
+        $query = $this->db->get();
+        return $query->result_array();
+        // return $query->row_array();
+    }
+
+
+
     public function getAll() {
 
         $query = "SELECT fee_groups_feetype.*,fee_groups.name as `fee_group_name` FROM `fee_groups_feetype` INNER JOIN fee_groups on fee_groups_feetype.fee_groups_id=fee_groups.id group BY fee_groups_id";
@@ -73,6 +108,39 @@ class Feegrouptype_model extends CI_Model {
         $query = $this->db->get();
         return $query->result();
     }
+
+
+
+    public function getArrearFeeGroupFeeTypeInfo($fee_group_id = null,$feetype_id = null,$session_group_id = null) {
+
+        $this->db->select('fee_groups_feetype.id,fee_groups_feetype.fee_session_group_id');
+        $this->db->from('fee_groups_feetype');
+        $this->db->where('fee_groups_feetype.fee_groups_id', $fee_group_id);
+        $this->db->where('fee_groups_feetype.feetype_id', $feetype_id);
+        $this->db->where('fee_groups_feetype.session_id', $this->current_session);
+        if($session_group_id != null){
+            $this->db->where('fee_groups_feetype.fee_session_group_id', $session_group_id);
+        }
+        $this->db->order_by('fee_groups_feetype.id', 'asc');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
+
+
+    public function getCurrentMonthFeeGroupFeeTypeInfo($fee_group_id = null,$feetype_id = null) {
+
+        $this->db->select('fee_groups_feetype.id,fee_groups_feetype.amount,fee_groups_feetype.fee_session_group_id');
+        $this->db->from('fee_groups_feetype');
+        $this->db->where('fee_groups_feetype.fee_groups_id', $fee_group_id);
+        $this->db->where('fee_groups_feetype.feetype_id', $feetype_id);
+        $this->db->order_by('fee_groups_feetype.id', 'asc');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
 
     /**
      * This function will delete the record based on the id
@@ -130,10 +198,23 @@ class Feegrouptype_model extends CI_Model {
         }
     }
 
+    public function getByFeeSessionGroupID($feeGroup_id,$feeType_id,$feeSessionGroup_id) {
+        $this->db->select()->from('fee_groups_feetype');
+        $this->db->where('fee_session_group_id', $feeSessionGroup_id);
+        $this->db->where('fee_groups_id', $feeGroup_id);
+        $this->db->where('feetype_id', $feeType_id);
+        $this->db->where('session_id', $this->current_session);
+        $this->db->order_by('id');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
     public function add($data) {
+       
         if (isset($data['id'])) {
             $this->db->where('id', $data['id']);
             $this->db->update('fee_groups_feetype', $data);
+            return $data['id'];
         } else {
             $this->db->insert('fee_groups_feetype', $data);
             return $this->db->insert_id();

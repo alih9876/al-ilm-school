@@ -10,7 +10,7 @@
 
                         <h3 class="box-title"><?php echo $this->lang->line('assign_permission'); ?> (<?php echo $staff['name'] ?>) </h3>
                     </div>
-                    <form id="form1" action="<?php echo site_url('admin/staff/permission/' . $staff['id']) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/staff/permission/' . $staff['id']) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>

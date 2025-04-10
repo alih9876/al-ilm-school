@@ -12,10 +12,10 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                         <div class="box-tools pull-right">
-                            <a href="<?php echo site_url('admin/timetable/create')?>" type="button"  class="btn btn-sm btn-primary" autocomplete="off"><i class="fa fa-plus"></i> Add</a>
+                            <a href="<?php echo site_url('wadmin/timetable/create')?>" type="button"  class="btn btn-sm btn-primary" autocomplete="off"><i class="fa fa-plus"></i> Add</a>
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/timetable/classreport') ?>" method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url('wadmin/timetable/classreport') ?>" method="post" accept-charset="utf-8">
                         <div class="box-body">
 
                             <?php echo $this->customlib->getCSRF(); ?>
@@ -186,7 +186,7 @@
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/subjectgroup/getGroupByClassandSection",
+                url: base_url + "wadmin/subjectgroup/getGroupByClassandSection",
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: "json",
                 success: function (data) {
@@ -238,7 +238,7 @@
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/subjectgroup/getGroupByClassandSection",
+                url: base_url + "wadmin/subjectgroup/getGroupByClassandSection",
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: "json",
                 success: function (data) {
@@ -274,7 +274,7 @@
 
         $.ajax({
             type: 'POST',
-            url: base_url + "admin/timetable/getBydategroupclasssection",
+            url: base_url + "wadmin/timetable/getBydategroupclasssection",
             data: {'day': ajax_data.day, 'class_id': ajax_data.c, 'section_id': ajax_data.s, 'subject_group_id': ajax_data.group},
             dataType: 'json',
             beforeSend: function () {

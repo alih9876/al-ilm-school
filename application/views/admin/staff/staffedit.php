@@ -10,7 +10,7 @@
                 <div class="box box-primary">
 
 
-                    <form id="form1" action="<?php echo site_url('admin/staff/edit/' . $staff["id"]) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                    <form id="form1" action="<?php echo site_url('wadmin/staff/edit/' . $staff["id"]) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                         <div class="box-body">
                            <div class="alert alert-info">
                             Staff email is their login username, password is generated automatically and send to staff email. Superadmin can change staff password on their staff profile page.

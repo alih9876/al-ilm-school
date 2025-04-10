@@ -26,7 +26,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $this->lang->line('add_fees_master') . " : " . $this->setting_model->getCurrentSessionName(); ?></h3>
                         </div><!-- /.box-header -->
-                        <form id="form1" action="<?php echo base_url() ?>admin/feemaster"  id="feemasterform" name="feemasterform" method="post" accept-charset="utf-8">
+                        <form id="form1" action="<?php echo base_url(); ?>wadmin/feemaster"  id="feemasterform" name="feemasterform" method="post" accept-charset="utf-8">
                             <div class="box-body">
                                 <?php if ($this->session->flashdata('msg')) { ?>
                                     <?php echo $this->session->flashdata('msg') ?>
@@ -200,14 +200,14 @@
                                                     <li> <i class="fa fa-money"></i>
                                                         <?php echo $feetype_value->code . " " . $currency_symbol . $feetype_value->amount; ?> &nbsp;&nbsp;
                                                         <?php if ($this->rbac->hasPrivilege('fees_master', 'can_edit')) { ?>
-                                                            <a href="<?php echo base_url(); ?>admin/feemaster/edit/<?php echo $feetype_value->id ?>"   data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                            <a href="<?php echo base_url(); ?>wadmin/feemaster/edit/<?php echo $feetype_value->id ?>"   data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                                 <i class="fa fa-pencil"></i>
                                                             </a>&nbsp;
                                                             <?php
                                                         }
                                                         if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) {
                                                             ?>
-                                                            <a href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                            <a href="<?php echo base_url(); ?>wadmin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
                                                         <?php } ?>
@@ -222,13 +222,13 @@
 
                                         <td class="mailbox-date pull-right">
                                             <?php if ($this->rbac->hasPrivilege('fees_group_assign', 'can_view')) { ?>
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/feemaster/assign/<?php echo $feegroup->id ?>"
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/feemaster/assign/<?php echo $feegroup->id ?>"
                                                    class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('assign / view'); ?>">
                                                     <i class="fa fa-tag"></i>
                                                 </a>
                                             <?php } ?>
                                             <?php if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) { ?>
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/feemaster/deletegrp/<?php echo $feegroup->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/feemaster/deletegrp/<?php echo $feegroup->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                     <i class="fa fa-remove"></i>
                                                 </a>
                                             <?php } ?>

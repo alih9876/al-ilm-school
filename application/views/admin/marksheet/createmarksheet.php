@@ -29,7 +29,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <h3 class="box-title"><?php echo $this->lang->line('add'); ?> <?php echo $this->lang->line('marksheet'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form id="form1" enctype="multipart/form-data" action="<?php echo site_url('admin/marksheet') ?>"  id="certificateform" name="certificateform" method="post" accept-charset="utf-8">
+                        <form id="form1" enctype="multipart/form-data" action="<?php echo site_url('wadmin/marksheet') ?>"  id="certificateform" name="certificateform" method="post" accept-charset="utf-8">
                             <div class="box-body">
                                 <?php //echo validation_errors(); ?>
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -258,14 +258,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('design_marksheet', 'can_edit')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo site_url('admin/marksheet/edit/' . $certificate->id); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo site_url('wadmin/marksheet/edit/' . $certificate->id); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                         <?php
                                                     }
                                                     if ($this->rbac->hasPrivilege('design_marksheet', 'can_delete')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/marksheet/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/marksheet/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php } ?>
@@ -377,7 +377,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         $('.view_data').click(function () {
             var certificateid = $(this).attr("id");
             $.ajax({
-                url: "<?php echo base_url('admin/marksheet/view') ?>",
+                url: "<?php echo base_url('wadmin/marksheet/view') ?>",
                 method: "post",
                 data: {certificateid: certificateid},
                 dataType:'JSON',

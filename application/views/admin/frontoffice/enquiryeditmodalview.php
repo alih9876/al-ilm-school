@@ -8,7 +8,7 @@
     <div class="col-lg-12 col-md-12 col-sm-12">
         <!-- Horizontal Form -->
         <?php // print_r($enquiry_data); ?>
-        <form  action="<?php echo site_url('admin/enquiry') ?>" id="myForm1"  method="post"  class="ptt10">
+        <form  action="<?php echo site_url('wadmin/enquiry') ?>" id="myForm1"  method="post"  class="ptt10">
             <div class="row">
                 <div class="col-sm-4">
                     <div class="form-group">

@@ -12,7 +12,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-database"></i> <?php echo $this->lang->line('backup_history'); ?></h3>
                         <div class="box-tools pull-right">
-                            <form id="form1" action="<?php echo site_url('admin/admin/backup') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" role="form">
+                            <form id="form1" action="<?php echo site_url('wadmin/admin/backup') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" role="form">
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <?php  if($this->rbac->hasPrivilege('backup','can_add')){ ?>
                                 <button class="btn btn-primary btn-sm btn-info" type="submit" name="backup" value="backup"><i class="fa fa-plus-square-o"></i>   <?php echo $this->lang->line('create_backup'); ?></button>
@@ -46,12 +46,12 @@
                                                 <tr>
                                                     <td width="80%" class="mailbox-name"><a href="#"> <?php echo $data; ?></a></td>
                                                     <td class="mailbox-name">
-                                                        <a href="<?php echo site_url('admin/admin/downloadbackup/' . $data) ?>" class="btn btn-success btn-xs" ><i class="fa fa-download"></i> <?php echo $this->lang->line('download'); ?></a>
+                                                        <a href="<?php echo site_url('wadmin/admin/downloadbackup/' . $data) ?>" class="btn btn-success btn-xs" ><i class="fa fa-download"></i> <?php echo $this->lang->line('download'); ?></a>
                                                     </td>
                                                      <?php  if($this->rbac->hasPrivilege('restore','can_view')){ ?>
                                                     <td class="mailbox-name">
                                                        
-                                                        <form class="formrestore" action="<?php echo site_url('admin/admin/backup') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" role="form">
+                                                        <form class="formrestore" action="<?php echo site_url('wadmin/admin/backup') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" role="form">
                                                             <?php echo $this->customlib->getCSRF(); ?>
                                                             <input type="hidden" name="filename" value="<?php echo $data; ?>">
                                                             <button class="btn btn-primary btn-xs btn-warning" type="submit" name="backup" value="restore"><i class="fa fa-plus-square-o"></i>  <?php echo $this->lang->line('restore'); ?> </button>
@@ -59,7 +59,7 @@
                                                         </td>
                                                         <?php }  ?>
                                                     <td class="mailbox-name">
-                                                        <form class="formdelete" method="post" role="form" name="employeeform" id="employeeform" accept-charset="utf-8"  action="<?php echo site_url('admin/admin/dropbackup/' . $data); ?>" >
+                                                        <form class="formdelete" method="post" role="form" name="employeeform" id="employeeform" accept-charset="utf-8"  action="<?php echo site_url('wadmin/admin/dropbackup/' . $data); ?>" >
                                                         <?php echo $this->customlib->getCSRF(); ?>
                                                         <?php  if($this->rbac->hasPrivilege('backup','can_delete')){ ?>
                                                         <button class="btn btn-primary btn-xs btn-danger" type="submit" name="backup" value="restore"><i class="fa fa-trash"></i>  <?php echo $this->lang->line('delete'); ?></button>
@@ -83,7 +83,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><?php echo $this->lang->line('upload_from_local_directory'); ?></h3>
                     </div>
-                    <form role="form" action="<?php echo site_url('admin/admin/backup') ?>" method="post" enctype="multipart/form-data">
+                    <form role="form" action="<?php echo site_url('wadmin/admin/backup') ?>" method="post" enctype="multipart/form-data">
                         <?php echo $this->customlib->getCSRF(); ?>
                         <div class="box-body">
                                 <input class="filestyle form-control" data-height="30"  type="file" name="file" id="exampleInputFile" >
@@ -98,7 +98,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><?php echo $this->lang->line('cron_secret_key') ?></h3>
                     <div class="box-tools pull-right">   
-                        <a class="btn btn-primary btn-sm btn-info" data-toggle="tooltip" title="<?php echo $this->lang->line('cron_secret_key') ?>" href="<?php echo base_url()."admin/admin/addCronsecretkey/".$settinglist[0]['id'] ?>"><?php if(!empty($settinglist[0]['cron_secret_key'])){ echo $this->lang->line('regenerate'); }else{ echo $this->lang->line('generate'); } ?></a>
+                        <a class="btn btn-primary btn-sm btn-info" data-toggle="tooltip" title="<?php echo $this->lang->line('cron_secret_key') ?>" href="<?php echo base_url()."wadmin/admin/addCronsecretkey/".$settinglist[0]['id'] ?>"><?php if(!empty($settinglist[0]['cron_secret_key'])){ echo $this->lang->line('regenerate'); }else{ echo $this->lang->line('generate'); } ?></a>
                      </div>   
                         
                     </div>

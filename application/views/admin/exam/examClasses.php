@@ -124,7 +124,7 @@
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             type: "post",
-            url: base_url + "admin/examschedule/getexamscheduledetail",
+            url: base_url + "wadmin/examschedule/getexamscheduledetail",
             data: {'exam_id': exam_id, 'section_id': section_id, 'class_id': class_id},
             dataType: "json",
             success: function (response) {

@@ -14,7 +14,7 @@
                     <div class="col-md-12">
                         <?php echo $this->session->flashdata('msg') ?>
                     </div>
-                    <form role="form" action="<?php echo site_url('admin/enquiry') ?>" method="post" class="">
+                    <form role="form" action="<?php echo site_url('wadmin/enquiry') ?>" method="post" class="">
                         <div class="box-body row">
 
                             <?php echo $this->customlib->getCSRF(); ?>
@@ -402,7 +402,7 @@ foreach ($class_list as $key => $value) {
 
     function getRecord(id,status) {
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/enquiry/details/' + id+'/'+status,
+            url: '<?php echo base_url(); ?>wadmin/enquiry/details/' + id+'/'+status,
             success: function (result) {
                 $('#getdetails').html(result);
             }
@@ -411,7 +411,7 @@ foreach ($class_list as $key => $value) {
     function postRecord(id) {
 
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/enquiry/editpost/' + id,
+            url: '<?php echo base_url(); ?>wadmin/enquiry/editpost/' + id,
             type: 'POST',
             data: $("#myForm1").serialize(),
             dataType: 'json',
@@ -442,7 +442,7 @@ foreach ($class_list as $key => $value) {
 
 
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/enquiry/add/',
+            url: '<?php echo base_url(); ?>wadmin/enquiry/add/',
             type: 'POST',
             dataType: 'json',
             data: $("#formadd").serialize(),
@@ -475,7 +475,7 @@ foreach ($class_list as $key => $value) {
 
         if (confirm('<?php echo $this->lang->line('delete_confirm') ?>')) {
             $.ajax({
-                url: '<?php echo base_url(); ?>admin/enquiry/delete/' + id,
+                url: '<?php echo base_url(); ?>wadmin/enquiry/delete/' + id,
                 type: 'POST',
                 dataType: 'json',
 
@@ -507,11 +507,11 @@ foreach ($class_list as $key => $value) {
 function follow_up(id, status) {
          
             $.ajax({
-                url: '<?php echo base_url(); ?>admin/enquiry/follow_up/' + id + '/' + status,
+                url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up/' + id + '/' + status,
                 success: function (data) {
                     $('#getdetails_follow_up').html(data);
                     $.ajax({
-                        url: '<?php echo base_url(); ?>admin/enquiry/follow_up_list/' + id,
+                        url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_list/' + id,
                         success: function (data) {
                             $('#timeline').html(data);
                         },

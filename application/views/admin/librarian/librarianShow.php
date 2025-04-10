@@ -52,7 +52,7 @@
         var teacher_name = '<?php echo $librarian["name"] ?>';
         $.ajax({
             type: "post",
-            url: base_url + "admin/librarian/getlogindetail",
+            url: base_url + "wadmin/librarian/getlogindetail",
             data: {'librarian_id': librarian_id},
             dataType: "json",
             success: function (response) {

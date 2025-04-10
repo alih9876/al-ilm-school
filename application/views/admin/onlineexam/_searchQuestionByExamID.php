@@ -30,7 +30,7 @@ if (!empty($questionList)) {
                  <?php } ?>
                  <div class="rltpaddleft">
 
-                    <?php echo readmorelink($question_value->question,site_url('admin/question/read/'.$question_value->id)); ?>
+                    <?php echo readmorelink($question_value->question,site_url('wadmin/question/read/'.$question_value->id)); ?>
                     <p>
                         <b><?php echo $this->lang->line('subject')?>:</b>
                         <?php echo $question_value->subject_name; ?></p>

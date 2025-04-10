@@ -89,7 +89,7 @@
         var teacher_name = '<?php echo $teacher["name"] ?>';
         $.ajax({
             type: "post",
-            url: base_url + "admin/teacher/getlogindetail",
+            url: base_url + "wadmin/teacher/getlogindetail",
             data: {'teacher_id': teacher_id},
             dataType: "json",
             success: function (response) {

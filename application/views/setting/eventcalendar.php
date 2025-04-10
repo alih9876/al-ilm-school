@@ -331,7 +331,7 @@
 
 
         $.ajax({
-            url: "<?php echo site_url("admin/calendar/gettaskbyid/") ?>" + eventid,
+            url: "<?php echo site_url("wadmin/calendar/gettaskbyid/") ?>" + eventid,
             type: "POST",
             data: {eventid: eventid},
             dataType: 'json',
@@ -360,7 +360,7 @@
 
                             e.preventDefault();
                             $.ajax({
-                                url: "<?php echo site_url("admin/calendar/addtodo") ?>",
+                                url: "<?php echo site_url("wadmin/calendar/addtodo") ?>",
                                 type: "POST",
                                 data: new FormData(this),
                                 dataType: 'json',
@@ -395,7 +395,7 @@
                     function complete_event(id, status) {
 
                         $.ajax({
-                            url: "<?php echo site_url("admin/calendar/markcomplete/") ?>" + id,
+                            url: "<?php echo site_url("wadmin/calendar/markcomplete/") ?>" + id,
                             type: "POST",
                             data: {id: id, active: status},
                             dataType: 'json',

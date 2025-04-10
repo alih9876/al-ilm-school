@@ -75,23 +75,160 @@ class Studentfee_model extends CI_Model {
     }
 
 
+
+    /////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////
+
     public function remove($id, $sub_invoice) {
         $this->db->where('id', $id);
         $q = $this->db->get('student_fees_deposite');
         if ($q->num_rows() > 0) {
             $result = $q->row();
             $a = json_decode($result->amount_detail, true);
+            $aa = $result->amount_detail;
             unset($a[$sub_invoice]);
+            $liu = $this->customlib->getLoggedInUserData();
+            
             if (!empty($a)) {
                 $data['amount_detail'] = json_encode($a);
                 $this->db->where('id', $id);
                 $this->db->update('student_fees_deposite', $data);
+                log_message('error', 'deleting sub deposite by '.$liu['id'].$liu['username'] .$sub_invoice." Deleted deposite = ".$aa);
             } else {
+                log_message('error', 'deleting deposite by '.$liu['id'].$liu['username']."Deleted deposite = ".$id);
                 $this->db->where('id', $id);
                 $this->db->delete('student_fees_deposite');
             }
         }
     }
+    ////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////
+
+
+    public function removeDepositeVoucher($voucher_id) {
+        $this->db->distinct();
+        $this->db->select('total_paid_amount')->from('student_fees_deposite');
+        $this->db->where('voucher_id', $voucher_id);
+        $q = $this->db->get();
+        if ($q->num_rows() > 0) {
+            $result = $q->result_array();
+            if(!empty($result)){
+                $totalAmount = 0;
+                foreach ($result as $key => $r) {
+                    $totalAmount += $r['total_paid_amount'];
+                }
+            }
+         
+            if($totalAmount != 0){
+                // print_r($totalAmount);
+                // exit; 
+                $this->db->where('voucher_id', $voucher_id);
+                $this->db->delete('student_fees_deposite');
+                return  $totalAmount;
+            }
+            else{
+                return  $totalAmount;
+            }
+    }
+}
+
+
+
+
+public function removeDepositeAdjustment($adjustment_id) {
+    $this->db->distinct();
+    $this->db->select('total_paid_amount')->from('student_fees_deposite');
+    $this->db->where('adjustment_id', $adjustment_id);
+    $q = $this->db->get();
+    if ($q->num_rows() > 0) {
+        $result = $q->result_array();
+        if(!empty($result)){
+            $totalAmount = 0;
+            foreach ($result as $key => $r) {
+                $totalAmount += $r['total_paid_amount'];
+            }
+        }
+     
+        if($totalAmount != 0){
+        
+            $this->db->where('adjustment_id', $adjustment_id);
+            $this->db->delete('student_fees_deposite');
+            return  $totalAmount;
+        }
+        else{
+            return  $totalAmount;
+        }
+}
+}
+
+
+
+
+
+
+public function removeDepositeVoucherWithoutAdjustment($voucher_id) {
+    $this->db->distinct();
+    $this->db->select('total_paid_amount')->from('student_fees_deposite');
+    $this->db->where('voucher_id', $voucher_id);
+    $this->db->where('is_voucher_adjustment', 0);
+    $q = $this->db->get();
+    if ($q->num_rows() > 0) {
+        $result = $q->result_array();
+        if(!empty($result)){
+            $totalAmount = 0;
+            foreach ($result as $key => $r) {
+                $totalAmount += $r['total_paid_amount'];
+            }
+        }
+     
+        if($totalAmount != 0){
+            // print_r($totalAmount);
+            // exit; 
+            $this->db->where('voucher_id', $voucher_id);
+            $this->db->where('is_voucher_adjustment', 0);
+            $this->db->delete('student_fees_deposite');
+         
+            return  $totalAmount;
+        }
+        else{
+            return  $totalAmount;
+        }
+}
+}
+
+
+
+
+public function removeDepositeVoucherAdjustment($voucher_id) {
+    $this->db->distinct();
+    $this->db->select('total_paid_amount')->from('student_fees_deposite');
+    $this->db->where('voucher_id', $voucher_id);
+    $this->db->where('is_voucher_adjustment', 1);
+    $q = $this->db->get();
+    if ($q->num_rows() > 0) {
+        $result = $q->result_array();
+        if(!empty($result)){
+            $totalAmount = 0;
+            foreach ($result as $key => $r) {
+                $totalAmount += $r['total_paid_amount'];
+            }
+        }
+     
+        if($totalAmount != 0){
+            // print_r($totalAmount);
+            // exit; 
+            $this->db->where('voucher_id', $voucher_id);
+            $this->db->where('is_voucher_adjustment', 1);
+            $this->db->delete('student_fees_deposite');
+            return  $totalAmount;
+        }
+        else{
+            return  $totalAmount;
+        }
+}
+}
 
 
     public function add($data) {
@@ -153,5 +290,293 @@ class Studentfee_model extends CI_Model {
         $query = $this->db->query($query);
         return $query->row();
     }
+
+    public function getAllFeeVouchers(){
+        $this->db->select('fee_vouchers.*,sessions.session,students.firstname,students.lastname,students.type,staff.name as `staff_name`')->from('fee_vouchers');
+        $this->db->join('students', 'students.id = fee_vouchers.student_id');
+        $this->db->join('staff', 'staff.id = fee_vouchers.paid_by','left');
+        $this->db->join('sessions', 'sessions.id = fee_vouchers.current_session_id','left');
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        // $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+    public function getAllStudentFeeVouchersWithSearch($student_id,$session_id = null){
+        $this->db->select('fee_vouchers.*,sessions.session,students.firstname,students.lastname,students.type,staff.name as `staff_name`')->from('fee_vouchers');
+        $this->db->join('students', 'students.id = fee_vouchers.student_id');
+        $this->db->join('staff', 'staff.id = fee_vouchers.paid_by','left');
+        $this->db->join('sessions', 'sessions.id = fee_vouchers.current_session_id','left');
+
+        if($session_id != null){
+            $this->db->where('fee_vouchers.current_session_id', $session_id);
+        }
+        $this->db->where('fee_vouchers.student_id', $student_id);
+        // $this->db->where('student_fees.date <=', $end_date);
+        // $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+
+
+    public function getAllStudentFeeVouchersWithClassAndSection($class_id,$section_id,$month_year){
+        // print_r($month_year);
+        // exit;
+        $this->db->select('fee_vouchers.*,student_session.class_id,student_session.section_id')->from('fee_vouchers');
+        $this->db->join('student_session', 'student_session.id = fee_vouchers.student_session_id');
+     
+        $this->db->where('fee_vouchers.month_year', $month_year);
+        // $this->db->where('student_fees.date <=', $end_date);
+        $this->db->where('student_session.class_id', $class_id);
+        $this->db->where('student_session.section_id', $section_id);
+        $this->db->order_by('fee_vouchers.id','asc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+
+    public function getVoucherSerialNumber($voucher_id){
+        $this->db->select('fee_vouchers.serial_number')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.id', $voucher_id);
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        // $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+    public function getVoucherItems($voucher_id){
+        $this->db->select('fee_voucher_items.*,fee_groups.name as `fee_group_name`,feetype.code as `fee_type_name`')->from('fee_voucher_items');
+        $this->db->join('fee_groups_feetype', 'fee_groups_feetype.id = fee_voucher_items.fee_groups_feetype_id');
+        $this->db->join('fee_groups', 'fee_groups.id = fee_groups_feetype.fee_groups_id');
+        $this->db->join('feetype', 'feetype.id = fee_groups_feetype.feetype_id');
+        $this->db->where('fee_voucher_items.fee_voucher_id', $voucher_id);
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        // $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->order_by('fee_voucher_items.id','asc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+    public function getVoucherDetail($voucher_id){
+        $this->db->select('fee_vouchers.*,students.type,student_session.equal_one_time_instalment,student_session.equal_monthly_instalment
+        ,student_session.equal_quartely_instalment,student_session.equal_biannual_instalment,students.firstname,students.guardian_name,students.current_address,students.image,classes.class,sections.section,students.lastname,students.type,staff.name as `staff_name`')->from('fee_vouchers');
+        $this->db->join('students', 'students.id = fee_vouchers.student_id');
+        $this->db->join('student_session', 'student_session.student_id = students.id');
+        $this->db->join('classes', 'classes.id = student_session.class_id');
+        $this->db->join('sections', 'sections.id = student_session.section_id');
+        $this->db->join('staff', 'staff.id = fee_vouchers.paid_by','left');
+        $this->db->where('fee_vouchers.id', $voucher_id);
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        // $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->order_by('fee_vouchers.id','asc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+
+    public function removeFeeVoucher($voucher_id){
+
+        // $this->db->select()->from('student_fees_master');
+        $this->db->where('voucher_id', $voucher_id);
+        $this->db->delete('student_fees_master'); 
+        // $query1 = $this->db->get();
+        // if ($query1->num_rows() > 0) {
+        // }
+      
+        // $this->db->select()->from('student_fees_deposite');
+        $this->db->where('voucher_id', $voucher_id);
+        $this->db->delete('student_fees_deposite'); 
+        // $query2 = $this->db->get();
+        // if ($query2->num_rows() > 0) {
+          
+        // }
+      
+        // $this->db->select()->from('fee_voucher_items');
+        $this->db->where('fee_voucher_id', $voucher_id);
+        $this->db->delete('fee_voucher_items'); 
+        // $query3 = $this->db->get();
+        // if ($query3->num_rows() > 0) {
+           
+        // }
+     
+        // $this->db->select()->from('fee_vouchers');
+        $this->db->where('id', $voucher_id);
+        $this->db->delete('fee_vouchers'); 
+        // $query4 = $this->db->get();
+        // if ($query4->num_rows() > 0) {
+         
+        // }
+
+        return TRUE;
+        // print_r($query4->num_rows());
+        // exit;
+    }
+
+
+
+    public function getAllStudentVouchersOnly($student_session_id){
+        $this->db->select('fee_vouchers.*,sessions.session,students.firstname,students.lastname,students.type,staff.name as `staff_name`')->from('fee_vouchers');
+        $this->db->join('students', 'students.id = fee_vouchers.student_id');
+        $this->db->join('staff', 'staff.id = fee_vouchers.paid_by','left');
+        $this->db->join('sessions', 'sessions.id = fee_vouchers.current_session_id','left');
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        $this->db->where('fee_vouchers.student_session_id', $student_session_id);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+    public function SearchVoucherIDBySerialNumber($serial_number){
+        $this->db->select('fee_vouchers.id,fee_vouchers.due_date,fee_vouchers.student_session_id,fee_vouchers.is_paid,fee_vouchers.is_payable')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.serial_number', $serial_number);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+    
+    public function getTotalAmountByVoucherID($voucher_id){
+        $this->db->select('fee_vouchers.net_amount')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.id', $voucher_id);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+    public function getAllVouchersStudent(){
+        $this->db->select('fee_vouchers.student_id')->from('fee_vouchers');
+        $this->db->order_by('fee_vouchers.id','asc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+    
+
+      
+    public function getStudentTypeByID($student_id){
+        $this->db->select('students.type')->from('students');
+        $this->db->where(' students.id', $student_id);
+        $this->db->order_by('students.id','asc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+    public function getStudentLatestChallan($student_id){
+        $this->db->select()->from('fee_vouchers');
+        $this->db->where('fee_vouchers.student_id', $student_id);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+
+    public function getStudentTotalChallanCount($student_id,$current_session){
+        $this->db->select()->from('fee_vouchers');
+        $this->db->where('fee_vouchers.student_id', $student_id);
+        $this->db->where('fee_vouchers.current_session_id', $current_session);
+        $this->db->order_by('fee_vouchers.id','asc');
+        $query = $this->db->get();
+        return $query->num_rows(); 
+    }
+
+
+
+
+
+    public function getStudentFine($student_id,$current_session){
+        $this->db->select('fee_vouchers.total_fine')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.student_id', $student_id);
+        $this->db->where('fee_vouchers.current_session_id', $current_session);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+    public function getStudentFineBySession($student_session_id,$current_session){
+        $this->db->select('fee_vouchers.total_fine')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.student_session_id', $student_session_id);
+        $this->db->where('fee_vouchers.current_session_id', $current_session);
+        $this->db->order_by('fee_vouchers.id','asc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+    public function getLastVoucherDate($student_id,$current_session){
+    
+        $this->db->select('fee_vouchers.due_date')->from('fee_vouchers');
+        $this->db->where('fee_vouchers.student_id', $student_id);
+        $this->db->where('fee_vouchers.current_session_id', $current_session);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+
+    public function getLatestChallanItems($voucher_id){
+        $this->db->select()->from('fee_voucher_items');
+        $this->db->where('fee_voucher_items.fee_voucher_id', $voucher_id);
+        $this->db->order_by('fee_voucher_items.id','asc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+
+    public function getStudentLatestSessionID($student_id,$current_session_id = null){
+        $this->db->select('student_session.id,student_session.student_id')->from('student_session');
+        $this->db->where('student_session.student_id', $student_id);
+        if($current_session_id != null){
+            $this->db->where('student_session.session_id', $current_session_id); 
+        }
+        $this->db->order_by('student_session.id','desc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+
+    public function getStudentSessionDetail($student_id){
+        $this->db->select()->from('student_session');
+        $this->db->where('student_session.student_id', $student_id);
+        $this->db->order_by('student_session.id','asc');
+        $query = $this->db->get();
+        return $query->row_array(); 
+    }
+
+
+
+    public function getStudentsWithVoucher($current_session_id){
+        $this->db->select('fee_vouchers.student_id')->from('fee_vouchers');
+        // $this->db->where('student_fees.date >=', $start_date);
+        // $this->db->where('student_fees.date <=', $end_date);
+        $this->db->where('fee_vouchers.current_session_id', $current_session_id);
+        $this->db->order_by('fee_vouchers.id','desc');
+        $query = $this->db->get();
+        return $query->result_array(); 
+    }
+
+
+
+
 
 }

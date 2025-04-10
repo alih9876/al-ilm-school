@@ -54,7 +54,7 @@
         
             //$('#status_data').val();
             $.ajax({
-                url: '<?php echo base_url(); ?>admin/enquiry/follow_up_delete/' + follow_up_id + '/' + enquiry_id,
+                url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_delete/' + follow_up_id + '/' + enquiry_id,
 
                 success: function (data) {
                    // alert(status);
@@ -77,7 +77,7 @@
 
         $.ajax({
 
-            url: '<?php echo base_url(); ?>admin/enquiry/follow_up/' + id + "/"+status,
+            url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up/' + id + "/"+status,
 
             success: function (data) {
 
@@ -85,7 +85,7 @@
 
                 $.ajax({
 
-                    url: '<?php echo base_url(); ?>admin/enquiry/follow_up_list/' + id,
+                    url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_list/' + id,
 
                     success: function (data) {
                         $('#timeline').html(data);

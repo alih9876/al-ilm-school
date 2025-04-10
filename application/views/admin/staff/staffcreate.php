@@ -9,7 +9,7 @@
             <div class="col-md-12">
                 <div class="box box-primary">
 
-                    <form id="form1" action="<?php echo site_url('admin/staff/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                    <form id="form1" action="<?php echo site_url('wadmin/staff/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                         <div class="box-body">
                             <div class="alert alert-info">
                                 Staff email is their login username, password is generated automatically and send to staff email. Superadmin can change staff password on their staff profile page.
@@ -17,7 +17,7 @@
                             </div>
                             <div class="tshadow mb25 bozero">    
                                 <div class="box-tools pull-right pt3">
-                                    <a class="btn btn-sm btn-primary" href="<?php echo base_url(); ?>admin/staff/import" autocomplete="off"><i class="fa fa-plus"></i> <?php echo $this->lang->line('import') . " " . $this->lang->line('staff') ?></a> 
+                                    <a class="btn btn-sm btn-primary" href="<?php echo base_url(); ?>wadmin/staff/import" autocomplete="off"><i class="fa fa-plus"></i> <?php echo $this->lang->line('import') . " " . $this->lang->line('staff') ?></a> 
 
                                 </div>
                                 <h4 class="pagetitleh2"><?php echo $this->lang->line('basic_information'); ?> </h4>

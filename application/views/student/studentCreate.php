@@ -199,6 +199,19 @@
                 <?php } ?>
             </div>
             <div class="row">
+            <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="exampleInputFile"> <?php echo "Type"; ?></label><small class="req"> *</small>
+                            <select class="form-control" name="student_type">
+                                <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                <option value="schooling"><?php echo "Schooling"; ?></option>
+                                <option value="college"><?php echo "College"; ?></option>
+                            ?>
+                        </select>
+                        <span class="text-danger"><?php echo form_error('student_type'); ?></span>
+                    </div>
+                </div>
+
               <?php if ($sch_setting->admission_date) {  ?>
                 <div class="col-md-3">
                     <div class="form-group">
@@ -317,7 +330,7 @@
             </div>
             <div class="row">
                 <?php
-                echo display_custom_fields('students');
+                echo display_custom_fields('students',false,array(),'1');
                 ?>
             </div>
 
@@ -861,12 +874,6 @@
         getHostel(hostel_id, hostel_room_id);
         getSectionByClass(class_id, section_id);
 
-        $(document).on('change', '#class_id', function (e) {
-            $('#section_id').html("");
-            var class_id = $(this).val();
-            getSectionByClass(class_id, 0);
-        });
-
 
 
         $('.datetime').datetimepicker({
@@ -877,7 +884,11 @@
         $("#btnreset").click(function () {
             $("#form1")[0].reset();
         });
-
+        $(document).on('change', '#class_id', function (e) {
+            $('#section_id').html("");
+            var class_id = $(this).val();
+            getSectionByClass(class_id, 0);
+        });
 
         $(document).on('change', '#hostel_id', function (e) {
             var hostel_id = $(this).val();
@@ -898,7 +909,7 @@
                     type: "GET",
                     url: base_url + "sections/getByClass",
                     data: {'class_id': class_id},
-                    dataType: "json",
+                    dataType:'json',
                     beforeSend: function(){
                      $('#section_id').addClass('dropdownloading');
                  },
@@ -911,9 +922,14 @@
                         }
                         div_data += "<option value=" + obj.section_id + " " + sel + ">" + obj.section + "</option>";
                     });
+                 
                     $('#section_id').append(div_data);
                 },
-                complete: function(){
+                error: function (data) {
+                   console.log(data)
+                 },
+                complete: function(data){
+                    // console.log(data)
                   $('#section_id').removeClass('dropdownloading');
               }
           });
@@ -934,7 +950,7 @@
           var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
           $.ajax({
             type: "GET",
-            url: baseurl + "admin/hostelroom/getRoom",
+            url: baseurl + "wadmin/hostelroom/getRoom",
             data: {'hostel_id': hostel_id},
             dataType: "json",
             beforeSend: function(){
@@ -961,6 +977,8 @@
   }
 
 });
+
+        
     function auto_fill_guardian_address() {
         if ($("#autofill_current_address").is(':checked'))
         {

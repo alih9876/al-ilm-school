@@ -44,7 +44,7 @@ class Book extends Student_Controller {
                 'description' => $this->input->post('description')
             );
             $this->book_model->addbooks($data);
-            redirect('admin/book/index');
+            redirect('wadmin/book/index');
         }
     }
 
@@ -85,14 +85,14 @@ class Book extends Student_Controller {
 
             $this->book_model->addbooks($data);
             $this->session->set_flashdata('msg', '<div feemaster="alert alert-success text-center">book details added to Database!!!</div>');
-            redirect('admin/book/index');
+            redirect('wadmin/book/index');
         }
     }
 
     function delete($id) {
         $data['title'] = 'Fees Master List';
         $this->book_model->remove($id);
-        redirect('admin/book/index');
+        redirect('wadmin/book/index');
     }
 
     public function issue() {

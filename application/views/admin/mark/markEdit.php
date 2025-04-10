@@ -19,7 +19,7 @@
                         <h3 class="box-title"><?php echo $title; ?></h3>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form action="<?php echo site_url("admin/exam/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url("wadmin/exam/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>

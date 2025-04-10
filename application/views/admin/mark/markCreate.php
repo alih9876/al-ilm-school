@@ -14,7 +14,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form action="<?php echo site_url('admin/mark/create') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
+                    <form action="<?php echo site_url('wadmin/mark/create') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
                         <div class="box-body">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -92,7 +92,7 @@
                             <?php
                             if (!empty($examSchedule)) {
                                 ?>
-                                <form role="form" id=""  class="addmarks-form"  method="post" action="<?php echo site_url('admin/mark/create') ?>">
+                                <form role="form" id=""  class="addmarks-form"  method="post" action="<?php echo site_url('wadmin/mark/create') ?>">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <input type="hidden" name="class_id" value="<?php echo $class_id; ?>">
                                     <input type="hidden" name="section_id" value="<?php echo $section_id; ?>">

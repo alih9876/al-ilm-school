@@ -10,7 +10,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         <h1><i class="fa fa-sitemap"></i> <?php echo $this->lang->line('human_resource'); ?>
             <?php if ($this->rbac->hasPrivilege('staff', 'can_add')) { ?>
                 <small class="pull-right">
-                    <a href="<?php echo base_url(); ?>admin/staff/create" class="btn btn-primary btn-sm"   >
+                    <a href="<?php echo base_url(); ?>wadmin/staff/create" class="btn btn-primary btn-sm"   >
                         <i class="fa fa-plus"></i> <?php echo $this->lang->line('add_staff'); ?>
                     </a>
                 </small>
@@ -26,7 +26,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                         <div class="box-tools pull-right">
                             <small class="pull-right">
-                                <?php if ($this->rbac->hasPrivilege('staff', 'can_add')) { ?> <a href="<?php echo base_url(); ?>admin/staff/create" class="btn btn-primary btn-sm"   >
+                                <?php if ($this->rbac->hasPrivilege('staff', 'can_add')) { ?> <a href="<?php echo base_url(); ?>wadmin/staff/create" class="btn btn-primary btn-sm"   >
                         <i class="fa fa-plus"></i> <?php echo $this->lang->line('add_staff'); ?>
                             </a><?php } ?>
                         </small>
@@ -37,7 +37,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/staff') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/staff') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-12">
                                             <div class="form-group"> 
@@ -70,7 +70,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/staff') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/staff') ?>" method="post" class="">
 <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-12">
                                             <div class="form-group">
@@ -138,7 +138,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <td><?php echo $staff['employee_id']; ?></td>
                                                     <td><?php echo $staff['biometric_id']; ?></td>
                                                     <td>
-                                                        <a <?php if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) { ?> href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $staff['id']; ?>"
+                                                        <a <?php if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) { ?> href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $staff['id']; ?>"
             <?php } ?>><?php echo $staff['name'] . " " . $staff['surname']; ?>
                                                         </a>
                                                     </td>
@@ -166,7 +166,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     ?>
                                                     <td class="pull-right">
             <?php if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) { ?>
-                                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
+                                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
                                                                 <i class="fa fa-reorder"></i>
                                                             </a>
             <?php } if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) {
@@ -186,7 +186,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
             if($a == 1){
                if ($this->rbac->hasPrivilege('staff', 'can_edit')) {
              ?>
-                                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/staff/edit/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/staff/edit/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                                 <i class="fa fa-pencil"></i>
                                                             </a>
                                                 <?php } } }?>
@@ -239,7 +239,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                             <div class="stafficons">
            
             <?php if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) { ?>
-                                                                    <a title="<?php echo $this->lang->line('show'); ?>"  href="<?php echo base_url() . "admin/staff/profile/" . $staff["id"] ?>"><i class="fa fa-navicon"></i></a>
+                                                                    <a title="<?php echo $this->lang->line('show'); ?>"  href="<?php echo base_url() . "wadmin/staff/profile/" . $staff["id"] ?>"><i class="fa fa-navicon"></i></a>
             <?php } ?>
                                                 <?php if ($this->rbac->hasPrivilege('can_see_other_users_profile', 'can_view')) {
             $a = 0 ;
@@ -257,7 +257,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             if($a == 1){                                
                 if ($this->rbac->hasPrivilege('staff', 'can_edit')) {
                                                  ?>
-                                                       <a title="<?php echo $this->lang->line('edit'); ?>"  href="<?php echo base_url() . "admin/staff/edit/" . $staff["id"] ?>"><i class=" fa fa-pencil"></i></a>
+                                                       <a title="<?php echo $this->lang->line('edit'); ?>"  href="<?php echo base_url() . "wadmin/staff/edit/" . $staff["id"] ?>"><i class=" fa fa-pencil"></i></a>
                                                 <?php } } }?>
                                                             </div>
                                                         </div>

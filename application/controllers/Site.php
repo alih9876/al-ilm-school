@@ -37,24 +37,54 @@ class Site extends Public_Controller {
 
     function process_present_students(){
         $sch_setting = $this->setting_model->getSchoolDetail();
-        $logs = $this->stuattendence_model->periodic_biometric_students($sch_setting->session_id);
+      
+        $command = 'start /B php C:\xampp\htdocs\wca/index.php site run_background_task';
+        // $command = 'start /B php ' . FCPATH . 'index.php site run_background_task';
+        exec($command);
+       echo 'Present Students Attendance Being Processed In Background!';   
     }
-    function process_absent_students(){
+
+    function run_background_task()
+    {
+       $logs = $this->stuattendence_model->periodic_biometric_students($sch_setting->session_id);
+    }
+
+    function process_absent_students($date =  NULL){
+        if($date == NULL)
+        $date = date("Y-m-d");
+        // RunInBackground();
+        $this->process_absent($date);
+    }
+
+    function process_absent($date){
         $sch_setting = $this->setting_model->getSchoolDetail();
-        $logs = $this->stuattendence_model->process_absent_students($sch_setting->session_id);
+        $logs = $this->stuattendence_model->process_absent_students($sch_setting->session_id, $date);
     }
+
+
+    
+    function process_logs(){
+        $sch_setting = $this->setting_model->getSchoolDetail();
+        $logs = $this->stuattendence_model->process_biometric($sch_setting->session_id);
+    }
+
 
 
     function login() {
 // print_r($_POST); exit;
+$app=$this->setting_model->get();
 $app_name=$this->setting_model->get();
+
 $app_name=$app_name[0]['name'];
+
+$login_image = $app[0]['login_page_image'];
 
         if ($this->auth->logged_in()) {
             $this->auth->is_logged_in(true);
         }
 
         $data = array();
+        $data['login_image'] = $login_image;
         $data['title'] = 'Login';
         $school = $this->setting_model->get();
         
@@ -116,7 +146,7 @@ $app_name=$app_name[0]['name'];
                     if (isset($_SESSION['redirect_to']))
                         redirect($_SESSION['redirect_to']);
                     else
-                        redirect('admin/admin/dashboard');
+                        redirect('wadmin/admin/dashboard');
                 }else {
                     $data['name'] = $app_name;
                     $data['error_message'] = $this->lang->line('your_account_is_disabled_please_contact_to_administrator');

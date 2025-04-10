@@ -13,7 +13,7 @@
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examgroup/examresult/' . $id) ?>" method="post" class="form-horizontal">
+                        <form role="form" action="<?php echo site_url('wadmin/examgroup/examresult/' . $id) ?>" method="post" class="form-horizontal">
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <input type="hidden" name="exam_group_class_batch_exam_subject_id" value="<?php echo $id; ?>">
@@ -204,7 +204,7 @@
 
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/batchsubject/getBatchByClass",
+                url: baseurl + "wadmin/batchsubject/getBatchByClass",
                 data: {'class_id': class_id},
                 dataType: "JSON",
                 beforeSend: function () {

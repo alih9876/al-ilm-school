@@ -231,7 +231,7 @@
                     <?php
                     if ($examSchedule['status'] == "yes") {
                         ?>
-                        <form role="form" id="" class="" method="post" action="<?php echo site_url('admin/mark/create') ?>">
+                        <form role="form" id="" class="" method="post" action="<?php echo site_url('wadmin/mark/create') ?>">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <input type="hidden" name="class_id" value="<?php echo $class_id; ?>">
                             <input type="hidden" name="section_id" value="<?php echo $section_id; ?>">

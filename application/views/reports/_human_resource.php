@@ -12,7 +12,7 @@
                                      }
                                       if(($this->rbac->hasPrivilege('payroll_report','can_view'))){ ?>
                                  <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/attendance/attendance_report'); ?>">
-                                <a href="<?php echo base_url(); ?>admin/payroll/payrollreport"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('payroll')." ".$this->lang->line('report'); ?></a>
+                                <a href="<?php echo base_url(); ?>wadmin/payroll/payrollreport"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('payroll')." ".$this->lang->line('report'); ?></a>
                             </li>
                         <?php } ?>
                                                   </ul>

@@ -45,7 +45,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     </div>    
                 <?php 
                 
-                if (isset($feeList)) {
+                if (isset($fl)) {
                     // print_r($feeList); exit;
                     ?>
                     <div class="ptt10">
@@ -81,14 +81,16 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     $fine = 0;
                                     $total = 0;
                                     $grd_total = 0;
-                                    if (empty($feeList)) {
+                                    if (empty($fl)) {
                                         ?>
                                         <?php
                                     } else {
+                                        // print_r($fl);
+                                        foreach($fl as $feeList){
                                         $count = 1;
 
                                         $a = json_decode($feeList->amount_detail);
-                                        if(!empty($sub_invoice_id)){
+                                        /*if(!empty($sub_invoice_id)){
                                             foreach ($a as $record){
                                                 if($sub_invoice_id==$record->inv_no){
                                                     $a = new stdClass();
@@ -96,8 +98,15 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     continue;
                                                 }
                                             }
-                                        }
+                                        }*/
                                         foreach ($a as $record){
+                                            // print_r($record);
+                                            if(isset($receipt_no) && !empty($receipt_no))
+                                            if($record->receipt_no != $receipt_no)
+                                                continue;
+                                            if(isset($sub_invoice_id) && !empty($sub_invoice_id))
+                                            if($record->inv_no != $sub_invoice_id)
+                                                continue;
                                         ?>
                                         <tr>
                                             <td>
@@ -148,6 +157,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </td>
                                         </tr>
                                         <?php
+                                    }
                                         }
                                     }
                                     ?>

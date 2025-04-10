@@ -96,7 +96,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/stuattendence/index') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('wadmin/stuattendence/index') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php
                             if ($this->session->flashdata('msg')) {
@@ -200,7 +200,7 @@
                                         <?php
                                     }
                                     ?>
-                                    <form action="<?php echo site_url('admin/stuattendence/index') ?>" method="post" class="form_attendence">
+                                    <form action="<?php echo site_url('wadmin/stuattendence/index') ?>" method="post" class="form_attendence">
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="mailbox-controls">
                                             <span class="button-checkbox">

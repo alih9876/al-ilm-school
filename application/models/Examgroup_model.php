@@ -45,6 +45,21 @@ class Examgroup_model extends MY_Model
         return $query->row();
     }
 
+
+
+    public function getCollectiveExamByID($id = null)
+    {   
+        $sql = "SELECT exam_groups.name as `exam_group_name`,exam_groups.exam_type as `exam_group_type`,exam_groups.id as `exam_group_id`,exam_group_class_batch_exams.*,sessions.session FROM `exam_group_class_batch_exams`
+         INNER JOIN exam_groups on exam_groups.id= exam_group_class_batch_exams.exam_group_id
+         INNER JOIN sessions on sessions.id = exam_group_class_batch_exams.session_id
+         WHERE exam_group_class_batch_exams.id IN ($id)";
+        // $this->db->select('exam_group_class_batch_exams.*')->from('exam_group_class_batch_exams');
+        $query = $this->db->query($sql);
+        // print_r($query->result());
+        // exit;
+        return $query->row();
+    }
+
     /**
      * This function will delete the record based on the id
      * @param $id

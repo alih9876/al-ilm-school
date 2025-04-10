@@ -1,4 +1,4 @@
-<form method="post" action="<?php echo site_url('admin/examgroup/entrystudents') ?>" id="allot_exam_student">
+<form method="post" action="<?php echo site_url('wadmin/examgroup/entrystudents') ?>" id="allot_exam_student">
   <input type="hidden" name="exam_group_class_batch_exam_id" value="<?php echo $exam_id;?>">
     <?php
   

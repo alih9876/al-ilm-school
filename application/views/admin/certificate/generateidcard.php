@@ -20,7 +20,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     </div>
                     <div class="box-body">
                         <div class="row">
-                            <form role="form" action="<?php echo site_url('admin/Generateidcard/search') ?>" method="post" class="">
+                            <form role="form" action="<?php echo site_url('wadmin/Generateidcard/search') ?>" method="post" class="">
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <div class="col-sm-4">
                                     <div class="form-group"> 
@@ -79,7 +79,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 <?php
                 if (isset($resultlist)) {
                     ?>
-                    <form method="post" action="<?php echo base_url('admin/Generateidcard/generatemultiple') ?>">
+                    <form method="post" action="<?php echo base_url('wadmin/Generateidcard/generatemultiple') ?>">
                         <div  class="" id="duefee">
                           <div class="box-header ptbnull"></div>   
                             <div class="box-header ptbnull">
@@ -256,7 +256,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 alert("<?php echo $this->lang->line('no_record_selected');?>");
             } else {
                 $.ajax({
-                    url: '<?php echo site_url("admin/Generateidcard/generatemultiple") ?>',
+                    url: '<?php echo site_url("wadmin/Generateidcard/generatemultiple") ?>',
                     type: 'post',
                     dataType: "html",
                     data: {'data': JSON.stringify(array_to_print), 'class_id': classId, 'id_card': idCard, },

@@ -153,7 +153,7 @@
     function edit(id){
         $('#modal-title').html('<?php echo $this->lang->line('edit')." ".$this->lang->line('event')?>');
         $.ajax({
-            url: "<?php echo site_url("admin/alumni/get_event") ?>/"+id,
+            url: "<?php echo site_url("wadmin/alumni/get_event") ?>/"+id,
             type: "POST",
            
             dataType: 'json',
@@ -197,7 +197,7 @@
    
     ],
     ajax: {
-    url: base_url+"admin/alumni/getevent?grade=1",
+    url: base_url+"wadmin/alumni/getevent?grade=1",
     modal: true, 
     
     }
@@ -225,7 +225,7 @@
         var $this = $(this).find("button[type=submit]:focus");
 
         $.ajax({
-            url: "<?php echo site_url("admin/alumni/add_event") ?>",
+            url: "<?php echo site_url("wadmin/alumni/add_event") ?>",
             type: "POST",
             data: new FormData(this),
             dataType: 'json',

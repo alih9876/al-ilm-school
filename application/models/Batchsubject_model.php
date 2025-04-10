@@ -21,7 +21,7 @@ class Batchsubject_model extends CI_Model
  // public function getExamSubjects($id = null)
  //    {
 
- //        $this->db->select('exam_group_class_batch_exam_subjects.*,subjects.name as `subject_name`,subjects.code as `subject_code`,subjects.type as `subject_type`')->from('exam_group_class_batch_exam_subjects');
+ //        $this->db->select('exam_group_class_batch_exam_getExamSubjectssubjects.*,subjects.name as `subject_name`,subjects.code as `subject_code`,subjects.type as `subject_type`')->from('exam_group_class_batch_exam_subjects');
     
  //        $this->db->join('subjects', 'subjects.id = exam_group_class_batch_exam_subjects.subject_id');
  //        $this->db->where('exam_group_class_batch_exam_subjects.exam_group_class_batch_exams_id', $id);
@@ -33,9 +33,54 @@ class Batchsubject_model extends CI_Model
  //        $result = $query->result();
  //        return $result;
  //    }
+
+
+ public function getCollectiveExamSubjects($id = null)
+ {
+    $id = explode(',',$id);
+    // print_r($id[0]);
+    // exit;
+     $subject_condition=0;
+     $userdata = $this->customlib->getUserData();
+     $role_id = $userdata["role_id"];
+    if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+       if($userdata["class_teacher"] == 'yes') {
+            $my_classes=$this->teacher_model->my_classes($userdata['id']);
+          if(!empty($my_classes)){
+                 $subject_condition=0;
+           }else{
+             $subject_condition=1;
+            $my_subjects=$this->teacher_model->get_examsubjects($userdata['id']);
+             }
+          }
+        } 
+     $this->db->select('exam_group_class_batch_exam_subjects.*,subjects.name as `subject_name`,subjects.code as `subject_code`,subjects.type as `subject_type`')->from('exam_group_class_batch_exam_subjects');
+ 
+     $this->db->join('subjects', 'subjects.id = exam_group_class_batch_exam_subjects.subject_id');
+     $this->db->where('exam_group_class_batch_exam_subjects.exam_group_class_batch_exams_id', $id[0]);
+     if($subject_condition==1){
+          $this->db->where_in('subjects.id',$my_subjects);
+     }
+
+     $this->db->order_by('exam_group_class_batch_exam_subjects.id');
+
+     $query = $this->db->get();
+
+    //  $result = $query->row();
+     $result = $query->result();
+    //  print_r($result);
+    //  exit;
+     return $result;
+ }
+
+
+
+
+
     public function getExamSubjects($id = null)
     {
-
+        // print_r($id);
+        // exit;
         $subject_condition=0;
         $userdata = $this->customlib->getUserData();
        
@@ -55,16 +100,10 @@ class Batchsubject_model extends CI_Model
               }else{
                 $subject_condition=1;
                $my_subjects=$this->teacher_model->get_examsubjects($userdata['id']);
-               
-               
- 
-
-  
                 }
              }
            } 
       
-
         $this->db->select('exam_group_class_batch_exam_subjects.*,subjects.name as `subject_name`,subjects.code as `subject_code`,subjects.type as `subject_type`')->from('exam_group_class_batch_exam_subjects');
     
         $this->db->join('subjects', 'subjects.id = exam_group_class_batch_exam_subjects.subject_id');

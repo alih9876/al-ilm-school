@@ -14,7 +14,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 <div class="box-header with-border">
 <h3 class="box-title"><?php echo $this->lang->line('import')." ".$this->lang->line('book')?></h3>
                         <div class="pull-right box-tools">                            
-                            <a href="<?php echo site_url('admin/book/exportformat') ?>">
+                            <a href="<?php echo site_url('wadmin/book/exportformat') ?>">
                                 <button class="btn btn-primary btn-sm"><i class="fa fa-download"></i> <?php echo $this->lang->line('dl_sample_import'); ?></button>
                             </a>
                         </div>
@@ -93,7 +93,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 </table>        
                 </div>
                 <hr/>
-                   <form action="<?php echo site_url('admin/book/import') ?>"  id="employeeform" name="employeeform" method="post" enctype="multipart/form-data">
+                   <form action="<?php echo site_url('wadmin/book/import') ?>"  id="employeeform" name="employeeform" method="post" enctype="multipart/form-data">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">

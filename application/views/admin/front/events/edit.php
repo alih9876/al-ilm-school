@@ -57,7 +57,7 @@
     <!-- Main content -->
     <section class="content">
         <div class="row">
-            <form id="form1" action="<?php echo site_url('admin/front/events/edit/' . $result['slug']) ?>" enctype="multipart/form-data" id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+            <form id="form1" action="<?php echo site_url('wadmin/front/events/edit/' . $result['slug']) ?>" enctype="multipart/form-data" id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                 <div class="col-md-9">
                     <!-- Horizontal Form -->
                     <div class="box box-primary">
@@ -260,7 +260,7 @@
             $('.modal-media-body').html("");
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/front/media/getMedia",
+                url: baseurl + "wadmin/front/media/getMedia",
                 dataType: 'text',
                 data: {},
                 beforeSend: function () {

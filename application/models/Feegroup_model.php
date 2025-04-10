@@ -26,6 +26,84 @@ class Feegroup_model extends MY_Model {
         }
     }
 
+
+    public function checkFeeGroupByName($name) {
+        $this->db->select()->from('fee_groups');
+        $this->db->where('is_system', 0);
+        $this->db->where('name', $name);
+        $this->db->or_where('name', $name);
+        $this->db->order_by('id','desc');
+        $query = $this->db->get();
+        // print_r($query->row_array());
+        // exit;
+        return $query->row_array();
+    }
+
+
+
+    function getArrearFeeGroupID() {
+        $this->db->select('fee_groups.id')->from('fee_groups');
+        $this->db->where('name', 'ARREARS');
+        $this->db->or_where('name', 'Arrears');
+        $query = $this->db->get();
+        if ($query->num_rows() > 0) {
+            return $query->row_array();
+        } else {
+            return FALSE;
+        }
+    }
+
+
+    public function getAnnualGroupIDByName() {
+        $this->db->select()->from('fee_groups');
+        $this->db->where('is_system', 0);
+        $this->db->where('name', "ANNUAL CHARGES");
+        $this->db->or_where('name', "Annual Charges");
+        $this->db->or_where('name', "annual charges");
+        $this->db->order_by('id');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
+    public function getAdmissionGroupIDByName() {
+        $this->db->select()->from('fee_groups');
+        $this->db->where('is_system', 0);
+        $this->db->where('name', "ADMISSION CHARGES");
+        $this->db->or_where('name', "Admission Charges");
+        $this->db->or_where('name', "admission charges");
+        $this->db->order_by('id');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
+
+    public function getTutionGroupIDsByName() {
+        $this->db->select()->from('fee_groups');
+        $this->db->where('is_system', 0);
+        $this->db->where('name', "TUTION FEE ( SCIENCE )");
+        $this->db->or_where('name', "TUTION FEE ( COMMERECE )");
+        $this->db->or_where('name', "TUTION FEE ( ARTS )");
+        $this->db->or_where('name', "TUTION FEE M.COM FUU");
+        $this->db->or_where('name', "TUTION FEE M.COM SU");
+        $this->db->or_where('name', "Tution Fee ( SCIENCE )");
+        $this->db->or_where('name', "Tution Fee ( COMMERECE )");
+        $this->db->or_where('name', "Tution Fee ( ARTS )");
+        $this->db->or_where('name', "Tution Fee M.COM FUU");
+        $this->db->or_where('name', "Tution Fee M.COM SU");
+        $this->db->or_where('name', "Tution fee ( SCIENCE )");
+        $this->db->or_where('name', "Tution fee ( COMMERECE )");
+        $this->db->or_where('name', "Tution fee ( ARTS )");
+        $this->db->or_where('name', "Tution fee M.COM FUU");
+        $this->db->or_where('name', "Tution fee M.COM SU");
+        
+        $this->db->order_by('id');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
     /**
      * This function will delete the record based on the id
      * @param $id
@@ -93,7 +171,7 @@ class Feegroup_model extends MY_Model {
 				return false;
 
 			} else {
-				return $id;
+				return $record_id;
 			}
     }
 
@@ -133,5 +211,50 @@ class Feegroup_model extends MY_Model {
             return FALSE;
         }
     }
+
+
+    function getActiveFeeGroups($session_id,$month_name = null,$month_name_capital= null,$month_name_small = null) {
+      
+        $this->db->select('fee_groups.*')->from('fee_groups');
+        $this->db->join('fee_groups_feetype', 'fee_groups_feetype.fee_groups_id = fee_groups.id');
+        // $this->db->where('fee_groups.month_number', $month_number);
+        $this->db->group_start();
+        $this->db->like('fee_groups.name', $month_name_capital, 'both');
+        $this->db->or_like('fee_groups.name', $month_name, 'both');
+        $this->db->or_like('fee_groups.name', $month_name_small, 'both');
+        $this->db->group_end();
+        $this->db->where('fee_groups_feetype.session_id', $session_id);
+        $this->db->group_by('fee_groups_feetype.fee_groups_id');
+        $this->db->order_by('fee_groups.id');
+        $query = $this->db->get();
+        if ($query->num_rows() > 0) {
+            return $query->row_array();
+        } else {
+            return FALSE;
+        }
+    }
+
+
+
+
+
+
+    function getCurrentMonthFeeGroupID( $fullMonthName1, $fullMonthName2,$fullMonthName3,$fullMonthName4) {
+        $this->db->select('fee_groups.id')->from('fee_groups');
+        $this->db->like('name', $fullMonthName1);
+        $this->db->or_like('name', $fullMonthName2);
+        $this->db->or_like('name', $fullMonthName3);
+        $this->db->or_like('name', $fullMonthName4);
+        $this->db->order_by('fee_groups.id','desc');
+        $query = $this->db->get();
+        if ($query->num_rows() > 0) {
+            return $query->row_array();
+        } else {
+            return FALSE;
+        }
+    }
+
+
+
 
 }

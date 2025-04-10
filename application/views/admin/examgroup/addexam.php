@@ -102,7 +102,7 @@
 
 <div class="modal fade" id="examModal">
     <div class="modal-dialog modal-lg">
-        <form id="formadd" action="<?php echo site_url('admin/examgroup/ajaxaddexam'); ?>">
+        <form id="formadd" action="<?php echo site_url('wadmin/examgroup/ajaxaddexam'); ?>">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -265,7 +265,7 @@
                 <h4 class="modal-title subjectmodal_header"></h4>
             </div>
             <div class="modal-body">
-                <form role="form" id="searchStudentForm" action="<?php echo site_url('admin/examgroup/subjectstudent') ?>" method="post" class="mb10">
+                <form role="form" id="searchStudentForm" action="<?php echo site_url('wadmin/examgroup/subjectstudent') ?>" method="post" class="mb10">
 
                     <input type="hidden" name="subject_id" value="0" class="subject_id">
                     <input type="hidden" name="teachersubject_id" value="0" class="teachersubject_id">
@@ -359,7 +359,7 @@
                 <h4 class="modal-title"> <?php echo $this->lang->line('exam') . " " . $this->lang->line('students') ?></h4>
             </div>
             <div class="modal-body">
-                <form role="form" id="allotStudentForm" action="<?php echo site_url('admin/examgroup/examstudent') ?>" method="post" >
+                <form role="form" id="allotStudentForm" action="<?php echo site_url('wadmin/examgroup/examstudent') ?>" method="post" >
 
                     <input type="hidden" name="exam_id" value="0" class="exam_group_class_batch_exam_id">
                     <div class="row">
@@ -438,7 +438,7 @@
 
             $.ajax({
                 type: "post",
-                url: '<?php echo site_url("admin/examgroup/deleteExam") ?>',
+                url: '<?php echo site_url("wadmin/examgroup/deleteExam") ?>',
                 dataType: 'JSON',
                 data: {'id': id},
                 beforeSend: function () {
@@ -524,7 +524,7 @@
             var exam_id = $(this).data('exam_id');
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/examgroup/getExamByID",
+                url: base_url + "wadmin/examgroup/getExamByID",
                 data: {'exam_id': exam_id},
                 dataType: "json",
                 beforeSend: function () {
@@ -575,7 +575,7 @@
             });
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/examgroup/getexamSubjects",
+                url: base_url + "wadmin/examgroup/getexamSubjects",
                 data: {'exam_group_id': exam_group_id, 'class_batch_id': class_batch_id, 'exam_id': exam_id},
                 dataType: "json",
                 beforeSend: function () {
@@ -629,7 +629,7 @@
 
                 $.ajax({
                     type: "POST",
-                    url: base_url + "admin/batchsubject/getSectionByClass",
+                    url: base_url + "wadmin/batchsubject/getSectionByClass",
                     data: {'class_id': class_id},
                     dataType: "json",
                     beforeSend: function () {
@@ -665,7 +665,7 @@
 
                 $.ajax({
                     type: "POST",
-                    url: base_url + "admin/batchsubject/getBatchByClassSection",
+                    url: base_url + "wadmin/batchsubject/getBatchByClassSection",
                     data: {'class_section_id': section_id},
                     dataType: "JSON",
                     beforeSend: function () {
@@ -694,7 +694,7 @@ $('#examconnectModal').on('show.bs.modal', function (e) {
     var examgroup_id = $(e.relatedTarget).data('examgroup_id');
     $.ajax({
         type: "POST",
-        url: base_url + "admin/examgroup/connectexams",
+        url: base_url + "wadmin/examgroup/connectexams",
             data: {'examgroup_id': examgroup_id}, // serializes the form's elements.
             dataType: "JSON", // serializes the form's elements.
             beforeSend: function () {
@@ -782,7 +782,7 @@ $("#formadd").submit(function (e) {
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/examgroup/getexam",
+            url: base_url + "wadmin/examgroup/getexam",
             data: {examgroup_id: $('#examgroup_id').val()}, // serializes the form's elements.
             dataType: "JSON", // serializes the form's elements.
             beforeSend: function () {
@@ -1025,7 +1025,7 @@ $("#formadd").submit(function (e) {
         $('input[name=recordid]').val(recordid);
         $.ajax({
             type: 'POST',
-            url: baseurl + "admin/examgroup/getSubjectByExam",
+            url: baseurl + "wadmin/examgroup/getSubjectByExam",
             data: {'recordid': recordid},
             dataType: 'JSON',
             beforeSend: function () {

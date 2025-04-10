@@ -135,7 +135,7 @@
 										}; ?></td>
 										<td class="mailbox-date pull-right no-print">
 											 <?php if($this->rbac->hasPrivilege('topic','can_edit')){?>
-                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/lessonplan/edittopic/<?php echo $result_value['lesson_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
+                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/lessonplan/edittopic/<?php echo $result_value['lesson_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
                                             <?php } if($this->rbac->hasPrivilege('topic','can_delete')){?>
                                             <a data-placement="left" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="deletetopicbulk('<?php echo $result_value['lesson_id'] ?>');"><i class="fa fa-remove"></i></a> 
                                         <?php } ?>                                                   
@@ -166,10 +166,10 @@
 	function deletetopicbulk(lesson_id) {
 			if (confirm('<?PHP echo $this->lang->line('delete_confirm')?>')){
                     $.ajax({
-                        url: base_url + 'admin/lessonplan/deletetopicbulk/' + lesson_id,						
+                        url: base_url + 'wadmin/lessonplan/deletetopicbulk/' + lesson_id,						
                         success: function (res) {
                             successMsg(res.message);
-                            window.location.replace("<?php echo base_url("admin/lessonplan/topic")?>");
+                            window.location.replace("<?php echo base_url("wadmin/lessonplan/topic")?>");
                         }
 						
                     })
@@ -235,7 +235,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
+                url: base_url + 'wadmin/subjectgroup/getGroupByClassandSection',
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -284,7 +284,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
+                url: base_url + 'wadmin/subjectgroup/getGroupsubjects',
                 data: {'subject_group_id': subject_group_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -325,7 +325,7 @@ function getSectionByClass(class_id, section_id, select_control) {
        var subject_group_id=$('#subject_group_id').val();
        $.ajax({
                 type: "POST",
-                url: base_url + "admin/lessonplan/getlessonBysubjectid/"+sub_id,
+                url: base_url + "wadmin/lessonplan/getlessonBysubjectid/"+sub_id,
                 data: {'subjectid': sub_id,'class_id':class_id,'section_id':section_id,'subject_group_id':subject_group_id},
                 dataType: "json",
                 beforeSend: function () {
@@ -359,7 +359,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 	   var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
        $.ajax({
                 type: "POST",
-                url: base_url + "admin/lessonplan/getlessonBylessonid/"+lesson_id,
+                url: base_url + "wadmin/lessonplan/getlessonBylessonid/"+lesson_id,
                 data: {'lesson_id': lesson_id},
                 dataType: "json",
                 beforeSend: function () {
@@ -421,7 +421,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 			}
 		}
         $.ajax({
-            url: "<?php echo site_url("admin/lessonplan/updatetopic") ?>",
+            url: "<?php echo site_url("wadmin/lessonplan/updatetopic") ?>",
             type: "POST",
             data: new FormData(this),
             dataType: 'json',
@@ -447,7 +447,7 @@ function getSectionByClass(class_id, section_id, select_control) {
                 } else {
 
                     successMsg(res.message);
-					window.location.replace("<?php echo base_url("admin/lessonplan/topic")?>");
+					window.location.replace("<?php echo base_url("wadmin/lessonplan/topic")?>");
                 }
             },
             error: function (xhr) { // if error occured

@@ -15,7 +15,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
            <div class="col-md-12">
             <div class="box removeboxmius">
              <div class="box-header ptbnull"></div>
-            <form id='feesforward' action="<?php echo site_url('admin/onlineexam/report') ?>"  method="post" accept-charset="utf-8">
+            <form id='feesforward' action="<?php echo site_url('wadmin/onlineexam/report') ?>"  method="post" accept-charset="utf-8">
 
                         <div class="box-header with-border">
 
@@ -261,7 +261,7 @@ $count++;
         $('input[name=recordid]').val(recordid);
         $.ajax({
             type: 'POST',
-            url: baseurl + "admin/onlineexam/getstudentresult",
+            url: baseurl + "wadmin/onlineexam/getstudentresult",
             data: {'recordid': recordid,'examid':examid},
             dataType: 'JSON',
             beforeSend: function () {

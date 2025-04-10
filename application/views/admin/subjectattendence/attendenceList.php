@@ -100,7 +100,7 @@ $language1 = $this->customlib->getLanguage();
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/subjectattendence') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('wadmin/subjectattendence') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php
                             if ($this->session->flashdata('msg')) {
@@ -214,7 +214,7 @@ $language1 = $this->customlib->getLanguage();
                                     <?php
                                 }
                                 ?>
-                                <form action="<?php echo site_url('admin/subjectattendence/index') ?>" method="post" class="form_attendence">
+                                <form action="<?php echo site_url('wadmin/subjectattendence/index') ?>" method="post" class="form_attendence">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="mailbox-controls">
                                         <span class="button-checkbox">
@@ -376,7 +376,7 @@ var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFor
                             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                             $.ajax({
                                 type: "POST",
-                                url: baseurl + "admin/subjectgroup/getSubjectByClassandSectionDate",
+                                url: baseurl + "wadmin/subjectgroup/getSubjectByClassandSectionDate",
                                 data: {'class_id': class_id, 'section_id': section_id, 'date': date},
                                 dataType: "json",
                                 success: function (data) {

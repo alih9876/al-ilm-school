@@ -29,7 +29,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <h3 class="box-title"><?php echo $this->lang->line('edit'); ?> <?php echo $this->lang->line('admit'); ?> <?php echo $this->lang->line('card'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form  enctype="multipart/form-data" action="<?php echo site_url('admin/admitcard/edit/'.$admitcard->id) ?>"  id="editform" name="editform" method="post" accept-charset="utf-8">
+                        <form  enctype="multipart/form-data" action="<?php echo site_url('wadmin/admitcard/edit/'.$admitcard->id) ?>"  id="editform" name="editform" method="post" accept-charset="utf-8">
                             <div class="box-body">
                                 <?php echo validation_errors(); ?>
                                 <input type="hidden" name="id" value="<?php echo $admitcard->id;?>">
@@ -242,14 +242,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('design_admit_card', 'can_edit')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo site_url('admin/admitcard/edit/' . $certificate->id); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo site_url('wadmin/admitcard/edit/' . $certificate->id); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                         <?php
                                                     }
                                                     if ($this->rbac->hasPrivilege('design_admit_card', 'can_delete')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/admitcard/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/admitcard/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php } ?>
@@ -364,7 +364,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         $('.view_data').click(function () {
             var certificateid = $(this).attr("id");
             $.ajax({
-                url: "<?php echo base_url('admin/admitcard/view') ?>",
+                url: "<?php echo base_url('wadmin/admitcard/view') ?>",
                 method: "post",
                 data: {certificateid: certificateid},
                 dataType:'JSON',

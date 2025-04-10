@@ -13,7 +13,7 @@
         <div class="row">
             <div class="col-md-12">
                 <!-- left column -->
-                <form id="form1" action="<?php echo base_url() ?>admin/notification/add"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                <form id="form1" action="<?php echo base_url(); ?>wadmin/notification/add"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-commenting-o"></i> <?php echo $this->lang->line('compose_new_message'); ?></h3>

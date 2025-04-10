@@ -12,7 +12,7 @@
 
                             if($this->rbac->hasPrivilege('online_exam_wise_report','can_view')){
                                 ?>
-                                <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/online_examinations/online_exam_report'); ?>"><a href="<?php echo base_url() ?>admin/onlineexam/report"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('online')." ".$this->lang->line('exam')." ".$this->lang->line('wise')." ".$this->lang->line('report'); ?></a></li>
+                                <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/online_examinations/online_exam_report'); ?>"><a href="<?php echo base_url(); ?>wadmin/onlineexam/report"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('online')." ".$this->lang->line('exam')." ".$this->lang->line('wise')." ".$this->lang->line('report'); ?></a></li>
                                 <?php
                             }
                             if($this->rbac->hasPrivilege('online_exams_report','can_view')){

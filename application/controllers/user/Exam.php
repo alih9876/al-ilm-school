@@ -28,7 +28,7 @@ class Exam extends Student_Controller
             );
             $this->exam_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/exam/index');
+            redirect('wadmin/exam/index');
         }
         $stuid              = $this->session->userdata('student');
         $stu_record         = $this->student_model->getRecentRecord($stuid['student_id']);
@@ -76,7 +76,7 @@ class Exam extends Student_Controller
     {
         $data['title'] = 'Exam List';
         $this->exam_model->remove($id);
-        redirect('admin/exam/index');
+        redirect('wadmin/exam/index');
     }
 
     public function create()
@@ -120,7 +120,7 @@ class Exam extends Student_Controller
             );
             $this->exam_model->add($data);
             $this->session->set_flashdata('msg', '<div exam="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/exam/index');
+            redirect('wadmin/exam/index');
         }
     }
 

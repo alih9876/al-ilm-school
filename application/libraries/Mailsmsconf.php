@@ -22,15 +22,17 @@ class Mailsmsconf
     public function mailsms($send_for, $sender_details, $date = null, $exam_schedule_array = null)
     {
         // return;
-
+      
+        
         $send_for = $this->config_mailsms[$send_for];
 
-        // var_dump($send_for);
-//=========
         $chk_mail_sms = $this->CI->customlib->sendMailSMS($send_for);
-        // var_dump($chk_mail_sms);exit;
 
+       
+
+        // var_dump($chk_mail_sms);exit;
         if (!empty($chk_mail_sms)) {
+         
             if ($send_for == "student_admission") {
                 if ($chk_mail_sms['mail'] && $chk_mail_sms['template'] != "") {
                     $this->CI->mailgateway->sentRegisterMail($sender_details['student_id'], $sender_details['email'], $chk_mail_sms['template']);
@@ -70,11 +72,16 @@ class Mailsmsconf
                 }
             } elseif ($send_for == "absent_attendence") {
 
+             
+
                 $this->sendAbsentAttendance($chk_mail_sms, $sender_details, $date, $chk_mail_sms['template'], $exam_schedule_array);
+
+            
             }
             elseif ($send_for == "staff_attendence") {
-
-                $this->sendStaffAttendance($chk_mail_sms, $sender_details, $date, $chk_mail_sms['template'], $exam_schedule_array);
+                $this->sendStaffAttendance($chk_mail_sms, $sender_details, $date, $chk_mail_sms['template'], $exam_schedule_array);        
+            // var_dump($send_for);
+            // exit("0");
             }elseif ($send_for == "present_attendence") {
                 // echo 'prensenting';
                 $this->sendPresentAttendance($chk_mail_sms, $sender_details, $date, $chk_mail_sms['template'], $exam_schedule_array);
@@ -86,7 +93,7 @@ class Mailsmsconf
                 }
 
                 if ($chk_mail_sms['sms'] && $chk_mail_sms['template'] != "") {
-                    $this->CI->smsgateway->sendSMS($sender_details->guardian_phone, $chk_mail_sms['template'], $sender_details);
+                    $this->CI->smsgateway->sendSMS($sender_details->guardian_phone, $chk_mail_sms['template'], $sender_details,$sender_details->student_id);
                 }
 
                 if ($chk_mail_sms['notification'] && $chk_mail_sms['template'] != "") {
@@ -100,7 +107,7 @@ class Mailsmsconf
 
             }
         }
-
+     
         //===============
     }
 
@@ -122,6 +129,7 @@ class Mailsmsconf
                 foreach ($exam_result['exam_result'] as $res_key => $res_value) {
 
                     $detail = array(
+                        'student_id' => $res_value->student_id,
                         'student_name'   => $res_value->firstname . " " . $res_value->lastname,
                         'exam_roll_no'   => $res_value->exam_roll_no,
                         'email'          => $res_value->email,
@@ -156,6 +164,7 @@ class Mailsmsconf
 
     private function send_sms_class($class){
         // echo $class;exit;
+      
         $CI = &get_instance();
         $CI->db->where('id', $class);
         $CI->db->where('send_sms',1);
@@ -168,19 +177,28 @@ class Mailsmsconf
 
     public function sendAbsentAttendance($chk_mail_sms, $student_session_array, $date, $template, $subject_attendence)
     {
+
         // var_dump($chk_mail_sms);
         if ($chk_mail_sms['mail'] or $chk_mail_sms['sms'] or $chk_mail_sms['notification']) {
-            $student_result = $this->getAbsentStudentlist($student_session_array);
+          
+            $student_result = $this->getAbsentStudentlist($student_session_array);        
+    
             if (!empty($student_result)) {
-
-                foreach ($student_result as $student_result_k => $student_result_v) {
+             
+                foreach ($student_result as $student_result_v) {
                     $myDateTime = DateTime::createFromFormat('m.d.Y', $date);
+
+                 
+               
                     if($student_result_v->is_active == 'no')
                         continue;
+                       
                     if(!$this->send_sms_class($student_result_v->class_id) )
                         continue;
+                    // sleep(5);
                     $detail = array(
                         'date'                => $myDateTime->format('d-m-Y'),
+                        'student_id'       => $student_result_v->id,
                         'parent_app_key'      => $student_result_v->parent_app_key,
                         'firstname'           => $student_result_v->firstname,
                         'lastname'            => $student_result_v->lastname,
@@ -204,11 +222,14 @@ class Mailsmsconf
                         $detail['subject_type'] = $subject_attendence->type;
                     }
 
+                  
+
                     if ($chk_mail_sms['mail']) {
                         $this->CI->mailgateway->sentAbsentStudentMail($detail, $template);
 
                     }
                     if ($chk_mail_sms['sms']) {
+
                         // echo 'asdasdasdasd';exit;
                         $this->CI->smsgateway->sentAbsentStudentSMS($detail, $template);
                     }
@@ -219,15 +240,20 @@ class Mailsmsconf
                 }
             }
         }
+       
     }
 
     public function sendStaffAttendance($chk_mail_sms, $staff_list, $date, $template, $subject_attendence)
     {
 
+     
+
         $present = $staff_list['present'];
         $absent = $staff_list['absent'];
         // var_dump($chk_mail_sms);
+      
         if ($chk_mail_sms['mail'] or $chk_mail_sms['sms'] or $chk_mail_sms['notification']) {
+           
             if (!empty($present)) {
                 //Send Present SMS
                 $mlms = array();
@@ -247,6 +273,9 @@ class Mailsmsconf
                     $this->CI->db->where('id',$pres);
                     $emp = $this->CI->db->get('staff');
                     $emp = $emp->row();
+
+
+               
 
                     if($res->num_rows() > 0){
                         $rest = $res->result();
@@ -271,7 +300,11 @@ class Mailsmsconf
                             continue;
                         $mlms[] = $emp->name.' '.$emp->surname.':'.$lms;
                     }
+
+                  
                 }
+
+            
                 // var_dump($mlms);exit;
                 if(!empty($mlms)){
                     $myDateTime = DateTime::createFromFormat('Y-m-d', $date);
@@ -286,14 +319,16 @@ class Mailsmsconf
                     if(!empty($numbers)){
                         $numbers = explode(",", $numbers);
                         foreach ($numbers as $number) {
-                        // echo $number;
+                        // echo $msg;
                             $this->CI->smsgateway->sentStaffAttendanceSMS($number, $msg);
                         }
                     }
                 // exit;
                 }
-                
+              
             }
+
+         
 
             if (!empty($absent)) {
                 //Send Present SMS
@@ -312,6 +347,10 @@ class Mailsmsconf
 
                     $mlms[] = $emp->name.' '.$emp->surname."\n";
                 }
+
+                
+          
+
                 if(!empty($mlms)){
                     $myDateTime = DateTime::createFromFormat('Y-m-d', $date);
                     $mdt = $myDateTime->format('d-m-Y');
@@ -320,11 +359,18 @@ class Mailsmsconf
                 // echo 'sms sent';exit;
                     $setting = $this->CI->setting_model->getSetting();
                     $numbers = $setting->notif_numbers;
+
+                 
+
                     if(!empty($numbers)){
                         $numbers = explode(",", $numbers);
                         foreach ($numbers as $number) {
-                        // echo $number;
+                        // echo $msg;
                             $this->CI->smsgateway->sentStaffAttendanceSMS($number, $msg);
+
+                            // var_dump($numbers);
+                            // exit("91");
+
                         }
                     }
                 // exit;
@@ -332,35 +378,43 @@ class Mailsmsconf
                 
             }
         }
+
+    
         // exit;
     }
 
     public function sendPresentAttendance($chk_mail_sms, $student_session_array, $date, $template, $subject_attendence)
     {
-
+                // echo count($student_session_array);exit;
         if ($chk_mail_sms['mail'] or $chk_mail_sms['sms'] or $chk_mail_sms['notification']) {
             $student_result = $this->getAbsentStudentlist($student_session_array);
-            // echo count($student_result);exit;
             if (!empty($student_result)) {
-
+                
                 $npa = array();
-
+            
+                //Total Log entries uptil Now is 163
+                // ini_set('MAX_EXECUTION_TIME', '-1');
                 foreach ($student_result as $student_result_k => $student_result_v) {
-                    // echo 'Hello';
                     // echo $student_result_v->class_id;
                     if(!$this->send_sms_class($student_result_v->class_id) ){
                         // echo 'cant sed class';
                         continue;
                     }
-
-
+                
+                       //Total Log entries uptil Now is 162
+                    // sleep(10);
+                
+             
                     
                     $myDateTime = DateTime::createFromFormat('m.d.Y', $date);
+                
+              
                     $mdt = $myDateTime->format('Y-m-d');
                     $qr = "SELECT * FROM `student_attendences` WHERE `biometric_device_data` LIKE '%\"student_id\":\"".$student_result_v->id."%'  AND `date` = '".$mdt."' AND (`attendence_type_id` = 1 OR `attendence_type_id` = 3)";
                     $gres = $this->CI->db->query($qr);
-                    // var_dump($gres);exit;
                     $time = '';
+                    // var_dump($gres);exit;
+               
                     if($gres->num_rows() > 0){
                         $tm = $gres->row();
                         $time = date('H:i:s', strtotime($tm->check_time));
@@ -371,13 +425,17 @@ class Mailsmsconf
                         // echo 'nahi hy time';
                         continue;
                     }
+                 
                     if(empty($time)){
                         // echo 'empty hy time';
                         $npa[$student_result_v->id] = $student_result_v->firstname.' '.$student_result_v->lastname;
                         continue;
                     }
+                      //Total Log entries uptil Now is 161
+                    // ++$count;
                     $detail = array(
                         'date'                => $myDateTime->format('d-m-Y'),
+                        'student_id'       => $student_result_v->id,
                         'time'                => $time,
                         'atype'                => $atype,
                         'parent_app_key'      => $student_result_v->parent_app_key,
@@ -408,14 +466,13 @@ class Mailsmsconf
 
                     }
                     if ($chk_mail_sms['sms']) {
-
                         $this->CI->smsgateway->sentPresentStudentSMS($detail, $template);
                     }
                     if ($chk_mail_sms['notification']) {
-
                         $this->CI->smsgateway->sentPresentStudentNotification($detail, $template);
                     }
                 }
+         
                 // print_r($npa);
             }
         }
@@ -424,7 +481,10 @@ class Mailsmsconf
     public function getAbsentStudentlist($student_session_array)
     {
 
+    
         $result = $this->CI->student_model->getStudentListBYStudentsessionID($student_session_array);
+      
+        
         if (!empty($result)) {
             return $result;
         }
@@ -503,6 +563,7 @@ class Mailsmsconf
                         $student_sms_list[$student_value['mobileno']] = array(
                             'class'         => $student_value['class'],
                             'section'       => $student_value['section'],
+                            'student_id'       => $student_value['id'],
                             'homework_date' => $homework_date,
                             'submit_date'   => $submit_date,
                             'subject'       => $subject,
@@ -515,6 +576,7 @@ class Mailsmsconf
                         $student_sms_list[$student_value['guardian_phone']] = array(
                             'class'         => $student_value['class'],
                             'section'       => $student_value['section'],
+                            'student_id'       => $student_value['id'],
                             'homework_date' => $homework_date,
                             'submit_date'   => $submit_date,
                             'subject'       => $subject,

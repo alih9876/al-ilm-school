@@ -20,7 +20,7 @@
                         <h3 class="box-title">Add Call --r</h3>
                     </div><!-- /.box-header -->
 
-                    <form id="form1" action="<?php echo site_url('admin/callfollowup/addcall') ?>"   method="post" >
+                    <form id="form1" action="<?php echo site_url('wadmin/callfollowup/addcall') ?>"   method="post" >
                         <div class="box-body">
                             <!-- <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>

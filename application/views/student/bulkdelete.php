@@ -167,6 +167,7 @@ $count++;
                                         </table>
 
                                         <?php
+                                        
 if (!empty($resultlist)) {
         ?>                              
                                             <button type="submit" class="btn btn-primary pull-right btn-sm mt10" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please wait..."> <?php echo $this->lang->line('delete')?></button>

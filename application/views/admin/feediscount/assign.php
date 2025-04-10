@@ -17,7 +17,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="box-body">
                      
 
-                        <form role="form" action="<?php echo site_url('admin/feediscount/assign/' . $id) ?>" method="post" class="row">
+                        <form role="form" action="<?php echo site_url('wadmin/feediscount/assign/' . $id) ?>" method="post" class="row">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="col-sm-3">
                                 <div class="form-group">
@@ -104,7 +104,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                      
                     </div>
                 
-                <form method="post" action="<?php echo site_url('admin/feediscount/studentdiscount') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/feediscount/studentdiscount') ?>" id="assign_form">
 
 
                     <?php

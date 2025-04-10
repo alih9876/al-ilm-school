@@ -144,6 +144,23 @@
                                 </div>
 
 
+                                <div class="form-group"> <!-- Radio group !-->
+                                    <!-- <label class="control-label"><?php echo $this->lang->line('visiblility') ?></label> -->
+                                    <label class="control-label"><?php echo "Editable " ?></label>
+                                    <input type="checkbox" class="content_available" name="editable" value="1" <?php echo set_checkbox('editable', '1', (set_value('editable', $cus_field->editable) == 1) ? TRUE : FALSE); ?>>
+                                    <div class="checkbox">
+
+                                        <label>
+                                        
+                                          <!-- <?php echo $this->lang->line('on')." ".$this->lang->line('table'); ?> -->
+                                        </label>
+                                    </div>
+
+
+                                </div>
+                                
+
+
 
                             </div><!-- /.box-body -->
 
@@ -207,9 +224,9 @@
 
 
 
-                                                                    <a href="<?php echo site_url('admin/customfield/edit/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
+                                                                    <a href="<?php echo site_url('wadmin/customfield/edit/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
                                                                       data-original-title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
-                                                                    <a href="<?php echo site_url('admin/customfield/delete/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
+                                                                    <a href="<?php echo site_url('wadmin/customfield/delete/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
                                                                       data-original-title="<?php echo $this->lang->line('delete'); ?>" data-id="1" id="deleteItem"  data-toggle="modal" data-target="#confirm-delete"><i class="fa fa-remove"></i></a>
 
 
@@ -277,7 +294,7 @@
             // data.push({name: 'wordlist', value: 1});
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/customfield/updateorder",
+                url: base_url + "wadmin/customfield/updateorder",
                 data: {"items": data, "belong_to": record_name},
                 dataType: "json",
 

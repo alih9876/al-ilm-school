@@ -290,7 +290,7 @@
         $('input:radio[name=status]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'wadmin/leaverequest/leaveRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",
@@ -310,7 +310,7 @@
                 $("#detailremark").text(result.admin_remark);
                 if (result.document_file != "") {
                     var cl = "<i class='fa fa-download'></i>";
-                    $("#download_file").html('<a href=' + base_url + 'admin/staff/download/' + result.staff_id + '/' + result.document_file + ' class=btn btn-default btn-xs  data-toggle=tooltip >' + cl + '</a>');
+                    $("#download_file").html('<a href=' + base_url + 'wadmin/staff/download/' + result.staff_id + '/' + result.document_file + ' class=btn btn-default btn-xs  data-toggle=tooltip >' + cl + '</a>');
                 }
                 // if(result.status == 'approve'){
 
@@ -343,7 +343,7 @@
         var $this = $(this);
         $this.button('loading');
         $.ajax({
-            url: '<?php echo site_url("admin/leaverequest/leaveStatus") ?>',
+            url: '<?php echo site_url("wadmin/leaverequest/leaveStatus") ?>',
             type: 'post',
             data: $('#leavedetails_form').serialize(),
             dataType: 'json',
@@ -390,7 +390,7 @@
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/leaverequest/add_staff_leave") ?>",
+                url: "<?php echo site_url("wadmin/leaverequest/add_staff_leave") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -428,7 +428,7 @@
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/staff/getEmployeeByRole",
+            url: base_url + "wadmin/staff/getEmployeeByRole",
             data: {'role': role},
             dataType: "json",
             success: function (data) {
@@ -452,7 +452,7 @@
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/staff/getEmployeeByRole",
+            url: base_url + "wadmin/staff/getEmployeeByRole",
             data: {'role': role},
             dataType: "json",
             success: function (data) {
@@ -477,7 +477,7 @@
     function getLeaveTypeDDL(id, lid = '') {
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/countLeave/' + id,
+            url: base_url + 'wadmin/leaverequest/countLeave/' + id,
             type: 'POST',
             data: {lid: lid},
             //dataType: "json",
@@ -501,7 +501,7 @@
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'wadmin/leaverequest/leaveRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",

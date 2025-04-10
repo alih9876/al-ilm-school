@@ -103,7 +103,11 @@ if ($language_name != 'en') {
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/buttons.print.min.js"></script>
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/buttons.colVis.min.js" ></script>
 <script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/dataTables.responsive.min.js" ></script>
-<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/ss.custom.js" ></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/ss.custo1.js" ></script>
+<script type="text/javascript" src="<?php echo base_url(); ?>backend/dist/datatables/js/smslog1.js" ></script>
+<!-- <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.8.4/moment.min.js"></script>
+ 
+<script type="text/javascript" src="//cdn.datatables.net/plug-ins/1.10.24/dataRender/datetime.js"></script> -->
 <!-- <script src="<?php echo base_url(); ?>backend/dist/datatables/js/datetime-moment.js"></script>
  -->
 </body>
@@ -144,7 +148,7 @@ if ($this->session->flashdata('success_msg')) {
     function complete_event(id, status) {
 
         $.ajax({
-            url: "<?php echo site_url("admin/calendar/markcomplete/") ?>" + id,
+            url: "<?php echo site_url("wadmin/calendar/markcomplete/") ?>" + id,
             type: "POST",
             data: {id: id, active: status},
             dataType: 'json',
@@ -196,7 +200,7 @@ if ($this->session->flashdata('success_msg')) {
 <!-- Modal -->
 <div class="row">
     <div class="modal fade" id="sessionModal" tabindex="-1" role="dialog" aria-labelledby="sessionModalLabel">
-        <form action="<?php echo site_url('admin/admin/activeSession') ?>" id="form_modal_session" class="">
+        <form action="<?php echo site_url('wadmin/admin/activeSession') ?>" id="form_modal_session" class="">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -225,7 +229,7 @@ if ($this->session->flashdata('success_msg')) {
     function savedata(eventData) {
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/calendar/saveevent',
+            url: base_url + 'wadmin/calendar/saveevent',
             type: 'POST',
             data: eventData,
             dataType: "json",
@@ -292,7 +296,7 @@ if (isset($title)) {
 
         // color classes: [ event-blue | event-azure | event-green | event-orange | event-red ]
         events: {
-            url: base_url + 'admin/calendar/getevents'
+            url: base_url + 'wadmin/calendar/getevents'
 
         },
 
@@ -352,7 +356,7 @@ if (isset($title)) {
             return;
         }
         $.ajax({
-            url: base_url + 'admin/calendar/view_event/' + id,
+            url: base_url + 'wadmin/calendar/view_event/' + id,
             type: 'POST',
             //data: '',
             dataType: "json",
@@ -404,7 +408,7 @@ if (isset($title)) {
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/calendar/saveevent") ?>",
+                url: "<?php echo site_url("wadmin/calendar/saveevent") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -442,7 +446,7 @@ if (isset($title)) {
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/calendar/updateevent") ?>",
+                url: "<?php echo site_url("wadmin/calendar/updateevent") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -480,7 +484,7 @@ if (isset($title)) {
         }
         if (confirm("Are you sure to delete this " + msg + " !")) {
             $.ajax({
-                url: base_url + 'admin/calendar/delete_event/' + id,
+                url: base_url + 'wadmin/calendar/delete_event/' + id,
                 type: 'POST',
                 //data: '',
                 dataType: "json",
@@ -554,7 +558,7 @@ if (isset($title)) {
             var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy',]) ?>';
 
             $('.date').datetimepicker({
-                format: datetime_format,
+                format: date_format,
                 locale:
                         '<?php echo $language_name ?>',
 
@@ -591,9 +595,7 @@ if (isset($title)) {
                 type: 'POST', 
               data:{date_from:date_from,date_to:date_to},
                 success: function (res) {
-                     
                   $('#date_result').html(res);
-
                   loadDate();
                 }
 

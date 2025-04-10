@@ -184,7 +184,7 @@ class Teacher_model extends CI_Model {
         }
        
   
-   
+      
         if(!empty($ides1)){
 
             $class_ides= $ides1;

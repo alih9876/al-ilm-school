@@ -27,13 +27,13 @@
                             <i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                         <div class="box-tools pull-right">
                             <?php if ($this->rbac->hasPrivilege('class_timetable', 'can_add')) { ?>
-                                <a href="<?php echo base_url(); ?>admin/timetable/create" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('add_timetable'); ?>" >
+                                <a href="<?php echo base_url(); ?>wadmin/timetable/create" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('add_timetable'); ?>" >
                                     <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
                                 </a>
                             <?php } ?>
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/timetable/index') ?>"  method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url('wadmin/timetable/index') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">

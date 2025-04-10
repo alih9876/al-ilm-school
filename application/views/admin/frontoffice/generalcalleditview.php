@@ -15,7 +15,7 @@
                             <h3 class="box-title"><?php echo $this->lang->line('edit'); ?> <?php echo $this->lang->line('phone_call_log'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form id="form1" action="<?php echo site_url('admin/generalcall/edit/' . $Call_data['id']) ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
+                        <form id="form1" action="<?php echo site_url('wadmin/generalcall/edit/' . $Call_data['id']) ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">
 
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -136,12 +136,12 @@
 
                                                     <a  onclick="getRecord(<?php echo $value['id']; ?>)" class="btn btn-default btn-xs" data-target="#calldetails" data-toggle="modal" title="View"><i class="fa fa-reorder"></i></a>  
                                                     <?php if ($this->rbac->hasPrivilege('phone_call_log', 'can_edit')) { ?>
-                                                        <a data-placement="left" href="<?php echo base_url('admin/generalcall/edit/' . $value['id']) ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo base_url('wadmin/generalcall/edit/' . $value['id']) ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     <?php } ?>
                                                     <?php if ($this->rbac->hasPrivilege('phone_call_log', 'can_delete')) { ?>
-                                                        <a data-placement="left" href="<?php echo base_url('admin/generalcall/delete/' . $value['id']) ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="<?php echo $this->lang->line('delete'); ?>">
+                                                        <a data-placement="left" href="<?php echo base_url('wadmin/generalcall/delete/' . $value['id']) ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="<?php echo $this->lang->line('delete'); ?>">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php } ?>
@@ -189,7 +189,7 @@
     function getRecord(id) {
         //alert(id);
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/generalcall/details/' + id,
+            url: '<?php echo base_url(); ?>wadmin/generalcall/details/' + id,
             success: function (result) {
                 //alert(result);
                 $('#getdetails').html(result);

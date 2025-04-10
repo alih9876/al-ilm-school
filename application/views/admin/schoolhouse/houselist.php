@@ -18,9 +18,9 @@
                         <?php
                         $url = "";
                         if (!empty($house_name)) {
-                            $url = base_url() . "admin/schoolhouse/edit/" . $id;
+                            $url = base_url() . "wadmin/schoolhouse/edit/" . $id;
                         } else {
-                            $url = base_url() . "admin/schoolhouse/create";
+                            $url = base_url() . "wadmin/schoolhouse/create";
                         }
                         ?>
                         <form id="form1" action="<?php echo $url ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
@@ -93,12 +93,12 @@
                                             <td class="mailbox-name"><?php echo $house['id'] ?></td>
                                             <td  class="mailbox-date pull-right">
                                                 <?php if ($this->rbac->hasPrivilege('student_houses', 'can_edit')) { ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/schoolhouse/edit/<?php echo $house['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/schoolhouse/edit/<?php echo $house['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
                                                 <?php } ?>
                                                 <?php if ($this->rbac->hasPrivilege('student_houses', 'can_delete')) { ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/schoolhouse/delete/<?php echo $house['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/schoolhouse/delete/<?php echo $house['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
                                                 <?php } ?>

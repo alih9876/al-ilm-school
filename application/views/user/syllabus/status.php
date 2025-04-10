@@ -254,7 +254,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
+                url: base_url + 'wadmin/subjectgroup/getGroupByClassandSection',
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -302,7 +302,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
+                url: base_url + 'wadmin/subjectgroup/getGroupsubjects',
                 data: {'subject_group_id': subject_group_id},
                 dataType: 'JSON',
                 beforeSend: function () {

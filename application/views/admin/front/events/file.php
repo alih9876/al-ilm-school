@@ -22,7 +22,7 @@
 
                     <div class="box-body">
                         <div class="row">
-                            <form  action="<?php echo site_url('admin/front/events/edit/' . $result['slug']) ?>"  id="eventform" name="employeeform" method="post" accept-charset="utf-8">
+                            <form  action="<?php echo site_url('wadmin/front/events/edit/' . $result['slug']) ?>"  id="eventform" name="employeeform" method="post" accept-charset="utf-8">
 
                                 <div class="col-md-12">
                                     <input type="hidden" name="id" value="<?php echo $result['id']; ?>" id="content_id">
@@ -67,7 +67,7 @@
                             <div class="col-md-12">
                                 <h3> Add new files --r</h3>
                                 </hr>
-                                <form action="<?php echo site_url('admin/front/events/ajaxupload') ?>" method="post" enctype="multipart/form-data" id="upload_form">
+                                <form action="<?php echo site_url('wadmin/front/events/ajaxupload') ?>" method="post" enctype="multipart/form-data" id="upload_form">
                                     <input type="hidden" name="record_id" value="<?php echo $result['id']; ?>" id="record_id">
                                     <div class="row">
                                         <div class="col-sm-6 col-md-6">
@@ -155,7 +155,7 @@
             $('.modal-media-body').html("");
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/front/media/getMedia",
+                url: baseurl + "wadmin/front/media/getMedia",
                 dataType: 'text',
                 data: {},
                 beforeSend: function () {
@@ -367,7 +367,7 @@
         var $this = $(this);
         var record_id = $(this).data('record_id');
         var id = $('#content_id').val();
-        var featured_url = baseurl + "admin/front/events/enableFeatured";
+        var featured_url = baseurl + "wadmin/front/events/enableFeatured";
         $.ajax({
             url: featured_url, // point to server-side PHP script 
             dataType: 'json', // what to expect back from the PHP script
@@ -405,7 +405,7 @@
     $(document).on('click', '.uploadclosebtn', function () {
         var $this = $(this);
         var record_id = $(this).data('record_id');
-        var del_img_url = baseurl + "admin/front/events/delete_image";
+        var del_img_url = baseurl + "wadmin/front/events/delete_image";
         $.ajax({
             url: del_img_url, // point to server-side PHP script 
             dataType: 'json', // what to expect back from the PHP script

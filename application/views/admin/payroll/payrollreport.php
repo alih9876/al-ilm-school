@@ -23,7 +23,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="box-body">
                        
                            
-                                <form role="form" action="<?php echo site_url('admin/payroll/payrollreport') ?>" method="post" class="">
+                                <form role="form" action="<?php echo site_url('wadmin/payroll/payrollreport') ?>" method="post" class="">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="col-sm-12">
                                      <div class="row">

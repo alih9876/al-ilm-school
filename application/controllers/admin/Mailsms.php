@@ -4,8 +4,14 @@ if (!defined('BASEPATH')) {
     exit('No direct script access allowed');
 }
 
+
 class Mailsms extends Admin_Controller
 {
+
+    public $a=0;
+    public $b=0;
+    public $c=0;
+    public $d=0;
 
     public function __construct()
     {
@@ -14,8 +20,226 @@ class Mailsms extends Admin_Controller
         $this->load->library('smsgateway');
         $this->load->library('mailsmsconf');
         $this->load->model("classteacher_model");
+        $this->load->model("Smslog_model");
+        $this->load->model("Setting_model");
+         $this->load->library('msgnineone');
         $this->mailer;
     }
+
+
+
+
+
+    public function send_sms(){
+        $smslogsinfo=$this->Smslog_model->gethold();
+
+        // $setting= $this->setting_model->getSetting();
+        // $a=isset($setting['sms_hold']);
+    
+            foreach ($smslogsinfo as $key => $smsloginfo) {
+                if($smsloginfo->hold==1){
+                    $id=$smsloginfo->id;
+                    $to=$smsloginfo->send_to;
+                    $message=$smsloginfo->stext;
+
+                    $response = $this->msgnineone->sendSMS1($id,$to,$message);
+            }
+        }
+
+    }
+
+
+
+   
+
+
+
+    public function sms_dashboard($offset=0){
+
+        $a=0;
+        $b=0;
+        $c=0;
+        $d=0;
+        if (!$this->rbac->hasPrivilege('sms_dashboard', 'can_view') && !$this->rbac->hasPrivilege('sms_dashboard', 'can_edit') && !$this->rbac->hasPrivilege('sms_dashboard', 'can_delete')) {
+            access_denied();
+
+        }
+
+        $this->session->set_userdata('top_menu', 'Communicate');
+        $this->session->set_userdata('sub_menu', 'mailsms/sms_dashboard');
+        $data['title']       = 'SMS Logs Detail';
+
+        $smslogsinfo=$this->Smslog_model->getall();
+        $data['result']         = $this->setting_model->getSetting();
+      
+        
+       foreach ($smslogsinfo as $key => $smsloginfo) {
+            $a++;
+            if($smsloginfo->sent==1){
+                $b++;
+            }
+            if($smsloginfo->hold==1){
+                $c++;
+            }
+            // if($smsloginfo->sent_on==$smsloginfo->created_at){
+            //     $d++;
+            // }
+
+
+       }
+
+       if(isset($_POST)){
+        $data['post'] = $_POST;
+    }
+
+        $data['a']=$a;
+        $data['b']=$b;
+        $data['c']=$c;
+        $data['d']=$d;
+        $data['smslogsinfo']=$smslogsinfo;
+
+
+
+
+
+        $this->load->view('layout/header');
+        $this->load->view('admin/mailsms/sms_dashboard', $data);
+        $this->load->view('layout/footer');
+    }
+
+
+
+    public function ajaxSMSData(){
+        if (!$this->rbac->hasPrivilege('sms_dashboard', 'can_view') && !$this->rbac->hasPrivilege('sms_dashboard', 'can_delete')) {
+            access_denied();
+        }
+
+    //    var_dump($_GET['sent_sms']);
+
+         $smslogsinfo=$this->Smslog_model->getsms($_GET['date_from'],$_GET['date_to']);
+// var_dump($smslogsinfo);
+        //  $smslogsinfo=$this->Smslog_model->getall();
+
+
+        $data['smslogsinfo']=$smslogsinfo;
+       
+
+        $sms_data = array(); 
+
+        if($data['smslogsinfo']){
+            if(isset($_GET['hold_sms']) && $_GET['hold_sms']=='1')
+            { 
+              
+                $hold_sms=1; 
+            }
+            else if(isset($_GET['hold_sms']) && $_GET['hold_sms'] == '0')
+            {
+               
+             $hold_sms=0; 
+         }
+
+         if(isset($_GET['sent_sms']) && $_GET['sent_sms']=='1')
+         { 
+            // var_dump("Aliiii");
+             $sent_sms=1; 
+         }
+         else if(isset($_GET['sent_sms']) && $_GET['sent_sms'] == '0')
+         {
+            // var_dump("Aliiiiy");
+          $sent_sms=0; 
+      }
+
+      
+
+  
+            foreach ($data['smslogsinfo'] as $smsloginfo)
+            {
+
+                if(isset($hold_sms)){
+                      
+                    // var_dump("Ali");
+                    // echo $fee_finalize.'==';exit;
+                    if($smsloginfo->hold != $hold_sms)
+                            continue;
+                }
+
+               
+                if(isset($sent_sms)){
+                   
+                    // echo $fee_finalize.'==';exit;
+                    if($smsloginfo->sent != $sent_sms)
+                            continue;
+                }
+
+                // var_dump($smsloginfo->send_to);
+                $sms_data[]= array(  
+                    $smsloginfo->id,
+                    $smsloginfo->send_to,
+                    $smsloginfo->stext,
+                    ($smsloginfo->sent=='0' || $smsloginfo->sent==Null ?'':"<span class=\"label label-success\">Sent</span>"),
+                    // ($smsloginfo->sent=='0'?"<span class=\"label label-danger\">Not Sent</span>":($smsloginfo->sent==Null? $smsloginfo->sent:"<span class=\"label label-success\">Sent</span>")),
+                    //  $smsloginfo->sent,
+                    // ($smsloginfo->hold=='0'?"<span class=\"label label-danger\">Not Hold</span>":($smsloginfo->hold==Null? $smsloginfo->hold:"<span class=\"label label-success\">Hold</span>")),
+                    ($smsloginfo->hold=='0' || $smsloginfo->hold==Null?'':"<span class=\"label label-success\">Hold</span>"),
+                    //  $smsloginfo->hold,
+                    date('d-m-Y H:i A',strtotime($smsloginfo->sent_on)),
+
+                    ("<a data-placement=\"left\" href=\"".base_url()."/admin/mailsms/delete1/".$smsloginfo->id."\" class=\"btn btn-default btn-xs\"  data-toggle=\"tooltip\" title=\"Delete\" onclick=\"return confirm('Delete_Confirm');\">
+                    <i class=\"fa fa-remove\"></i>
+                </a>"),
+                    // 'action'=>"<a target=\"_blank\" data-placement=\"left\" href=\"".base_url()."/admin/mailsms/delete\" class=\"ml-2 btn btn-default btn-xs\" data-toggle=\"tooltip\" title=\"Delete\"> <i class=\"fa fa-file\"></i></a>",
+                  
+                );
+            }
+        }
+        ksort($sms_data);
+        $sms_data = array_values($sms_data);
+        
+        // dd($sms_data);
+
+        $output = array("data" => $sms_data);
+    echo json_encode($output);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+public function delete1($id){
+    if (!$this->rbac->hasPrivilege('sms_dashboard', 'can_delete')) {
+        access_denied();
+    }
+
+    $data['title'] = 'SMS Dashboard List';
+    $this->Smslog_model->remove($id);
+    redirect('admin/mailsms/sms_dashboard');
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function index()
     {
@@ -915,3 +1139,5 @@ class Mailsms extends Admin_Controller
     }
 
 }
+
+?>

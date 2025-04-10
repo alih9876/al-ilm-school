@@ -10,7 +10,7 @@
             <div class="col-md-12">
                 <div class="box box-primary border0">
                     
-                    <form action="<?php echo site_url("admin/onlinestudent/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                    <form action="<?php echo site_url("wadmin/onlinestudent/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                         <div class="border0">
 
                           <input type="hidden" id="student_id" name="student_id" value="<?php echo set_value('id', $student['id']); ?>" />
@@ -685,7 +685,7 @@ echo set_value('rte', $student['rte']) == "No" ? "checked" : "";
                 var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                 $.ajax({
                     type: "POST",
-                    url: base_url + "admin/onlinestudent/getByClass",
+                    url: base_url + "wadmin/onlinestudent/getByClass",
                     data: {'class_id': class_id},
                     dataType: "JSON",
                     beforeSend: function () {
@@ -723,7 +723,7 @@ echo set_value('rte', $student['rte']) == "No" ? "checked" : "";
                 var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                 $.ajax({
                     type: "GET",
-                    url: baseurl + "admin/hostelroom/getRoom",
+                    url: baseurl + "wadmin/hostelroom/getRoom",
                     data: {'hostel_id': hostel_id},
                     dataType: "json",
                     beforeSend: function () {

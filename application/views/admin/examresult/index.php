@@ -13,7 +13,7 @@
                         </div>
                         <div class="box-body">
 
-                            <form role="form" action="<?php echo site_url('admin/examresult') ?>" method="post" >
+                            <form role="form" action="<?php echo site_url('wadmin/examresult') ?>" method="post" >
 
                                 <?php echo $this->customlib->getCSRF(); ?>
 
@@ -115,7 +115,7 @@
                         <?php
                         if (isset($studentList)) {
                             ?>
-                            <form method="post" action="<?php echo base_url('admin/examresult/printmarksheet') ?>" id="printMarksheet">
+                            <form method="post" action="<?php echo base_url('wadmin/examresult/printmarksheet') ?>" id="printMarksheet">
                                 <input type="hidden" name="marksheet_template" value="<?php echo $marksheet_template; ?>">
                                 <div class="" >
                                     <div class="box-header ptbnull"></div>  
@@ -487,7 +487,7 @@ function findGradePoints($exam_grades, $percentage) {
 
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/examgroup/getExamByExamgroup",
+                url: base_url + "wadmin/examgroup/getExamByExamgroup",
                 data: {'exam_group_id': exam_group_id},
                 dataType: "json",
                 beforeSend: function () {

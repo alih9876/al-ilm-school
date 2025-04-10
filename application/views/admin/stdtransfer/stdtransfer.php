@@ -16,7 +16,7 @@
                         <div class="box-tools pull-right">
                         </div>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/stdtransfer/index') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('wadmin/stdtransfer/index') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
@@ -350,7 +350,7 @@
             $.ajax({
                 type: "POST",
 
-                url: '<?php echo site_url("admin/stdtransfer/promote") ?>',
+                url: '<?php echo site_url("wadmin/stdtransfer/promote") ?>',
                 data: datastring + '&class_post=' + class_post + '&section_post=' + section_post,
                 beforeSend: function () {
 

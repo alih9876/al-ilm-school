@@ -11,7 +11,7 @@
     <section class="content">
         <div class="row">
             <div class="col-md-12">
-                <form id="form1" action="<?php echo base_url() ?>admin/notification/edit/<?php echo $id ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                <form id="form1" action="<?php echo base_url(); ?>wadmin/notification/edit/<?php echo $id ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                     <?php
                     $prev_roles = explode(',', $notification['roles']);
                     foreach ($prev_roles as $prev_roles_key => $prev_roles_value) {

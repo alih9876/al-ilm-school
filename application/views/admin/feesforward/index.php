@@ -11,7 +11,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     <!-- Main content -->
     <section class="content">
         <div class="row">  
-            <form id='feesforward' action="<?php echo site_url('admin/feesforward/index') ?>"  method="post" accept-charset="utf-8">
+            <form id='feesforward' action="<?php echo site_url('wadmin/feesforward/index') ?>"  method="post" accept-charset="utf-8">
                 <div class="col-md-12">
                     <div class="box box-primary">
                         <div class="box-header with-border">

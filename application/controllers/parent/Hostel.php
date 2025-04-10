@@ -53,7 +53,7 @@ class Hostel extends Parent_Controller {
                 'description' => $this->input->post('description')
             );
             $this->hostel_model->addhostel($data);
-            redirect('admin/hostel/index');
+            redirect('wadmin/hostel/index');
         }
     }
 
@@ -82,14 +82,14 @@ class Hostel extends Parent_Controller {
                 'description' => $this->input->post('description')
             );
             $this->hostel_model->addhostel($data);
-            redirect('admin/hostel/index');
+            redirect('wadmin/hostel/index');
         }
     }
 
     function delete($id) {
         $data['title'] = 'Fees Master List';
         $this->hostel_model->remove($id);
-        redirect('admin/hostel/index');
+        redirect('wadmin/hostel/index');
     }
 
 }

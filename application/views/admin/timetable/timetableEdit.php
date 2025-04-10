@@ -13,7 +13,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><?php echo $title; ?></h3>
                     </div>             
-                    <form action="<?php echo site_url("admin/exam/edit/" . $id) ?>" id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url("wadmin/exam/edit/" . $id) ?>" id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo validation_errors(); ?>
                             <?php echo $this->customlib->getCSRF(); ?>

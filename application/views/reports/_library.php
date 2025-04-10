@@ -19,7 +19,7 @@
                           <?php } 
                           if($this->rbac->hasPrivilege('book_issue_return_report','can_view')){
                             ?>
-                            <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/library/issue_returnreport'); ?>"><a href="<?php echo base_url(); ?>admin/book/issue_returnreport"><i class="fa fa-file-text-o"></i>
+                            <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/library/issue_returnreport'); ?>"><a href="<?php echo base_url(); ?>wadmin/book/issue_returnreport"><i class="fa fa-file-text-o"></i>
                                     <?php echo $this->lang->line('book') . " " . $this->lang->line('issue_return') . " " . $this->lang->line('report'); ?>
 
                                 </a></li>

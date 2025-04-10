@@ -16,7 +16,7 @@
 </form>
 
 <div class="col-md-3"> 
-        <a class="btn btn-primary pull-right" href="<?php echo site_url('admin/examgroup/exportformat') ?>" target="_blank"><i class="fa fa-download"></i> <?php echo $this->lang->line('export')." ".$this->lang->line('sample');?></a>
+        <a class="btn btn-primary pull-right" href="<?php echo site_url('wadmin/examgroup/exportformat') ?>" target="_blank"><i class="fa fa-download"></i> <?php echo $this->lang->line('export')." ".$this->lang->line('sample');?></a>
     </div>
   </div>    
     <?php
@@ -24,7 +24,7 @@
 ?>
  
 
-<form method="post" action="<?php echo site_url('admin/examgroup/entrymarks') ?>" id="assign_form1111">
+<form method="post" action="<?php echo site_url('wadmin/examgroup/entrymarks') ?>" id="assign_form1111">
      <input type="hidden" id="max_mark" value="<?php echo $subject_detail->max_marks; ?>">
     <?php
 if (isset($resultlist) && !empty($resultlist)) {

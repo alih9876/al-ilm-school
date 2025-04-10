@@ -98,7 +98,7 @@
                                 </div><!--./col-md-6-->
                                 <div class="col-md-6 col-sm-6">    
                                     <!-- <h4>Upload Youtube Video --r</h4> -->
-                                    <form action="<?php echo site_url('admin/front/media/addVideo'); ?>" id="video_form" method="POST" >
+                                    <form action="<?php echo site_url('wadmin/front/media/addVideo'); ?>" id="video_form" method="POST" >
                                         <div class="form-group">
                                             <label for="video_url"><?php echo $this->lang->line('upload_youtube_video'); ?></label><small class="req"> *</small>
                                             <input type="text" class="form-control" name="video_url" id="video_url" placeholder="<?php echo $this->lang->line('url') ?>">
@@ -271,7 +271,7 @@
         var file_type = $('.file_type').val();
         var is_gallery = 0;
         $.ajax({
-            url: "<?php echo base_url(); ?>admin/front/media/getPage/" + page,
+            url: "<?php echo base_url(); ?>wadmin/front/media/getPage/" + page,
             method: "GET",
             data: {'keyword': keyword, 'file_type': file_type, 'is_gallery': is_gallery},
             dataType: "json",
@@ -344,7 +344,7 @@
 
 // Sending AJAX request and upload file
     function uploadData(formdata) {
-        var urls = baseurl + "admin/front/media/addImage";
+        var urls = baseurl + "wadmin/front/media/addImage";
         $.ajax({
             url: urls,
             type: 'post',
@@ -373,7 +373,7 @@
 
         var record_id = $('#record_id').val();
         $.ajax({
-            url: "<?php echo site_url('admin/front/media/deleteItem') ?>",
+            url: "<?php echo site_url('wadmin/front/media/deleteItem') ?>",
             type: "POST",
             data: {'record_id': record_id},
             dataType: 'Json',

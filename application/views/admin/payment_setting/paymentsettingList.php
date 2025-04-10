@@ -26,7 +26,7 @@
                     <div class="tab-content pb0">
                         
                         <div class="tab-pane active" id="tab_1">
-                            <form role="form" id="paypal" action="<?php echo site_url('admin/paymentsettings/paypal') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="paypal" action="<?php echo site_url('wadmin/paymentsettings/paypal') ?>" class="form-horizontal" method="post">
                                 <div class="box-body">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -78,7 +78,7 @@
                         </div>
                         <!-- /.tab-pane -->
                         <div class="tab-pane" id="tab_2">
-                            <form role="form" id="stripe" id="stripe" action="<?php echo site_url('admin/paymentsettings/stripe') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="stripe" id="stripe" action="<?php echo site_url('wadmin/paymentsettings/stripe') ?>" class="form-horizontal" method="post">
                                 <div class="box-body minheight149">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -120,7 +120,7 @@
                         </div>
                         <!-- /.tab-pane -->
                         <div class="tab-pane" id="tab_3">
-                            <form role="form" id="payu" id="custom" action="<?php echo site_url('admin/paymentsettings/payu') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="payu" id="custom" action="<?php echo site_url('wadmin/paymentsettings/payu') ?>" class="form-horizontal" method="post">
                                 <div class="box-body minheight149">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -166,7 +166,7 @@
                         <!-- /.tab-pane -->
 
                         <div class="tab-pane" id="tab_4">
-                            <form role="form" id="ccavenue"  action="<?php echo site_url('admin/paymentsettings/ccavenue') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="ccavenue"  action="<?php echo site_url('wadmin/paymentsettings/ccavenue') ?>" class="form-horizontal" method="post">
                                 <div class="box-body minheight149">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -209,7 +209,7 @@
                         </div>
 
                         <div class="tab-pane" id="tab_5">
-                            <form role="form" id="instamojo"  action="<?php echo site_url('admin/paymentsettings/instamojo') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="instamojo"  action="<?php echo site_url('wadmin/paymentsettings/instamojo') ?>" class="form-horizontal" method="post">
                                 <div class="box-body minheight149">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -260,7 +260,7 @@
                         </div>
  
                         <div class="tab-pane " id="tab_6">
-                            <form role="form" id="paystack" action="<?php echo site_url('admin/paymentsettings/paystack') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="paystack" action="<?php echo site_url('wadmin/paymentsettings/paystack') ?>" class="form-horizontal" method="post">
                                 <div class="box-body">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -298,7 +298,7 @@
                         </div>
 
                         <div class="tab-pane " id="tab_7">
-                            <form role="form" id="razorpay" action="<?php echo site_url('admin/paymentsettings/razorpay') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="razorpay" action="<?php echo site_url('wadmin/paymentsettings/razorpay') ?>" class="form-horizontal" method="post">
                                 <div class="box-body">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -345,7 +345,7 @@
                         </div>
 
                          <div class="tab-pane " id="tab_8">
-                            <form role="form" id="paytm" action="<?php echo site_url('admin/paymentsettings/paytm') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="paytm" action="<?php echo site_url('wadmin/paymentsettings/paytm') ?>" class="form-horizontal" method="post">
                                 <div class="box-body">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -408,7 +408,7 @@
                         <!-- /.tab-pane -->
 
                         <div class="tab-pane " id="tab_9">
-                            <form role="form" id="midtrans" action="<?php echo site_url('admin/paymentsettings/midtrans') ?>" class="form-horizontal" method="post">
+                            <form role="form" id="midtrans" action="<?php echo site_url('wadmin/paymentsettings/midtrans') ?>" class="form-horizontal" method="post">
                                 <div class="box-body">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -454,7 +454,7 @@
                 <div class="box box-primary">
                     <!-- /.box-header -->
                     <!-- form start -->
-                    <form role="form" action="<?php echo site_url('admin/paymentsettings/setting') ?>" id="payment_gateway" method="POST">
+                    <form role="form" action="<?php echo site_url('wadmin/paymentsettings/setting') ?>" id="payment_gateway" method="POST">
                         <div class="box-body minheight199">
                             <div class="form-group"> <!-- Radio group !-->
                                 <?php

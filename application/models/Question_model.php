@@ -26,6 +26,8 @@ class Question_model extends MY_model {
 			} else {
 				//return $return_value;
 			}
+            return $record_id;
+
         } else {
             $this->db->insert('questions', $data);          
             $id=$this->db->insert_id();
@@ -50,6 +52,19 @@ class Question_model extends MY_model {
 			return $id;
         }
     }
+
+
+
+    public function q_campus_check($data){
+        
+        $this->db->where('question_campuses.q_id', $data['q_id']);
+        $this->db->where('question_campuses.campus_id', $data['campus_id']);
+        $this->db->select('question_campuses.*')->from('question_campuses');
+        $query = $this->db->get();
+        return $query->row_array();
+
+    }
+
 
     public function get($id = null, $teacher = false) {
 
@@ -89,6 +104,7 @@ class Question_model extends MY_model {
             }
             $this->db->select('questions.*,subjects.name')->from('questions');
         $this->db->join('subjects', 'subjects.id = questions.subject_id');
+
         if(!empty($asubjcts)){
                 // exit;
                 $this->db->where_in('subject_id', $asubjcts);
@@ -100,6 +116,7 @@ class Question_model extends MY_model {
             } else {
                 return $query->result();
             }
+          
         }
         public function getUnMappedQuestions(){
             $query = $this->db->query("SELECT * FROM questions WHERE chapter_id IS NULL ORDER BY subject_id, id");
@@ -137,6 +154,7 @@ class Question_model extends MY_model {
     }
 
     public function q_campus_add($data){
+        
         $this->db->insert('question_campuses', $data);
 
     }

@@ -21,7 +21,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     </div>
                     <div class="box-body">
                         
-                        <form role="form" action="<?php echo site_url('admin/transaction/searchtransaction') ?>" method="post" class="">
+                        <form role="form" action="<?php echo site_url('wadmin/transaction/searchtransaction') ?>" method="post" class="">
                         <div class="row">
 
                             <?php echo $this->customlib->getCSRF(); ?>

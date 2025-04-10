@@ -16,8 +16,10 @@ class Student extends Admin_Controller
         $this->load->library('smsgateway');
         $this->load->library('mailsmsconf');
         $this->load->library('encoding_lib');
+        // $this->load->library('msgnineone');
         $this->load->model("classteacher_model");
         $this->load->model("timeline_model");
+        $this->load->model('smsconfig_model');
         $this->blood_group        = $this->config->item('bloodgroup');
         $this->sch_setting_detail = $this->setting_model->getSetting();
         $this->role;
@@ -34,6 +36,103 @@ class Student extends Admin_Controller
         $this->load->view('layout/footer', $data);
     }
 
+    public function check_number($student_id){
+        $sms_detail = $this->smsconfig_model->getActiveSMS();
+        $sms_sender = $this->sch_setting_detail->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $student = $this->student_model->get($student_id);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                 
+                }
+                $send_to = '923125577435';
+                $firstPart = substr($send_to, 0, strpos($send_to, '3'));
+                if($firstPart != '92'){
+                    $position = strpos($send_to, '0');
+                    if ($position !== false) {
+                        $modifiedString = substr_replace($send_to, '92', $position, strlen('0'));
+                        $length = strlen($modifiedString);
+                        if($length == 12){
+                            $params = array(
+                                'authkey'  => $sms_detail->authkey,
+                                'senderid' => $sms_detail->senderid,
+                            );
+
+                            $this->load->library('msgnineone', $params);
+                            $this->msgnineone->sendSMS($modifiedString, "Hello Studuent");
+                            // print_r($params);
+                            // exit;
+                        }
+                    }
+                }
+                else if($firstPart === '+92'){
+                    $position = strpos($send_to, '+92');
+                    if ($position !== false) {
+                        $modifiedString = substr_replace($send_to, '92', $position, strlen('+92'));
+                        $length = strlen($modifiedString);
+                        if($length == 12){
+                            $params = array(
+                                'authkey'  => $sms_detail->authkey,
+                                'senderid' => $sms_detail->senderid,
+                            );
+                            $this->load->library('msgnineone', $params);
+                            $this->msgnineone->sendSMS($modifiedString, "Hello Studuent");
+                        }
+                    }
+                }
+                else if($firstPart === '92'){
+                    $length = strlen($send_to);
+                    if($length == 12){
+                        $params = array(
+                            'authkey'  => $sms_detail->authkey,
+                            'senderid' => $sms_detail->senderid,
+                        );
+                        $this->load->library('msgnineone', $params);
+                        $this->msgnineone->sendSMS($send_to, "Hello Studuent");
+                    }
+                }
+              
+
+
+                // $sms_sender = $this->sch_setting_detail->sms_sender;
+                // if($sms_sender == "whatsapp"){
+                //     $Student_id = get_studentid_from_studentfeesmasterid(15280);
+                //     if($Student_id != null){
+                //         $student = $this->student_model->get($Student_id);
+                //     if(!empty($student)){
+                //         $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                //         if($Whatsapp_number != null){
+                //             $send_to = $Whatsapp_number;
+                //         }
+                //         else{
+                //             $send_to =$student['guardian_phone'];
+                //         }
+                //         print_r($send_to);
+                //         exit;
+                //     }
+                // }
+                // }
+
+    }
+
+    public function store_students($class_id,$class_name,$section_id){
+        $students=$this->student_model->getStudentsByClassName($class_name);
+        if(!empty($students)){
+        foreach ($students as $key => $student) {
+            $this->studentsession_model->addStudents($student['id'],$class_id,$section_id,19);
+        } 
+     }
+     else{
+        echo "NO students found for current class name!!";
+     }
+    }
     public function multiclass()
     {
         if (!$this->rbac->hasPrivilege('multi_class_student', 'can_view')) {
@@ -144,9 +243,26 @@ class Student extends Admin_Controller
         $name     = $this->uri->segment(6);
         force_download($name, $data);
     }
+///////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+function getByClassSection() {
+    $class_id = $this->input->get('class_id');
+    $section_id = $this->input->get('section_id');
+  
+    $data = $this->student_model->getByClassSection($class_id,$section_id);
+
+// print_r(count($data));
+// exit;
+
+echo json_encode($data);
+}
+
 
     public function view($id)
-    {
+{
 
         if (!$this->rbac->hasPrivilege('student', 'can_view')) {
             access_denied();
@@ -154,23 +270,257 @@ class Student extends Admin_Controller
 
         $data['title']         = 'Student Details';
         $student               = $this->student_model->get($id);
+        if(!$student){
+            $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> ' . "This Student does not have current session record" . '');
+            return redirect()->back();
+        }
+       
         $gradeList             = $this->grade_model->get();
         $studentSession        = $this->student_model->getStudentSession($id);
+      
         $timeline              = $this->timeline_model->getStudentTimeline($id, $status = '');
         $data["timeline_list"] = $timeline;
 
         $student_session_id = $studentSession["student_session_id"];
-
         $student_session         = $studentSession["session"];
+     
+
         $data['sch_setting']     = $this->sch_setting_detail;
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
-        $current_student_session = $this->student_model->get_studentsession($student['student_session_id']);
 
+      
+        $current_student_session = $this->student_model->get_studentsession($student['student_session_id']);
+      
+        $studentVoucherUnpaid              = $this->studentfeemaster_model->getStudentFirstVoucherUnPaid($student['student_session_id']);
+    if($studentVoucherUnpaid){
+        $unpaidVoucherID =   $studentVoucherUnpaid['id'];
+        $data["unpaidVoucherID"]              =  $unpaidVoucherID;
+        $data["unpaidVoucherDueDate"]              =   $studentVoucherUnpaid['due_date'];
+        $data["unpaidVoucherIsPaid"]              =  $studentVoucherUnpaid['is_paid'];
+        $data["unpaidVoucherIsPayable"]              =   $studentVoucherUnpaid['is_payable'];
+    }
+    else{
+        $unpaidVoucherID = null;
+        $data["unpaidVoucherID"]              =  null;
+        $data["unpaidVoucherDueDate"]              =   null;
+        $data["unpaidVoucherIsPaid"]              =  null;
+        $data["unpaidVoucherIsPayable"]              =   null;
+    }
+        // print_r($student['student_session_id']);
+        // exit;
         $data["session"]              = $current_student_session["session"];
-        $student_due_fee              = $this->studentfeemaster_model->getStudentFees($student['student_session_id']);
+        if($unpaidVoucherID){
+            $student_due_fee              = $this->studentfeemaster_model->getStudentFeesWithVoucher($student['student_session_id'],$unpaidVoucherID);
+        }
+        else{
+            $student_due_fee              = $this->studentfeemaster_model->getStudentFees($student['student_session_id']);
+        }
+     
+       $getAllStudentVouchers = $this->studentfeemaster_model->getStudentVouchers($student['student_session_id']);
+       if(!empty($getAllStudentVouchers)){
+            $isPaidCount = 0;
+            foreach ($getAllStudentVouchers as $key => $value) {
+                if($value->is_paid){
+                    $isPaidCount +=1;
+                }
+            }
+       }
+       $data["isPaidCount"] = $isPaidCount;
+    //    print_r($isPaidCount);
+    //    exit;
+        $student_voucher              = $this->studentfeemaster_model->getStudentVoucher($student['student_session_id']);
+        $student_session_detail              = $this->studentsession_model->getStudentSessionDetail($student['student_session_id']);
+        // print_r($student_session_detail);
+        // exit;
+        $getAnnualFeeGroupID = $this->feegroup_model->getAnnualGroupIDByName();
+        $getAdmissionFeeGroupID = $this->feegroup_model->getAdmissionGroupIDByName();
+        $getTutionFeeGroupIDs = $this->feegroup_model->getTutionGroupIDsByName();
+      
+        if($getAnnualFeeGroupID){
+            $AnnualFeeGroupID = $getAnnualFeeGroupID['id'];
+        }
+        else{
+            $AnnualFeeGroupID = null;
+        }
+        if($getAdmissionFeeGroupID){
+            $AdmissionFeeGroupID = $getAdmissionFeeGroupID['id'];
+        }
+        else{
+            $AdmissionFeeGroupID = null;
+        }
+
+        if(!empty($getTutionFeeGroupIDs)){
+            foreach ($getTutionFeeGroupIDs as $key => $getTutionFeeGroupID) {
+                $TutionFeeGroupIDs[] = $getTutionFeeGroupID['id'];
+            }   
+            $TutionFeeGroupIDs = array_unique($TutionFeeGroupIDs);
+        }
+        else{
+            $TutionFeeGroupIDs = array();
+        }
+
+     
+
+        $getAnnualFeeTypeID = $this->feetype_model->getAnnualGroupIDByName();
+        $getAdmissionFeeTypeID = $this->feetype_model->getAdmissionGroupIDByName();
+        $getTutionFeeTypeID = $this->feetype_model->getTutionFeeGroupIDByName();
+        if($getAnnualFeeTypeID){
+            $AnnualFeeTypeID = $getAnnualFeeTypeID['id'];
+        }
+        else{
+            $AnnualFeeTypeID = null;
+        }
+
+        if($getAdmissionFeeTypeID){
+            $AdmissionFeeTypeID = $getAdmissionFeeTypeID['id'];
+        }
+        else{
+            $AdmissionFeeTypeID = null;
+        }
+
+        if($getTutionFeeTypeID){
+            $TutionFeeTypeID = $getTutionFeeTypeID['id'];
+        }
+        else{
+            $TutionFeeTypeID = null;
+        }
+        if($AnnualFeeTypeID && $AnnualFeeGroupID){
+            $AnnualFeeGroupFeeType =  $this->feegrouptype_model->getAnnualGroupData($AnnualFeeGroupID, $AnnualFeeTypeID);
+        }
+        else{
+            $AnnualFeeGroupFeeType = null; 
+        }
+        if($AdmissionFeeTypeID && $AdmissionFeeGroupID){
+            $AdmissionFeeGroupFeeType =  $this->feegrouptype_model->getAdmissionGroupData($AdmissionFeeGroupID, $AdmissionFeeTypeID);
+        }
+        else{
+            $AdmissionFeeGroupFeeType = null; 
+        }
+
+
+      
+        ////////////////////////////////////////////////////////
+        if($TutionFeeTypeID && !empty($TutionFeeGroupIDs)){
+            $TutionFeeGroupFeeTypes =  $this->feegrouptype_model->getTutionGroupData($TutionFeeGroupIDs, $TutionFeeTypeID);
+        }
+        else{
+            $TutionFeeGroupFeeTypes = array(); 
+        }
+
+    
+
+        if($AnnualFeeGroupFeeType){
+            $feegrouptypeid = $AnnualFeeGroupFeeType['id'];
+            $feesessiongroupid = $AnnualFeeGroupFeeType['fee_session_group_id'];
+        }
+        else{
+            $feegrouptypeid = null;
+            $feesessiongroupid = null;
+        }
+
+        if($AdmissionFeeGroupFeeType){
+            $feegrouptypeid2 = $AdmissionFeeGroupFeeType['id'];
+            $feesessiongroupid2 = $AdmissionFeeGroupFeeType['fee_session_group_id'];
+        }
+        else{
+            $feegrouptypeid2 = null;
+            $feesessiongroupid2 = null;
+        }
+
+        if(!empty($TutionFeeGroupFeeTypes)){
+         
+            foreach ($TutionFeeGroupFeeTypes as $key => $TutionFeeGroupFeeType) {
+                $feegrouptypeids3[] = $TutionFeeGroupFeeType['id'];
+                $feesessiongroupids3[] = $TutionFeeGroupFeeType['fee_session_group_id'];
+            }
+            $feegrouptypeids3 = array_unique($feegrouptypeids3);
+            $feesessiongroupids3 = array_unique($feesessiongroupids3);
+        }
+        else{
+            $feegrouptypeids3 = array();
+            $feesessiongroupids3 = array();
+        }
+
+      
+        $data['updatedGroupTypeID'] = $feegrouptypeid ;
+        $data['updatedFeeSessionGroupID'] = $feesessiongroupid ;
+
+    
         $student_discount_fee         = $this->feediscount_model->getStudentFeesDiscount($student['student_session_id']);
         $data['student_discount_fee'] = $student_discount_fee;
+     
         $data['student_due_fee']      = $student_due_fee;
+        if($feegrouptypeid){
+                if(!empty($student_due_fee)){
+                    $AnnualAmount = 0.00;
+                    foreach ($student_due_fee as $key => $due) {
+                     
+                            if($feesessiongroupid == $due->fee_session_group_id ){
+                               
+                                $AnnualAmount = $due->actual_amount;
+                            }
+                          
+                    }
+                }
+                else{
+                    $AnnualAmount = 0.00;  
+                }
+        }
+        else{
+            $AnnualAmount = 0.00; 
+        }
+
+
+    if($feegrouptypeid2){
+            if(!empty($student_due_fee)){
+                $AdmissionAmount = 0.00;
+                foreach ($student_due_fee as $key => $due) {
+                 
+                        if($feesessiongroupid2 == $due->fee_session_group_id ){
+                           
+                            $AdmissionAmount = $due->actual_amount;
+                        }
+                      
+                }
+            }
+            else{
+                $AdmissionAmount = 0.00;  
+            }
+    }
+    else{
+        $AdmissionAmount = 0.00; 
+    }
+
+
+    if(!empty($feegrouptypeids3)){
+        if(!empty($student_due_fee)){
+            $TutionAmount = 0.00;
+            foreach ($student_due_fee as $key => $due) {
+             
+                if (in_array($due->fee_session_group_id, $feesessiongroupids3)) {
+                    $TutionAmount += $due->actual_amount;
+                }
+                  
+            }
+        }
+        else{
+            $TutionAmount = 0.00;  
+        }
+    }
+    else{
+        $TutionAmount = 0.00;   
+    }
+        // print_r($TutionAmount);
+        // exit;
+        $data['annualAmount']      = $AnnualAmount;
+        $data['admissionAmount']      = $AdmissionAmount;
+        $data['tutionAmount']      = $TutionAmount;
+        $data['student_voucher']      = $student_voucher;
+        $data['studentSessionID']      = $student['student_session_id'];
+        $data['studentID']      = $student['id'];
+        $data['student_session_detail']      = $student_session_detail;
+        // print_r( $data['student_voucher']['fee_period_end_date']);
+        // exit;
         $siblings                     = $this->student_model->getMySiblings($student['parent_id'], $student['id']);
 
         $student_doc            = $this->student_model->getstudentdoc($id);
@@ -198,10 +548,17 @@ class Student extends Admin_Controller
 
         
 
+        $second_year_dec_price = $this->sch_setting_detail->second_year_dec_price;
+        $data['second_year_dec_price'] = $second_year_dec_price;
+        
+
         $this->load->view('layout/header', $data);
         $this->load->view('student/studentShow', $data);
         $this->load->view('layout/footer', $data);
-    }
+}
+    //////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////
 
     public function exportformat()
     {
@@ -249,6 +606,9 @@ class Student extends Admin_Controller
         $student_result             = $this->student_model->getRecentRecord();
         $data['studentlist']        = $student_result;
         $class                      = $this->class_model->get('', $classteacher = 'yes');
+        // $class                      = $this->class_model->get();
+        // print_r( $class);
+        // exit;
         $data['classlist']          = $class;
         $userdata                   = $this->customlib->getUserData();
         $category                   = $this->category_model->get();
@@ -262,16 +622,17 @@ class Student extends Admin_Controller
         $data['vehroutelist']       = $vehroute_result;
         $custom_fields              = $this->customfield_model->getByBelong('students');
         $data['shifts'] = $this->stuattendence_model->get_shifts();
-
+    
         foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
             if ($custom_fields_value['validation']) {
                 $custom_fields_id   = $custom_fields_value['id'];
                 $custom_fields_name = $custom_fields_value['name'];
-                $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required');
+                $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required|xss_clean');
             }
         }
 
         $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_type', "Type", 'trim|required|xss_clean');
         $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
@@ -294,7 +655,7 @@ class Student extends Admin_Controller
         );
 
         if ($this->form_validation->run() == false) {
-
+         
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentCreate', $data);
             $this->load->view('layout/footer', $data);
@@ -302,20 +663,29 @@ class Student extends Admin_Controller
 
             $custom_field_post  = $this->input->post("custom_fields[students]");
             $custom_value_array = array();
+            // print_r($custom_field_post);
+            // exit;
             if (!empty($custom_field_post)) {
-
-                foreach ($custom_field_post as $key => $value) {
-                    $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
+                foreach ($custom_field_post as $key2 => $value) {
+                    $check_field_type = $this->input->post("custom_fields[students][" . $key2 . "]");
+                    $is_edit = $this->input->post("custom_fields[students][" . $key2 . "]");
+                    foreach ( $is_edit as $key => $value) {
+                        $is_edits = $key;
+                    }
                     $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
+                    if($is_edits == 1){
                     $array_custom     = array(
                         'belong_table_id' => 0,
-                        'custom_field_id' => $key,
+                        // 'custom_field_id' => $key,
+                        'custom_field_id' => $key2,
                         'field_value'     => $field_value,
                     );
                     $custom_value_array[] = $array_custom;
+                 
+                }
                 }
             }
-
+          
             $class_id   = $this->input->post('class_id');
             $section_id = $this->input->post('section_id');
 
@@ -342,7 +712,7 @@ class Student extends Admin_Controller
                 'dob'                 => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('dob'))),
                 'current_address'     => $this->input->post('current_address'),
                 'permanent_address'   => $this->input->post('permanent_address'),
-                'image'               => 'uploads/student_images/no_image.png',
+                // 'image'               => 'uploads/student_images/no_image.png',
                 'adhar_no'            => $this->input->post('adhar_no'),
                 'samagra_id'          => $this->input->post('samagra_id'),
                 'bank_account_no'     => $this->input->post('bank_account_no'),
@@ -365,6 +735,7 @@ class Student extends Admin_Controller
             $measurement_date = $this->input->post('measure_date');
 
             $roll_no           = $this->input->post('roll_no');
+            $student_type           = $this->input->post('student_type');
             $lastname          = $this->input->post('lastname');
             $category_id       = $this->input->post('category_id');
             $religion          = $this->input->post('religion');
@@ -387,6 +758,9 @@ class Student extends Admin_Controller
 
             if (isset($house)) {
                 $data_insert['school_house_id'] = $this->input->post('house');
+            }
+            if (isset($student_type)) {
+                $data_insert['type'] = $this->input->post('student_type');
             }
             if (isset($blood_group)) {
 
@@ -468,6 +842,53 @@ class Student extends Admin_Controller
                 $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
             }
 
+
+
+            // $given_month = null;
+            //     $session_detail                   = $this->session_model->get($session);
+            //     $session_from = $session_detail['from_date'];
+            //     $session_to = $session_detail['to_date'];
+            //     if($session_from && $session_to){
+            //         $current_date = date('Y-m-d');
+            //         $nMonths = 1;
+            //         $month_date = $this->endCycle($current_date, $nMonths);
+            //         $month_number = date('n',strtotime($month_date));
+            //         // $month_number = date('n',strtotime('+1 month'));
+            //         // $month_date = date('Y-m-d',strtotime('+1 month'));
+            //         $datetime1 = new DateTime($session_to);
+            //         $datetime2 = new DateTime($month_date);
+            //         while ($datetime2 < $datetime1) {
+            //             $given_month = $datetime2->format('n');
+            //             // $datetime2->modify('+1 month');
+            //             break;
+            //         }
+            //     } 
+            //     if($given_month != null){
+            //         $fullMonthName = DateTime::createFromFormat('m', $given_month)->format('F');
+            //         $fullMonthNameCapital = strtoupper($fullMonthName);
+            //         $fullMonthNameSmall = strtolower($fullMonthName);
+            //         $fee_group          = $this->feegroup_model->getActiveFeeGroups($session,$fullMonthName,$fullMonthNameCapital,$fullMonthNameSmall);
+            //         if($fee_group){
+            //             $fee_group_id = $fee_group['id'];
+            //             $fee_session_group = $this->feesessiongroup_model->getFeeSessionGroupID($fee_group_id,$session);
+            //             if(!empty($fee_session_group)){
+            //                 $fee_session_group_id = $fee_session_group['id'];
+            //                 print_r( $fee_session_group_id);
+            //                 exit;
+            //                 // $insert_fee_array = array(
+            //                 //     'student_session_id'   => $student_session_id,
+            //                 //     'fee_session_group_id' => $fee_session_group_id,
+            //                 // );
+            //                 // $inserted_fee_id = $this->studentfeemaster_model->add($insert_fee_array);
+            //             }
+                       
+            //         }
+                  
+            //     }
+              
+            
+
+
             $insert                            = true;
             $data_setting                      = array();
             $data_setting['id']                = $this->sch_setting_detail->id;
@@ -497,8 +918,25 @@ class Student extends Admin_Controller
             } else {
                 $data_insert['admission_no'] = $this->input->post('admission_no');
             }
+         
+
+            // if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+
+            //     $fileInfo = pathinfo($_FILES["file"]["name"]);
+              
+            //     // $img_name = $insert_id . '.' . $fileInfo['extension'];
+            //     $img_name = 'test' . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
+           
+            //     $this->student_model->add($data_img);
+            // }
+        
+        
             if ($insert) {
                 $insert_id = $this->student_model->add($data_insert, $data_setting);
+                // print_r($custom_value_array);
+                // exit;
                 if (!empty($custom_value_array)) {
                     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
                 }
@@ -533,7 +971,7 @@ class Student extends Admin_Controller
                     
                     
                 }
-                $this->student_model->add_student_session($data_new);
+                $student_session_id = $this->student_model->add_student_session($data_new);
                 $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
 
                 $sibling_id         = $this->input->post('sibling_id');
@@ -577,8 +1015,10 @@ class Student extends Admin_Controller
                     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
                     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
                     $this->student_model->add($data_img);
+                    // print_r("312312");
+                    // exit;
                 }
-
+          
                 if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
                     $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
                     $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
@@ -678,7 +1118,8 @@ class Student extends Admin_Controller
                 }
 
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
-                redirect('student/create');
+                // redirect('student/create');
+                redirect('student/student_addfee_with_voucher/'.$student_session_id.'/'.$insert_id);
             } else {
 
                 $data['error_message'] = $this->lang->line('admission_no') . ' ' . $admission_no . ' ' . $this->lang->line('already_exists');
@@ -688,6 +1129,37 @@ class Student extends Admin_Controller
             }
         }
     }
+
+
+    public function add_months($months, DateTime $dateObject) 
+    {
+        $next = new DateTime($dateObject->format('Y-m-d'));
+        $next->modify('last day of +'.$months.' month');
+
+        if($dateObject->format('d') > $next->format('d')) {
+            return $dateObject->diff($next);
+        } else {
+            return new DateInterval('P'.$months.'M');
+        }
+    }
+
+
+public function endCycle($d1, $months)
+    {
+        $date = new DateTime($d1);
+
+        // call second function to add the months
+        $newDate = $date->add($this->add_months($months, $date));
+
+        // // goes back 1 day from date, remove if you want same day of month
+        // $newDate->sub(new DateInterval('P1D')); 
+
+        //formats final date to Y-m-d form
+        $dateReturned = $newDate->format('Y-m-d'); 
+
+        return $dateReturned;
+    }
+
 
     public function create_doc()
     {
@@ -1210,7 +1682,7 @@ class Student extends Admin_Controller
         }
 
         $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
-
+        $this->form_validation->set_rules('student_type', "Type", 'trim|required|xss_clean');
         $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
@@ -1242,17 +1714,30 @@ class Student extends Admin_Controller
         } else {
 
             $custom_field_post  = $this->input->post("custom_fields[students]");
+          
             $custom_value_array = array();
-            foreach ($custom_field_post as $key => $value) {
-                $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
+          
+            foreach ($custom_field_post as $key2 => $value) {
+             
+                $check_field_type = $this->input->post("custom_fields[students][" . $key2 . "]");
+                $is_edit = $this->input->post("custom_fields[students][" . $key2 . "]");
+                foreach ( $is_edit as $key => $value) {
+                    $is_edits = $key;
+                }
+           
                 $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
+            
+                if($is_edits == 1){
                 $array_custom     = array(
                     'belong_table_id' => $id,
-                    'custom_field_id' => $key,
+                    'custom_field_id' => $key2,
                     'field_value'     => $field_value,
                 );
                 $custom_value_array[] = $array_custom;
+                }
             }
+            // print_r($custom_value_array);
+            // exit;
             $this->customfield_model->updateRecord($custom_value_array, $id, 'students');
 
             $student_id      = $this->input->post('student_id');
@@ -1330,6 +1815,7 @@ class Student extends Admin_Controller
             $email             = $this->input->post('email');
             $admission_date    = $this->input->post('admission_date');
             $height            = $this->input->post('height');
+            $student_type            = $this->input->post('student_type');
             $weight            = $this->input->post('weight');
             $father_name       = $this->input->post('father_name');
             $father_phone      = $this->input->post('father_phone');
@@ -1345,6 +1831,11 @@ class Student extends Admin_Controller
             if (isset($house)) {
                 $data['school_house_id'] = $this->input->post('house');
             }
+
+            if (isset($student_type)) {
+                $data['type'] = $this->input->post('student_type');
+            }
+
             if (isset($blood_group)) {
 
                 $data['blood_group'] = $this->input->post('blood_group');
@@ -1545,6 +2036,14 @@ class Student extends Admin_Controller
         $this->load->view('layout/footer', $data);
     }
 
+
+
+//////////////////////////////////////////////////////////////////////////    
+//////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////    
+//////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////    
+//////////////////////////////////////////////////////////////////////////
     public function search()
     {
         //echo "<pre>"; print_r($this->session); echo "<pre>";die;
@@ -1581,6 +2080,10 @@ class Student extends Admin_Controller
             $section     = $this->input->post('section_id');
             $search      = $this->input->post('search');
             $search_text = $this->input->post('search_text');
+            $checkbox_1    = $this->input->post('checkbox_1');
+            $checkbox_2    = $this->input->post('checkbox_2');
+            // print_r($checkbox_1.'--------'.$checkbox_2);
+            // exit;
             if (isset($search)) {
                 if ($search == 'search_filter') {
                     $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
@@ -1590,9 +2093,19 @@ class Student extends Admin_Controller
                         $data['searchby']    = "filter";
                         $data['class_id']    = $this->input->post('class_id');
                         $data['section_id']  = $this->input->post('section_id');
+                        $data['checkbox_1']  = $this->input->post('checkbox_1');
                         $data['search_text'] = $this->input->post('search_text');
-                        $resultlist          = $this->student_model->searchByClassSection($class, $section);
-                        $data['resultlist']  = $resultlist;
+                        // if(isset($checkbox_1)){
+                          
+                        // $resultlist          = $this->student_model->searchByClassSectionNotInSession($class, $section,$checkbox_1);
+                        // $data['resultlist']  = $resultlist;
+                        // }
+                        // else{
+                            $resultlist          = $this->student_model->searchByClassSection($class, $section);
+                            // print_r($resultlist);
+                            // exit;
+                            $data['resultlist']  = $resultlist;
+                        // }
                         $title               = $this->classsection_model->getDetailbyClassSection($data['class_id'], $data['section_id']);
                         $data['title']       = 'Student Details for ' . $title['class'] . "(" . $title['section'] . ")";
                     }
@@ -1611,23 +2124,153 @@ class Student extends Admin_Controller
             $this->load->view('layout/footer', $data);
         }
     }
+    ////////////////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////
 
-    public function student_addfee($id)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function student_editfee_with_voucher($id,$student_id,$month_year = null)
     {
-        if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+        // if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+        //     access_denied();
+        // }
+
+        if (!$this->rbac->hasPrivilege('student_instalment_plan', 'can_edit')) {
             access_denied();
         }
-                $data['sch_setting']     = $this->sch_setting_detail;
+        $instalment_type = 'OneTime';
+        $instalment_value = 1;
+        $student         = $this->student_model->getByStudentSession($id);
+        $voucher_instalment         = $this->studentsession_model->getVoucherInstalmentType($id);
+        if(!empty( $voucher_instalment)){
+            if($voucher_instalment['equal_one_time_instalment'] == 1){
+             
+                $instalment_type = 'OneTime';
+                $instalment_value = 1;
+            }
+            else if($voucher_instalment['equal_monthly_instalment'] == 1){
+              
+                $instalment_type = 'Monthly';
+                $instalment_value = 12;
+            }
+            else if($voucher_instalment['equal_quartely_instalment'] == 1){
+             
+                $instalment_type = 'Quartely';
+                $instalment_value = 4;
+            }
+            else if($voucher_instalment['equal_biannual_instalment'] == 1){
+         
+                $instalment_type = 'BiAnnual';
+                $instalment_value = 2;
+            }
+        }
+        $studentPackage         = $this->studentfeemaster_model->getStudentVoucher($id);
+        $studentPackageAmount = (int)$studentPackage['total_actual_amount'];
+        $studentFeeEndDate = $studentPackage['fee_period_end_date'];
+        $data['studentPackageAmount'] = $studentPackageAmount;
+        if($studentFeeEndDate != null){
+            $data['studentFeeEndDate'] = $studentFeeEndDate;
+        }
+        else{
+            $data['studentFeeEndDate'] = date('Y-m-d');  
+        }
+        $data['initialAmount'] = (int)$studentPackage['initial_payment'];
+        // print_r( $studentPackageAmount);
+        // exit;
+        $data['instalment_type'] = $instalment_type;
+        $data['voucher_id'] = $voucher_id;
+        $data['instalment_value'] = $instalment_value;
+        $data['student'] = $student;
+        $data['new_student_id'] = $student_id;
+        // print_r($data);
+        // exit;  
+         $data['sch_setting']     = $this->sch_setting_detail;
                
         $data['title'] = 'Student Detail';
 
         $student         = $this->student_model->getByStudentSession($id);
+        // print_r($id); exit;
         $data['student'] = $student;
-        $id = $student['id'];
-        /*var_dump($student);
-        exit;*/
+        $data['month_year'] = $month_year;
+        $data['new_student_id'] = $student_id;
+      
+        $session  = $this->setting_model->getCurrentSession();
+        $session_detail                   = $this->session_model->get($session);
+        $session_from = $session_detail['from_date'];
+        $session_to = $session_detail['to_date'];
+        $feePeriodEndDateDefault = date('d.m.Y', strtotime($session_to));
+        $data['feePeriodDateDefault'] =  $feePeriodEndDateDefault;
 
         $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
+    
 
         $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
 
@@ -1640,25 +2283,455 @@ class Student extends Admin_Controller
         $session                      = $this->setting_model->getCurrentSession();
         $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
         $data["studentlistbysection"] = $studentlistbysection;
-        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup();
+        if(isset($student['type'])){
+        // $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,$student['type'],$id);
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup2(null, 0,$student['type'],$id);
+        }
+        else{
+        // $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,null,$id);
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup2(null, 0,null,$id);   
+        }
+      
+      
+       
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////    
         $data['feemasterList'] = $feegroup_result;
-        $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudent($id);
+        $data['feemasterSingle'] = $feegroup_result[0];
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+        // print_r($data['feemasterList']);
+        // exit;
+        // $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudent($id);
+        $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudentVoucher($id);
+
         $resultlist = array_column($resultlist, 'fee_session_group_id');
         $resultlistinfo=array();
         foreach($resultlistarray as $key => $value)
         {
             $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
         }
-        // print_r($resultlistinfo);
-        // exit;
+
+        
+
+        // print_r($data['feemasterList']); exit;
         $data['student_session_id'] = $student['student_session_id'];
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
         $data['resultlist'] = $resultlist;
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+$resultFeeGroupsArray = $resultlist2 = array();
+foreach ($student_due_fee as $key => $fee) {  
+  
+    foreach ($fee->fees as $fee_key => $fee_value) {
+        $fee_paid = 0;
+        $fee_discount = 0;
+        $fee_fine = 0;
+        if (!empty($fee_value->amount_detail)) {
+            $fee_deposits = json_decode(($fee_value->amount_detail));
+
+            foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
+                $fee_paid = $fee_paid + $fee_deposits_value->amount;
+                $fee_discount = $fee_discount + $fee_deposits_value->amount_discount;
+                $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
+            }
+        }
+        $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
+        if($feetype_balance > 0){
+            $resultlist2[] = [
+                'fee_session_group_id' => $fee_value->fee_session_group_id,
+                'amount' => $feetype_balance,
+            ];
+        }
+      
+    }
+}
+$resultFeeGroupsArray = array_column($resultlist2, 'fee_session_group_id');
+$resultlistinfo=array();
+foreach($resultlist2 as $key => $value)
+{
+    $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
+}
+$data['resultlist2'] = $resultFeeGroupsArray;
+$data['resultlistInfo'] = $resultlistinfo;
+// print_r($data['resultlistInfo']);
+// exit;
+
+$custom_fields              = $this->customfield_model->getByBelong('students');
+foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    // echo $custom_fields_value['name'];
+
+        if(strtolower($custom_fields_value['name']) == strtolower("Package") || strtolower($custom_fields_value['name']) == strtolower("Package") ){
+            // echo 'match';
+            $custom_field_id = $custom_fields_value['id'];
+        }
+}
+// exit;
+$belong_table_id = $student['id'];
+if($custom_field_id && $belong_table_id){
+    $custom_field_detail= $this->customfield_model->get_custom_fields_value($belong_table_id,$custom_field_id);
+}
+if( $custom_field_detail){
+    $data['Package'] = $custom_field_detail['field_value'];
+}
+// print_r($custom_field_detail['field_value']);
+// exit;
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
         $data['resultlistinfo'] = $resultlistinfo;
+        /////////////////////////////////////////////////////////////////////////////////
+   
+        if($month_year != null){
+            $this->load->view('layout/header', $data);
+            $this->load->view('studentfee/studentNewfeeWithVoucherManually', $data);
+            $this->load->view('layout/footer', $data);
+        }
+        else{
+            // print_r($month_year);
+            // exit;
+            $this->load->view('layout/header', $data);
+            // $this->load->view('studentfee/studentNewfeeWithVoucher', $data);
+            $this->load->view('studentfee/studentEditNewfeeWithVoucher', $data);
+            $this->load->view('layout/footer', $data); 
+        }
+     
+    }
+
+
+
+
+    public function student_addfee_with_voucher($id,$student_id,$month_year = null)
+    {
+        // if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+        //     access_denied();
+        // }
+
+        if (!$this->rbac->hasPrivilege('add_fee', 'can_add')) {
+            access_denied();
+        }
+      
+                $data['sch_setting']     = $this->sch_setting_detail;
+               
+        $data['title'] = 'Student Detail';
+
+        $student         = $this->student_model->getByStudentSession($id);
+        // print_r($id); exit;
+        $data['student'] = $student;
+        $data['month_year'] = $month_year;
+        $data['new_student_id'] = $student_id;
+      
+        $session  = $this->setting_model->getCurrentSession();
+        $session_detail                   = $this->session_model->get($session);
+        $session_from = $session_detail['from_date'];
+        $session_to = $session_detail['to_date'];
+        if($session_to != null){
+            $feePeriodEndDateDefault = date('d.m.Y', strtotime($session_to));
+        }
+        else{
+            $feePeriodEndDateDefault = date('d.m.Y');
+        }
+      
+        $data['feePeriodDateDefault'] =  $feePeriodEndDateDefault;
+
+        $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
+    
+
+        $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
+
+        $data['student_discount_fee'] = $student_discount_fee;
+        $data['student_due_fee']      = $student_due_fee;
+        $category                     = $this->category_model->get();
+        $data['categorylist']         = $category;
+        $class_section                = $this->student_model->getClassSection($student["class_id"]);
+        $data["class_section"]        = $class_section;
+        $session                      = $this->setting_model->getCurrentSession();
+        $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        $data["studentlistbysection"] = $studentlistbysection;
+        if(isset($student['type'])){
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,$student['type'],$id);
+        }
+        else{
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,null,$id);   
+        }
+      
+      
+       
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////    
+        $data['feemasterList'] = $feegroup_result;
+        $data['feemasterSingle'] = $feegroup_result[0];
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+        // $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudent($id);
+        $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudentVoucher($id);
+     
+        $resultlist = array_column($resultlist, 'fee_session_group_id');
+        $resultlistinfo=array();
+        foreach($resultlistarray as $key => $value)
+        {
+            $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
+        }
+        // print_r($data['feemasterList']); exit;
+        $data['student_session_id'] = $student['student_session_id'];
+     
+       
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+        $data['resultlist'] = $resultlist;
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+$custom_fields              = $this->customfield_model->getByBelong('students');
+foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    // echo $custom_fields_value['name'];
+
+        if(strtolower($custom_fields_value['name']) == strtolower("Package") || strtolower($custom_fields_value['name']) == strtolower("Package") ){
+            // echo 'match';
+            $custom_field_id = $custom_fields_value['id'];
+        }
+}
+// exit;
+$belong_table_id = $student['id'];
+if($custom_field_id && $belong_table_id){
+    $custom_field_detail= $this->customfield_model->get_custom_fields_value($belong_table_id,$custom_field_id);
+}
+if( $custom_field_detail){
+    $data['Package'] = $custom_field_detail['field_value'];
+}
+// print_r($custom_field_detail['field_value']);
+// exit;
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        $data['resultlistinfo'] = $resultlistinfo;
+        /////////////////////////////////////////////////////////////////////////////////
+   
+        if($month_year != null){
+            $this->load->view('layout/header', $data);
+            $this->load->view('studentfee/studentNewfeeWithVoucherManually', $data);
+            $this->load->view('layout/footer', $data);
+        }
+        else{
+            // print_r($month_year);
+            // exit;
+            $this->load->view('layout/header', $data);
+            $this->load->view('studentfee/studentNewfeeWithVoucher', $data);
+            $this->load->view('layout/footer', $data); 
+        }
+     
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////
+    public function student_addfee($id)
+    {
+        // if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+        //     access_denied();
+        // }
+
+        if (!$this->rbac->hasPrivilege('add_fee', 'can_add')) {
+            access_denied();
+        }
+                $data['sch_setting']     = $this->sch_setting_detail;
+               
+        $data['title'] = 'Student Detail';
+
+        $student         = $this->student_model->getByStudentSession($id);
+        // print_r($id); exit;
+        $data['student'] = $student;
+        // $id = $student['id'];
+       
+        // var_dump($student['id']);
+        // exit;
+
+        $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
+    
+
+        $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
+
+        $data['student_discount_fee'] = $student_discount_fee;
+        $data['student_due_fee']      = $student_due_fee;
+        $category                     = $this->category_model->get();
+        $data['categorylist']         = $category;
+        $class_section                = $this->student_model->getClassSection($student["class_id"]);
+        $data["class_section"]        = $class_section;
+        $session                      = $this->setting_model->getCurrentSession();
+        $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        $data["studentlistbysection"] = $studentlistbysection;
+        if(isset($student['type'])){
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,$student['type'],$id);
+        }
+        else{
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,null,$id);   
+        }
+      
+        // print_r($feegroup_result);
+        // exit;
+        // foreach ($feegroup_result as $key => $value) {
+        //     print_r($value);
+        //     exit;
+        // }
+       
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////    
+        $data['feemasterList'] = $feegroup_result;
+        $data['feemasterSingle'] = $feegroup_result[0];
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+        $resultlist = $resultlistarray = $this->studentfeemaster_model->searchAssignFeeByStudent($id);
+     
+        $resultlist = array_column($resultlist, 'fee_session_group_id');
+        $resultlistinfo=array();
+        foreach($resultlistarray as $key => $value)
+        {
+            $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
+        }
+        // print_r($data['feemasterList']); exit;
+        $data['student_session_id'] = $student['student_session_id'];
+     
+       
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+        $data['resultlist'] = $resultlist;
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+$custom_fields              = $this->customfield_model->getByBelong('students');
+foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    // echo $custom_fields_value['name'];
+
+        if(strtolower($custom_fields_value['name']) == strtolower("Package") || strtolower($custom_fields_value['name']) == strtolower("Package") ){
+            // echo 'match';
+            $custom_field_id = $custom_fields_value['id'];
+        }
+}
+// exit;
+$belong_table_id = $student['id'];
+if($custom_field_id && $belong_table_id){
+    $custom_field_detail= $this->customfield_model->get_custom_fields_value($belong_table_id,$custom_field_id);
+}
+if( $custom_field_detail){
+    $data['Package'] = $custom_field_detail['field_value'];
+}
+// print_r($custom_field_detail['field_value']);
+// exit;
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        $data['resultlistinfo'] = $resultlistinfo;
+        /////////////////////////////////////////////////////////////////////////////////
         // print_r($data['resultlist']); exit;
         $this->load->view('layout/header', $data);
         $this->load->view('studentfee/studentNewfee', $data);
         $this->load->view('layout/footer', $data);
     }
+
+    /////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function getByClassAndSection()
     {
@@ -2005,5 +3078,179 @@ class Student extends Admin_Controller
         }
         echo json_encode($array);
     }
+
+
+    public function existing_student_addfee_with_voucher($id,$student_id,$package = null)
+    {
+        // if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
+        //     access_denied();
+        // }
+
+        if (!$this->rbac->hasPrivilege('student_instalment_plan', 'can_add')) {
+            access_denied();
+        }
+        $instalment_type = '';
+        $instalment_value = null;
+        $student         = $this->student_model->getByStudentSession($id);
+        $voucher_instalment         = $this->studentsession_model->getVoucherInstalmentType($id);
+        if(!empty( $voucher_instalment)){
+            if($voucher_instalment['equal_one_time_instalment'] == 1){
+             
+                $instalment_type = 'OneTime';
+                $instalment_value = 1;
+            }
+            else if($voucher_instalment['equal_monthly_instalment'] == 1){
+              
+                $instalment_type = 'Monthly';
+                $instalment_value = 12;
+            }
+            else if($voucher_instalment['equal_quartely_instalment'] == 1){
+             
+                $instalment_type = 'Quartely';
+                $instalment_value = 4;
+            }
+            else if($voucher_instalment['equal_biannual_instalment'] == 1){
+         
+                $instalment_type = 'BiAnnual';
+                $instalment_value = 2;
+            }
+        }
+        // $studentPackage         = $this->studentfeemaster_model->getStudentVoucher($id);
+        // $studentPackageAmount = (int)$studentPackage['total_actual_amount'];
+        // $studentFeeEndDate = $studentPackage['fee_period_end_date'];
+        $data['studentPackageAmount'] = $package;
+        // $data['studentFeeEndDate'] = date('d.m.Y');
+        $data['studentFeeEndDate'] = date('Y-m-d');
+        // $data['initialAmount'] = (int)$studentPackage['initial_payment'];
+        // print_r( $studentPackageAmount);
+        // exit;
+        $data['instalment_type'] = $instalment_type;
+        $data['voucher_id'] = $voucher_id;
+        $data['instalment_value'] = $instalment_value;
+        $data['student'] = $student;
+        $data['new_student_id'] = $student_id;
+        // print_r($data);
+        // exit;  
+         $data['sch_setting']     = $this->sch_setting_detail;
+               
+        $data['title'] = 'Student Detail';
+
+        $student         = $this->student_model->getByStudentSession($id);
+        // print_r($id); exit;
+        $data['student'] = $student;
+        $data['month_year'] = $month_year;
+        $data['new_student_id'] = $student_id;
+      
+        $session  = $this->setting_model->getCurrentSession();
+        $session_detail                   = $this->session_model->get($session);
+        $session_from = $session_detail['from_date'];
+        $session_to = $session_detail['to_date'];
+        $feePeriodEndDateDefault = date('d.m.Y', strtotime($session_to));
+        $data['feePeriodDateDefault'] =  $feePeriodEndDateDefault;
+
+        $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
+    
+
+        $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
+
+        $data['student_discount_fee'] = $student_discount_fee;
+        $data['student_due_fee']      = $student_due_fee;
+        $category                     = $this->category_model->get();
+        $data['categorylist']         = $category;
+        $class_section                = $this->student_model->getClassSection($student["class_id"]);
+        $data["class_section"]        = $class_section;
+        $session                      = $this->setting_model->getCurrentSession();
+        $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        $data["studentlistbysection"] = $studentlistbysection;
+        if(isset($student['type'])){
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,$student['type'],$id);
+        }
+        else{
+        $feegroup_result = $this->feesessiongroup_model->getFeesByGroup(null, 0,null,$id);   
+        }
+      
+      
+       
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////    
+        $data['feemasterList'] = $feegroup_result;
+        $data['feemasterSingle'] = $feegroup_result[0];
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+$resultFeeGroupsArray = $resultlist = array();
+foreach ($student_due_fee as $key => $fee) {  
+  
+    foreach ($fee->fees as $fee_key => $fee_value) {
+        $fee_paid = 0;
+        $fee_discount = 0;
+        $fee_fine = 0;
+        if (!empty($fee_value->amount_detail)) {
+            $fee_deposits = json_decode(($fee_value->amount_detail));
+
+            foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
+                $fee_paid = $fee_paid + $fee_deposits_value->amount;
+                $fee_discount = $fee_discount + $fee_deposits_value->amount_discount;
+                $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
+            }
+        }
+        $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
+        if($feetype_balance > 0){
+            $resultlist[] = [
+                'fee_session_group_id' => $fee_value->fee_session_group_id,
+                'amount' => $feetype_balance,
+            ];
+        }
+      
+    }
+}
+$resultFeeGroupsArray = array_column($resultlist, 'fee_session_group_id');
+$resultlistinfo=array();
+foreach($resultlist as $key => $value)
+{
+    $resultlistinfo[$value['fee_session_group_id']]=$value['amount'];
+}
+$data['resultlist'] = $resultFeeGroupsArray;
+$data['resultlistInfo'] = $resultlistinfo;
+
+
+      
+        $data['student_session_id'] = $student['student_session_id'];
+     
+       
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+      
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+$custom_fields              = $this->customfield_model->getByBelong('students');
+foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    // echo $custom_fields_value['name'];
+
+        if(strtolower($custom_fields_value['name']) == strtolower("Package") || strtolower($custom_fields_value['name']) == strtolower("Package") ){
+            // echo 'match';
+            $custom_field_id = $custom_fields_value['id'];
+        }
+}
+// exit;
+$belong_table_id = $student['id'];
+if($custom_field_id && $belong_table_id){
+    $custom_field_detail= $this->customfield_model->get_custom_fields_value($belong_table_id,$custom_field_id);
+}
+if( $custom_field_detail){
+    $data['Package'] = $custom_field_detail['field_value'];
+}
+// print_r($custom_field_detail['field_value']);
+// exit;
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        $data['resultlistinfo'] = $resultlistinfo;
+        /////////////////////////////////////////////////////////////////////////////////
+   
+      
+
+        $this->load->view('layout/header', $data);
+        // $this->load->view('studentfee/studentNewfeeWithVoucher', $data);
+        $this->load->view('studentfee/existingStudentAddNewfeeWithVoucher', $data);
+        $this->load->view('layout/footer', $data); 
+    }
+
 
 }

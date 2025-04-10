@@ -9,10 +9,10 @@
             <div class="col-md-2">
                 <div class="box border0">
                     <ul class="tablists">
-                        <li><a href="<?php echo site_url('admin/visitorspurpose') ?>" class="active"><?php echo $this->lang->line('purpose'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/complainttype') ?>"><?php echo $this->lang->line('complain_type'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/source') ?>"><?php echo $this->lang->line('source'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/reference') ?>" ><?php echo $this->lang->line('reference'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/visitorspurpose') ?>" class="active"><?php echo $this->lang->line('purpose'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/complainttype') ?>"><?php echo $this->lang->line('complain_type'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/source') ?>"><?php echo $this->lang->line('source'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/reference') ?>" ><?php echo $this->lang->line('reference'); ?></a></li>
                     </ul>
                 </div>
             </div><!--./col-md-3-->
@@ -23,7 +23,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $this->lang->line('edit'); ?> <?php echo $this->lang->line('purpose'); ?></h3>
                         </div><!-- /.box-header -->
-                        <form id="form1" action="<?php echo site_url('admin/visitorspurpose/edit/' . $visitors_purpose_data['id']) ?>"   method="post"  >
+                        <form id="form1" action="<?php echo site_url('wadmin/visitorspurpose/edit/' . $visitors_purpose_data['id']) ?>"   method="post"  >
                             <div class="box-body">                          
                                 <?php echo $this->session->flashdata('msg') ?>
                                 <div class="form-group">
@@ -98,10 +98,10 @@
 
 
                                                 <td class="mailbox-date text-right">
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/visitorspurpose/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('edit'); ?>">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/visitorspurpose/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/visitorspurpose/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="<?php echo $this->lang->line('delete'); ?>">
+                                                    <a data-placement="left" href="<?php echo base_url(); ?>wadmin/visitorspurpose/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="<?php echo $this->lang->line('delete'); ?>">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
 

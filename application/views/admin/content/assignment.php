@@ -81,13 +81,13 @@
                                                 }
                                                 ?></td>
                                             <td class="mailbox-date pull-right no-print">
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/content/download/<?php echo $data['file'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/content/download/<?php echo $data['file'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                     <i class="fa fa-download"></i>
                                                 </a>
                                                  <?php
                                                 if ($this->rbac->hasPrivilege('upload_content', 'can_delete')) {
                                                     ?>
-                                                <a data-placement="left" href="<?php echo base_url(); ?>admin/content/deleteassignment/<?php echo $data['id'] ?>/assignment" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                <a data-placement="left" href="<?php echo base_url(); ?>wadmin/content/deleteassignment/<?php echo $data['id'] ?>/assignment" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                     <i class="fa fa-remove"></i>
                                                 </a>
                                             <?php } ?>

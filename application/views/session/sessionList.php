@@ -23,6 +23,18 @@
                                     <input autofocus="" id="session" name="session" placeholder="" type="text" class="form-control"  value="<?php echo set_value('session'); ?>" />
                                     <span class="text-danger"><?php echo form_error('session'); ?></span>
                                 </div>
+                                <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('from'); ?></label><small class="req"> *</small>
+                                            <input id="from_date" name="from_date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('from_date'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('from_date'); ?></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('to'); ?></label><small class="req"> *</small>
+                                            <input id="to_date" name="to_date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('to_date'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('to_date'); ?></span>
+                                        </div>
+
                             </div>
                             <div class="box-footer">
                                 <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('save'); ?></button>
@@ -53,6 +65,8 @@
                                 <thead>
                                     <tr>
                                         <th><?php echo $this->lang->line('session'); ?></th>
+                                        <th><?php echo $this->lang->line('from'); ?></th>
+                                        <th><?php echo $this->lang->line('to'); ?></th>
                                         <th><?php echo $this->lang->line('status'); ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
@@ -64,6 +78,16 @@
                                         ?>
                                         <tr>
                                             <td class="mailbox-name"><?php echo $session['session'] ?></td>
+                                            <?php if($session['from_date']){ ?>
+                                            <td class="mailbox-name"><?php  echo date('d.m.Y',strtotime($session['from_date']));?></td>
+                                            <?php } else{ ?>
+                                                <td class="mailbox-name"><?php  echo "";?></td>
+                                                <?php } ?>
+                                                <?php if($session['to_date']){ ?>
+                                            <td class="mailbox-name"><?php  echo date('d.m.Y',strtotime($session['to_date']));?></td>
+                                            <?php } else{ ?>
+                                                <td class="mailbox-name"><?php  echo "";?></td>
+                                                <?php } ?>
                                             <td class="mailbox-name"><?php
                                                 if ($session['active'] != 0) {
                                                     ?>

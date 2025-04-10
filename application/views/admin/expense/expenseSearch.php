@@ -22,7 +22,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/expense/expenseSearch') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/expense/expenseSearch') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-6 col-md-6">
                                 <div class="form-group">
@@ -54,7 +54,7 @@ if ((isset($search_type)) && ($search_type == $key)) {
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/expense/expenseSearch') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/expense/expenseSearch') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
 
                                         <div class="col-sm-12">

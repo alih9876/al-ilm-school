@@ -72,7 +72,7 @@
                                                     <?php 
 if($student['document'] != ""){
 ?>
-<a data-placement="left" href="<?php echo base_url(); ?>admin/onlinestudent/download/<?php echo $student['document'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+<a data-placement="left" href="<?php echo base_url(); ?>wadmin/onlinestudent/download/<?php echo $student['document'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                     <i class="fa fa-download"></i>
                                                 </a>
 <?php
@@ -84,7 +84,7 @@ if($student['document'] != ""){
                                                       if($this->rbac->hasprivilege('online_admission','can_edit')){
                                                      if(!$student['is_enroll']){
 ?>
-   <a data-placement="left" href="<?php echo site_url('admin/onlinestudent/edit/'.$student['id']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+   <a data-placement="left" href="<?php echo site_url('wadmin/onlinestudent/edit/'.$student['id']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
 <?php 
@@ -92,7 +92,7 @@ if($student['document'] != ""){
                                                     if($this->rbac->hasprivilege('online_admission','can_delete')){
                                                      ?>
                                                     
-                                 <a data-placement="left" href="<?php echo site_url('admin/onlinestudent/delete/'.$student['id']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                 <a data-placement="left" href="<?php echo site_url('wadmin/onlinestudent/delete/'.$student['id']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
                                                 <?php } ?>

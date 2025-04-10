@@ -4,6 +4,7 @@
     font-weight: 600;
 }
 
+
     .fees-list {
         list-style: none;
         margin: 0;

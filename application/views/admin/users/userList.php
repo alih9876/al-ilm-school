@@ -189,7 +189,7 @@
                                             <tr>
 
                                                 <td class="mailbox-name"> <?php echo $staff['employee_id'] ?></td>
-                                                <td class="mailbox-name"> <a href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $staff['id']; ?>"><?php echo $staff['name'] ?></a></td>
+                                                <td class="mailbox-name"> <a href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $staff['id']; ?>"><?php echo $staff['name'] ?></a></td>
                                                 <td class="mailbox-name"> <?php echo $staff['email'] ?></td>
                                                 <td class="mailbox-name"> <?php echo $staff['role'] ?></td>
                                                 <td class="mailbox-name"> <?php echo $staff['designation'] ?></td>
@@ -256,7 +256,7 @@
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/users/changeStatus",
+            url: base_url + "wadmin/users/changeStatus",
             data: {'id': rowid, 'status': status, 'role': role},
             dataType: "json",
             success: function (data) {

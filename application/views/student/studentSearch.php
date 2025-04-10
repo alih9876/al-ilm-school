@@ -59,11 +59,20 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </div>   
                                             </div>
 
+                                            <!-- <div class="col-sm-12">
+                                <div class="form-group">  
+                                    <label class="checkbox-inline"></label></br><input type="checkbox" id="checkbox_1" name="checkbox_1" value="1"  <?php echo isset($_POST['checkbox_1'])? "checked" :"";  ?> > <?php echo "Students Not In Session"; ?>
+                                </div>  
+                            </div> -->
+
+
                                             <div class="col-sm-12">
                                                 <div class="form-group">
                                                     <button type="submit" name="search" value="search_filter" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-search"></i> <?php echo $this->lang->line('search'); ?></button>
                                                 </div>
                                             </div>
+
+                                 
                                         </form>    
                                     </div>  
                                     
@@ -78,6 +87,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <input type="text" name="search_text" class="form-control" value="<?php  echo set_value('search_text'); ?>"   placeholder="<?php echo $this->lang->line('search_by_student_name'); ?>">
                                                 </div>
                                             </div>
+
+                                            <!-- <div class="col-sm-12">
+                                <div class="form-group">  
+                                    <label class="checkbox-inline"></label></br><input type="checkbox" id="checkbox_2" name="checkbox_2" value="1"  <?php echo isset($_POST['checkbox_2'])? "checked" :"";  ?> > <?php echo "Students Not In Session"; ?>
+                                </div>  
+                            </div> -->
+
+
                                             <div class="col-sm-12">
                                                 <div class="form-group">
                                                     <button type="submit" name="search" value="search_full" class="btn btn-primary pull-right btn-sm checkbox-toggle"><i class="fa fa-search"></i> <?php echo $this->lang->line('search'); ?></button>
@@ -107,6 +124,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                                                 <th><?php echo $this->lang->line('admission_no'); ?></th>
                                                 <th>Bio. ID</th>
+                                                <th>Roll No.</th>
                                                 <th>Image</th>
                                                 
                                                 <th><?php echo $this->lang->line('student_name'); ?></th>
@@ -138,6 +156,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         }
                                         ?>
 
+                                        <th class="text-right">Add Fees</th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
@@ -156,6 +175,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <td><?php echo $student['admission_no']; ?></td>
                                                 <td>
                                                  <?php echo $student['biometric_id'];?>                                 
+                                             </td>
+                                             <td>
+                                                 <?php echo $student['roll_no'];?>                                 
                                              </td>
                                              <td>
                                                  <a id="download" href="<?php
@@ -216,6 +238,13 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         }
                     }
                     ?>
+                     <td>
+                        <?php
+                           if ($this->rbac->hasPrivilege('add_fee', 'can_add')) {
+                            ?>
+                        <a href="<?php echo base_url(); ?>student/student_addfee/<?php echo $student['student_session_id'] ?>" class="btn btn-info btn-xs" data-toggle="tooltip" title="" data-original-title="">RS Add Fees</a>
+                        <?php } ?>
+                    </td>
 
                     <td class="pull-right">
                         <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
@@ -233,6 +262,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             ?>
                             <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('add_fees'); ?>">
                                 <span ><?php echo $currency_symbol; ?></span>
+                            </a>
+                        <?php }
+                         if ($this->rbac->hasPrivilege('fee_voucher', 'can_add')) {
+                            ?>
+                            <a href="<?php echo base_url(); ?>studentfee/addvoucher/<?php echo $student['student_session_id'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo "Collect Voucher"; ?>">
+                                <span ><?php echo "Collect Voucher"; ?></span>
                             </a>
                         <?php } ?>
                     </td>
@@ -380,3 +415,4 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         });
     });
 </script>
+                

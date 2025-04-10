@@ -130,7 +130,7 @@ $(document).ready(function(){
 function getImages(page,query=""){
          $.ajax({
             type: "POST",
-            url: baseurl+'admin/question/getimages',
+            url: baseurl+'wadmin/question/getimages',
            data:{page:page, query:query},
             dataType: "JSON", // serializes the form's elements.
             beforeSend: function () {

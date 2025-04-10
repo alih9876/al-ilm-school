@@ -32,7 +32,7 @@
                     <div class="dashalert alert alert-success alert-dismissible" role="alert">
                         <button type="button" class="alertclose close close_notice" data-dismiss="alert" aria-label="Close" data-noticeid="<?php echo $notice_value->id; ?>"><span aria-hidden="true">&times;</span></button>
 
-                        <a href="<?php echo site_url('admin/notification') ?>"><?php echo $notice_value->title; ?></a>
+                        <a href="<?php echo site_url('wadmin/notification') ?>"><?php echo $notice_value->title; ?></a>
                     </div>
 
                     <?php
@@ -469,7 +469,7 @@
 
                         <div class="col-md-4 col-sm-6">
                             <div class="info-box">
-                                <a href="<?php echo site_url('admin/expense') ?>">
+                                <a href="<?php echo site_url('wadmin/expense') ?>">
                                     <span class="info-box-icon bg-red"><i class="fa fa-credit-card"></i></span>
                                     <div class="info-box-content">
                                         <span class="info-box-text"><?php echo $this->lang->line('monthly_expenses'); ?></span>
@@ -929,7 +929,7 @@ new Chart(document.getElementById("doughnut-chart1"), {
  
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/notification/read",
+                url: base_url + "wadmin/notification/read",
                 data: {'notice': data.noticeid},
                 dataType: "json",
                 success: function (data) {

@@ -19,7 +19,7 @@
                     <div class="box-body">
                         <div class="">
                             <div class="col-md-6">
-                                <form role="form" action="<?php echo site_url('admin/expense/expenseSearch') ?>" method="post" class="form-horizontal">
+                                <form role="form" action="<?php echo site_url('wadmin/expense/expenseSearch') ?>" method="post" class="form-horizontal">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="form-group">
                                         <div class="col-sm-6">
@@ -40,7 +40,7 @@
                                 </form>
                             </div>
                             <div class="col-md-6">
-                                <form role="form" action="<?php echo site_url('admin/expense/expenseSearch') ?>" method="post" class="form-horizontal">
+                                <form role="form" action="<?php echo site_url('wadmin/expense/expenseSearch') ?>" method="post" class="form-horizontal">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="form-group">
                                         <div class="col-sm-12">

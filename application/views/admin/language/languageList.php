@@ -64,7 +64,7 @@
 
                         <div class="box-tools pull-right">
                             <div class="box-tools pull-right">
-                                <a href="<?php echo base_url(); ?>admin/language/create" class="btn btn-primary btn-sm" data-placement="left" data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>" >
+                                <a href="<?php echo base_url(); ?>wadmin/language/create" class="btn btn-primary btn-sm" data-placement="left" data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>" >
                                     <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
                                 </a>
                             </div>
@@ -154,7 +154,7 @@
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/language/select_language/"+rowid,
+            url: base_url + "wadmin/language/select_language/"+rowid,
             data: {},
             
             success: function (data) {
@@ -174,7 +174,7 @@
 
         $.ajax({
             type: "POST",
-            url: base_url + "admin/language/unselect_language/"+rowid,
+            url: base_url + "wadmin/language/unselect_language/"+rowid,
             data: {},
            
             success: function (data) {
@@ -189,7 +189,7 @@
 function load(){
  $.ajax({
         type: "POST",
-        url: '<?php echo base_url() ?>admin/language/onloadlanguage',
+        url: '<?php echo base_url(); ?>wadmin/language/onloadlanguage',
         data: {},
         //dataType: "json",
         success: function (data) {
@@ -202,7 +202,7 @@ function load(){
     function defoult(id){
         $.ajax({
         type: "POST",
-        url: '<?php echo base_url() ?>admin/language/defoult_language/'+id,
+        url: '<?php echo base_url(); ?>wadmin/language/defoult_language/'+id,
         data: {},
         //dataType: "json",
         success: function (data) {

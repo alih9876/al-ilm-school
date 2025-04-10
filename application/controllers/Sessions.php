@@ -52,6 +52,8 @@ class Sessions extends Admin_Controller {
         $data['sessionlist'] = $session_result;
         $data['title'] = 'Add Session';
         $this->form_validation->set_rules('session', $this->lang->line('session'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('from_date', "From Date", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('to_date', "To Date", 'trim|required|xss_clean');
         if ($this->form_validation->run() == FALSE) {
             $this->load->view('layout/header', $data);
             $this->load->view('session/sessionList', $data);
@@ -59,6 +61,8 @@ class Sessions extends Admin_Controller {
         } else {
             $data = array(
                 'session' => $this->input->post('session'),
+                'from_date' => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('from_date'))),
+                'to_date' => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('to_date'))),
             );
             $this->session_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('success_message').'</div>');
@@ -77,6 +81,9 @@ class Sessions extends Admin_Controller {
         $session = $this->session_model->get($id);
         $data['session'] = $session;
         $this->form_validation->set_rules('session', $this->lang->line('session'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('from_date', "From Date", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('to_date', "To Date", 'trim|required|xss_clean');
+        
         if ($this->form_validation->run() == FALSE) {
             $this->load->view('layout/header', $data);
             $this->load->view('session/sessionEdit', $data);
@@ -85,6 +92,8 @@ class Sessions extends Admin_Controller {
             $data = array(
                 'id' => $id,
                 'session' => $this->input->post('session'),
+                'from_date' => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('from_date'))),
+                'to_date' => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('to_date'))),
             );
             $this->session_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('update_message').'</div>');

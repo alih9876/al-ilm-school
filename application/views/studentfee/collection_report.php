@@ -438,7 +438,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     var ua = window.navigator.userAgent;
     var msie = ua.indexOf("MSIE "); 
 
-    /*if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./))      // If Internet Explorer
+    if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./))      // If Internet Explorer
     {
         txtArea1.document.open("txt/html","replace");
         txtArea1.document.write(tab_text);
@@ -447,7 +447,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         sa=txtArea1.document.execCommand("SaveAs",true,"Say Thanks to Sumit.xls");
     }  
     else                 //other browser not tested on IE 11
-        sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));  */
+        sa = window.open('data:application/vnd.ms-excel,' + encodeURIComponent(tab_text));  
     console.log(tab_text);
     // return (sa);
 }

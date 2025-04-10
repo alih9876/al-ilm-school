@@ -5,6 +5,9 @@
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
 
+
+
+
     <section class="content-header">
         <h1><i class="fa fa-gears"></i> <?php echo $this->lang->line('system_settings'); ?></h1>
     </section>
@@ -13,7 +16,26 @@
     <section class="content">
         <div class="row">
             <div class="col-lg-2 col-md-3 col-sm-12 uploadsticky">
-                <div class="box box-primary">
+            <div class="box box-primary">
+                    <div class="box-body text-center">
+                        <?php
+                        if ($settinglist[0]['login_page_image'] == null) {
+                            ?>
+                            <img src="<?php echo base_url() ?>uploads/school_content/logo/images.png" class="img-thumbnail" alt="No Image Found" width="304" height="236">
+                            <?php
+                        } else {
+                            ?>
+                            <img src="<?php echo base_url() ?>uploads/school_content/login/<?php echo $settinglist[0]['login_page_image']; ?>" class="img-thumbnail" alt="No Image Found" width="304" height="236">
+                            <?php
+                        }
+                        ?>
+                        <br/>
+                        <br/>
+                        <a href="#schsetting" role="button" class="btn btn-primary btn-sm upload_login_image" data-toggle="tooltip" title="<?php echo $this->lang->line('edit')." Login Image "; ?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"><i class="fa fa-picture-o"></i> <?php echo $this->lang->line('edit')." Login Image"; ?></a>
+                    </div>
+                </div>
+
+            <div class="box box-primary">
                     <div class="box-body text-center">
                         <?php
                         if ($settinglist[0]['image'] == "") {
@@ -31,6 +53,8 @@
                         <a href="#schsetting" role="button" class="btn btn-primary btn-sm upload_logo" data-toggle="tooltip" title="<?php echo $this->lang->line('edit')." ".$this->lang->line('print')." ".$this->lang->line('logo'); ?>" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"><i class="fa fa-picture-o"></i> <?php echo $this->lang->line('edit')." ".$this->lang->line('print')." ".$this->lang->line('logo'); ?></a>
                     </div>
                 </div>
+
+             
 
                 <div class="box box-primary">
                     <div class="box-body text-center">
@@ -161,7 +185,251 @@
                                         </div>
                                     </div>
 
+                                    <div class="col-md-6">
+                                        <div class="form-group row">
+                                            <label class="col-sm-4">SMS Sender<small class="req"> *</small></label>
+                                            <div class="col-sm-8">
+                                                <select name="sms_sender" id="sms_sender" class="form-control" required>
+                                                    <option value="">Select</option>
+                                                    <option <?php echo ($result->sms_sender == 'wca' ? 'selected' : '');?>  value="wca">WCA Gateway</option>
+                                                    <option <?php echo ($result->sms_sender == 'masked' ? 'selected' : '');?> value="masked">Masked SMS</option>
+                                                    <option <?php echo ($result->sms_sender == 'whatsapp' ? 'selected' : '');?> value="whatsapp">WhatsApp</option>
+                                                </select>
+                                                <span class="text-danger"><?php echo form_error('sms_sender'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group row">
+                                            <label class="col-sm-2">SMS Hold<small class="req"> *</small></label>
+                                            <div class="col-sm-4">
+                                                <select name="sms_hold" id="sms_hold" class="form-control">
+                                                    <option value="">Select</option>
+                                                    <option <?php echo ($result->sms_hold == '1' ? 'selected' : '');?> value="1" required>Hold</option>
+                                                    <option <?php echo ($result->sms_hold == '0' ? 'selected' : '');?>  value="0" required>UnHold</option>
+                                                </select>
+                                                <span class="text-danger"><?php echo form_error('sms_hold'); ?></span>
+                                            </div>
+
+
+                                           <div id="Instance">
+                                            <label class="col-sm-2"><?php echo "WhatsApp_Instance_id"; ?></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control"  id="instance_id" name="instance_id" value="<?php echo $result->instance_id; ?>">
+                                                <span class="text-danger"><?php echo form_error('instance_id'); ?></span>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
                                 </div><!--./row-->
+
+
+                                <div class="col-md-12">
+                                        <div class="form-group row">
+                                        <div id="Access">
+                                        <label class="col-sm-2"><?php echo "WhatsApp_Access_Token"; ?></label>
+                                            <div class="col-sm-4">
+                                            <input type="text" class="form-control" id="access_token" name="access_token" value="<?php echo $result->access_token; ?>"> <span class="text-danger"><?php echo form_error('access_token'); ?></span>
+                                            </div>
+                                        </div>
+
+
+                                           <div id="Url">
+                                            <label class="col-sm-2"><?php echo "WhatsApp_Url"; ?></label>
+                                            <div class="col-sm-4">
+                                            <input type="text" class="form-control" id="whatsapp_url" name="whatsapp_url" value="<?php echo $result->whatsapp_url; ?>"> <span class="text-danger"><?php echo form_error('whatsapp_url'); ?></span>
+                                              
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+                                </div><!--./row-->
+
+
+                                
+                         
+
+
+                                <div class="col-md-12">
+                                        <div class="form-group row">
+                                        <div id="Access">
+                                        <label class="col-sm-2"><?php echo "Voucher Instructions"; ?></label>
+                                            <div class="col-sm-10">
+                                                <textarea class ="form-control" name="voucher_instruction" id="voucher_instruction" cols="10" rows="5"><?php echo $result->voucher_instructions; ?></textarea>
+                                         
+                                            </div>
+                                        </div>
+
+
+                                        </div>
+                                    </div>
+                                   
+
+
+                                       
+                                <div class="col-md-12">
+                                        <div class="form-group row">
+                                        <div id="Access">
+                                        <label class="col-sm-2"><?php echo "Fee Declaration Statement"; ?></label>
+                                            <div class="col-sm-10">
+                                                <textarea class ="form-control" name="declaration_statement" id="declaration_statement" cols="10" rows="5"><?php echo $result->fee_declaration; ?></textarea>
+                                         
+                                            </div>
+                                        </div>
+
+
+                                        </div>
+                                    </div>
+
+
+                                </div><!--./row-->
+
+
+
+
+
+
+
+
+
+                                <div class="col-md-12">
+                                        <div class="form-group row">
+                                        <div id="Access">
+                                        <label class="col-sm-2"><?php echo "2nd Year Declaration Form Price"; ?><small class="req"> *</small></label>
+                                            <div class="col-sm-10">
+                                                <input class ="form-control" type="number" name="second_year_dec_price" id="second_year_dec_price" value= "<?php echo $result->second_year_dec_price; ?>"> <span class="text-danger"><?php echo form_error('second_year_dec_price'); ?></span>
+                                              
+                                         
+                                            </div>
+                                        </div>
+
+
+                                        </div>
+                                    </div>
+
+
+                                </div><!--./row-->
+
+
+
+
+
+                             
+                                   
+                          
+
+
+
+
+
+                                <div class="row">
+
+<div class="col-md-12">
+    <div class="settinghr"></div>
+    <h4 class="session-head"><?php echo $this->lang->line('bank') . " " . $this->lang->line('details'); ?></h4>
+</div><!--./col-md-12-->
+<div class="col-md-6">
+    <div class="form-group row">
+        <label class="col-sm-4"><?php echo "Account". " " . $this->lang->line('title'); ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <input type="text" class="form-control" id="account_title" name="account_title" value="<?php echo $result->account_title; ?>"> <span class="text-danger"><?php echo form_error('account_title'); ?></span>
+        </div>
+    </div>
+</div>
+<div class="col-md-6">
+    <div class="form-group row">
+        <label class="col-sm-4"><?php echo "Account". " " . $this->lang->line('no'); ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <input type="text" class="form-control" id="account_number" name="account_number" value="<?php echo $result->account_number; ?>"> <span class="text-danger"><?php echo form_error('account_number'); ?></span>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="form-group row">
+        <label class="col-sm-4"><?php echo $this->lang->line('bank'). " " . $this->lang->line('name'); ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <input type="text" class="form-control" id="bank_name" name="bank_name" value="<?php echo $result->bank_name; ?>"> <span class="text-danger"><?php echo form_error('bank_name'); ?></span>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="form-group row">
+        <label class="col-sm-4"><?php echo "Branch". " " . $this->lang->line('name'); ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <input type="text" class="form-control" id="branch_name" name="branch_name" value="<?php echo $result->branch_name; ?>"> <span class="text-danger"><?php echo form_error('branch_name'); ?></span>
+        </div>
+    </div>
+</div>
+</div><!--./row-->
+
+
+
+
+<div class="row">
+
+<div class="col-md-12">
+    <div class="settinghr"></div>
+    <h4 class="session-head"><?php echo $this->lang->line('late') ." ".$this->lang->line('payment') ." ".$this->lang->line('fine') . " " . $this->lang->line('details'); ?></h4>
+</div><!--./col-md-12-->
+<div class="col-md-6">
+    <div class="form-group row">
+        <label class="col-sm-4"><?php echo $this->lang->line('fine'). " " . $this->lang->line('type'); ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <select name="fine_type" id="fine_type" class="form-control">
+                                                    <option value="">Select</option>
+                                                    <option <?php echo ($result->fine_type == 'Absolute' ? 'selected' : '');?> value="Absolute">Absolute</option>
+                                                    <option <?php echo ($result->fine_type == 'Percentage' ? 'selected' : '');?>  value="Percentage">Percentage</option>
+                                                </select>
+        </div>
+    </div>
+</div>
+<div class="col-md-6">
+    <div class="form-group row">
+    <div id="Fine_Box">
+        <label class="col-sm-4"><?php echo $this->lang->line('fine'). " " . "Value"; ?><small class="req"> *</small></label>
+        <div class="col-sm-8">
+        <input type="number" class="form-control" id="fine_value" name="fine_value" value="<?php echo $result->fine_value; ?>"> <span class="text-danger"><?php echo form_error('fine_value'); ?></span>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-6">
+                                        <div class="form-group row">
+                                            <label class="col-sm-6"><?php echo "Arrears included fine?"; ?></label>
+                                            <div class="col-sm-6">
+                                                <label class="radio-inline">
+                                                    <input type="radio" name="arrears_fine" value="1" <?php
+                                                    if ($result->arrears_fine) {
+                                                        echo "checked";
+                                                    }
+                                                    ?> ><?php echo $this->lang->line('yes'); ?>
+                                                </label>
+                                                <label class="radio-inline">
+                                                    <input type="radio" name="arrears_fine" value="0" <?php
+                                                    if (!$result->arrears_fine) {
+                                                        echo "checked";
+                                                    }
+                                                    ?>><?php echo $this->lang->line('no') ?>
+                                                </label>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+</div><!--./row-->
+
+
+
                                 <div class="row">
 
                                     <div class="col-md-12">
@@ -897,6 +1165,38 @@
         </div>
     </div>
 </div>
+
+
+
+
+<div class="modal fade" id="modal-upload_login_image" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel"><?php echo $this->lang->line('edit')." Login Image"; ?></h4>
+            </div>
+            <div class="modal-body upload_logo_body">
+                <!-- ==== -->
+                <form class="box_upload boxupload has-advanced-upload" method="post" action="<?php echo site_url('schsettings/ajax_editlogo') ?>" enctype="multipart/form-data">
+                    <input value="<?php echo $settinglist[0]['id'] ?>" type="hidden" name="id" id="id_login_image"/>
+                    <input type="file" name="file" id="file_login">
+                    <!-- Drag and Drop container-->
+                    <div class="box__input upload-admin_area"  id="uploadfile_login">
+                        <i class="fa fa-download box__icon"></i>
+                        <label><strong><?php echo $this->lang->line('choose_a_file'); ?></strong><span class="box__dragndrop"> <?php echo $this->lang->line('or') ?> <span><?php echo $this->lang->line('drag') ?></span><?php echo $this->lang->line('it_here') ?></span>.</label>
+
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
 <div class="modal fade" id="modal-upload_app_logo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -1020,6 +1320,86 @@
 
 
 <script type="text/javascript">
+      var fine_type=$('#fine_type').val();
+      if(fine_type == "Absolute" || fine_type == "Percentage"){
+        $('#Fine_Box').css('display','block');
+        var fine_value = document.getElementById('fine_value');
+        fine_value.required = true;
+      }
+      else{
+        $('#Fine_Box').css('display','none');
+        var fine_value = document.getElementById('fine_value');
+        fine_value.required = false;
+      }
+
+
+      $("#fine_type").on('change', function (e) {
+        var fine_type = $(this).val();
+        // alert(sender)
+        if(fine_type == "Absolute" || fine_type == "Percentage"){
+            $('#Fine_Box').css('display','block');
+            var fine_value = document.getElementById('fine_value');
+        fine_value.required = true;
+        }
+        else{
+            $('#Fine_Box').css('display','none');
+            var fine_value = document.getElementById('fine_value');
+        fine_value.required = false;
+        }
+       });
+
+
+       var Sms_sender=$('#sms_sender').val();
+       if(Sms_sender == 'whatsapp'){
+        $('#Instance').css('display','block');
+        $('#Access').css('display','block');
+        $('#Url').css('display','block');
+        var instance_id = document.getElementById('instance_id');
+        var access_token = document.getElementById('access_token');
+        var whatsapp_url = document.getElementById('whatsapp_url');
+        instance_id.required = true;
+        access_token.required = true;
+        whatsapp_url.required = true;
+       }
+       else{
+        $('#Instance').css('display','none');
+        $('#Access').css('display','none');
+        $('#Url').css('display','none');
+        var instance_id = document.getElementById('instance_id');
+        var access_token = document.getElementById('access_token');
+        var whatsapp_url = document.getElementById('whatsapp_url');
+        instance_id.required = false;
+        access_token.required = false;
+        whatsapp_url.required = false;
+       }
+
+
+       $("#sms_sender").on('change', function (e) {
+        var sender = $(this).val();
+        // alert(sender)
+        if(sender == 'whatsapp'){
+            $('#Instance').css('display','block');
+        $('#Access').css('display','block');
+        $('#Url').css('display','block');
+        var instance_id = document.getElementById('instance_id');
+        var access_token = document.getElementById('access_token');
+        var whatsapp_url = document.getElementById('whatsapp_url');
+        instance_id.required = true;
+        access_token.required = true;
+        whatsapp_url.required = true;
+        }
+        else{
+            $('#Instance').css('display','none');
+        $('#Access').css('display','none');
+        $('#Url').css('display','none');
+        var instance_id = document.getElementById('instance_id');
+        var access_token = document.getElementById('access_token');
+        var whatsapp_url = document.getElementById('whatsapp_url');
+        instance_id.required = false;
+        access_token.required = false; 
+        whatsapp_url.required = false;
+        }
+       });
     var base_url = '<?php echo base_url(); ?>';
     var logo_type = "logo";
     $('.upload_logo').on('click', function (e) {
@@ -1051,9 +1431,26 @@ $('.upload_admin_logo').on('click', function (e) {
     });
 });
 // set focus when modal is opened
-$('#modal-uploadadmin_logo').on('shown.bs.modal', function () {
+$('#modal-upload_admin_logo').on('shown.bs.modal', function () {
     $('.upload_admin_logo').button('reset');
 });
+
+
+$('.upload_login_image').on('click', function (e) {
+    e.preventDefault();
+    var $this = $(this);
+    logo_type = $this.data('logo_type');
+    $this.button('loading');
+    $('#modal-upload_login_image').modal({
+        show: true,
+        backdrop: 'static',
+        keyboard: false
+    });
+});
+$('#modal-upload_login_image').on('shown.bs.modal', function () {
+    $('.upload_login_image').button('reset');
+});
+
 
 $('.upload_admin_small_logo').on('click', function (e) {
     e.preventDefault();
@@ -1112,7 +1509,7 @@ $(".edit_setting").on('click', function (e) {
         dataType: 'json',
 
         success: function (data) {
-
+          
             if (data.status == "fail") {
                 var message = "";
                 $.each(data.error, function (index, value) {
@@ -1120,7 +1517,12 @@ $(".edit_setting").on('click', function (e) {
                     message += value;
                 });
                 errorMsg(message);
-            } else {
+            }
+            else if(data.status == "Error") {
+                // alert(data.error)
+                errorMsg(data.error);
+            }
+            else {
                 successMsg(data.message);
                 window.location.reload(true);
             }
@@ -1129,6 +1531,11 @@ $(".edit_setting").on('click', function (e) {
         }
     });
 });
+
+
+
+
+
 $(document).ready(function(){
     $('#myModal').modal({
         backdrop: 'static',
@@ -1382,7 +1789,64 @@ $(function () {
             fd.append("logo_type", logo_type);
             uploadadminData(fd);
         });
+
+
+        $("#uploadfile_login").click(function () {
+            $("#file_login").click();
+        });
+
+        $("#file_login").change(function () {
+            var fd = new FormData();
+
+            var files = $('#file_login')[0].files[0];
+
+            fd.append('file', files);
+            fd.append("id", $('#id_login_image').val());
+            fd.append("logo_type", logo_type);
+            uploadloginImageData(fd);
+        });
+
+
     });
+
+
+    function uploadloginImageData(formdata) {
+
+$.ajax({
+    url: '<?php echo site_url('schsettings/ajax_edit_login_image') ?>',
+    type: 'post',
+    data: formdata,
+    contentType: false,
+    processData: false,
+    dataType: 'json',
+    cache: false,
+
+    beforeSend: function () {
+        $('#modal-upload_login_image').addClass('modal_loading');
+    },
+    success: function (response) {
+
+        if (response.success) {
+            successMsg(response.message);
+            window.location.reload(true);
+        } else {
+
+            errorMsg(response.error.file);
+        }
+
+    },
+        error: function (xhr) { // if error occured
+
+        },
+        complete: function () {
+            $('#modal-upload_login_image').removeClass('modal_loading');
+
+        }
+
+
+    });
+}
+
 
 // Sending AJAX request and upload file
 function uploadadminData(formdata) {
@@ -1515,7 +1979,7 @@ function uploadAppData(formdata) {
             $('#modal-upload_app_logo').addClass('modal_loading');
         },
         success: function (response) {
-
+      
             if (response.success) {
                 successMsg(response.message);
                 window.location.reload(true);

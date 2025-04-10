@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html <?php echo $this->customlib->getRTL(); ?>>
 <head>
+	
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<title><?php echo $this->customlib->getAppName(); ?></title>
@@ -56,6 +57,7 @@
 	<script src="<?php echo base_url(); ?>backend/js/school-admin-custom.js"></script>
 	<script src="<?php echo base_url(); ?>backend/js/sstoast.js"></script>
 
+
 	<!-- fullCalendar -->
 	<link rel="stylesheet" href="<?php echo base_url() ?>backend/fullcalendar/dist/fullcalendar.min.css">
 	<link rel="stylesheet" href="<?php echo base_url() ?>backend/fullcalendar/dist/fullcalendar.print.min.css" media="print">
@@ -107,7 +109,7 @@
 <div class="wrapper">
 
 	<header class="main-header" id="alert">
-		<a href="<?php echo base_url(); ?>admin/admin/dashboard" class="logo">
+		<a href="<?php echo base_url(); ?>wadmin/admin/dashboard" class="logo">
 			<span class="logo-mini"><img src="<?php echo base_url(); ?>uploads/school_content/admin_small_logo/<?php $this->setting_model->getAdminsmalllogo();?>" alt="<?php echo $this->customlib->getAppName() ?>" /></span>
 			<span class="logo-lg"><img src="<?php echo base_url(); ?>uploads/school_content/admin_logo/<?php $this->setting_model->getAdminlogo();?>" alt="<?php echo $this->customlib->getAppName() ?>" /></span>
 		</a>
@@ -127,7 +129,7 @@
 				<div class="pull-right">
 					<?php if ($this->rbac->hasPrivilege('student', 'can_view')) {?>
 
-						<form class="navbar-form navbar-left search-form" role="search"  action="<?php echo site_url('admin/admin/search'); ?>" method="POST">
+						<form class="navbar-form navbar-left search-form" role="search"  action="<?php echo site_url('wadmin/admin/search'); ?>" method="POST">
 							<?php echo $this->customlib->getCSRF(); ?>
 							<div class="input-group">
 								<input type="text" value="<?php echo set_value('search_text1');?>" name="search_text1" class="form-control search-form search-form3" placeholder="<?php echo $this->lang->line('search_by_student_name'); ?>">
@@ -155,7 +157,7 @@
 							if ($this->module_lib->hasActive('calendar_to_do_list')) {
 								if ($this->rbac->hasPrivilege('calendar_to_do_list', 'can_view')) {
 									?>
-									<li class="cal15"><a data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>" href="<?php echo base_url() ?>admin/calendar/events" ><i class="fa fa-calendar"></i></a>
+									<li class="cal15"><a data-placement="bottom" data-toggle="tooltip" title="<?php echo $this->lang->line('calendar') ?>" href="<?php echo base_url(); ?>wadmin/calendar/events" ><i class="fa fa-calendar"></i></a>
 
 									</li>
 									<?php
@@ -180,7 +182,7 @@
 										</a>
 										<ul class="dropdown-menu menuboxshadow">
 
-											<li class="todoview plr10 ssnoti"><?php echo $this->lang->line('today_you_have'); ?> <?php echo $count; ?> <?php echo $this->lang->line('pending_task'); ?><a href="<?php echo base_url() ?>admin/calendar/events" class="pull-right pt0"><?php echo $this->lang->line('view'); ?> <?php echo $this->lang->line('all'); ?></a></li>
+											<li class="todoview plr10 ssnoti"><?php echo $this->lang->line('today_you_have'); ?> <?php echo $count; ?> <?php echo $this->lang->line('pending_task'); ?><a href="<?php echo base_url(); ?>wadmin/calendar/events" class="pull-right pt0"><?php echo $this->lang->line('view'); ?> <?php echo $this->lang->line('all'); ?></a></li>
 											<li>
 												<ul class="todolist">
 													<?php
@@ -204,7 +206,7 @@
 							if ($this->module_lib->hasActive('chat')){
 								if($this->rbac->hasPrivilege('chat','can_view')){
 									?>
-									<li class="cal15"><a data-placement="bottom" data-toggle="tooltip" title="" href="<?php echo base_url()?>admin/chat" data-original-title="Chat" class="todoicon"><i class="fa fa-whatsapp"></i></a></li>
+									<li class="cal15"><a data-placement="bottom" data-toggle="tooltip" title="" href="<?php echo base_url()?>wadmin/chat" data-original-title="Chat" class="todoicon"><i class="fa fa-whatsapp"></i></a></li>
 									<?php
 								}
 								?>
@@ -233,7 +235,7 @@
 									<li>
 										<div class="sstopuser">
 											<div class="ssuserleft">
-												<a href="<?php echo base_url() . "admin/staff/profile/" . $id ?>"><img src="<?php echo base_url() . $file; ?>" alt="User Image"></a>
+												<a href="<?php echo base_url() . "wadmin/staff/profile/" . $id ?>"><img src="<?php echo base_url() . $file; ?>" alt="User Image"></a>
 											</div>
 
 											<div class="sstopuser-test">
@@ -244,8 +246,8 @@
 
 											<div class="divider"></div>
 											<div class="sspass">
-												<a href="<?php echo base_url() . "admin/staff/profile/" . $id ?>" data-toggle="tooltip" title="" data-original-title="My Profile"><i class="fa fa-user"></i>Profile</a>
-												<a class="pl25" href="<?php echo base_url(); ?>admin/admin/changepass" data-toggle="tooltip" title="" data-original-title="Change Password"><i class="fa fa-key"></i><?php echo $this->lang->line('password'); ?></a> <a class="pull-right" href="<?php echo base_url(); ?>site/logout"><i class="fa fa-sign-out fa-fw"></i><?php echo $this->lang->line('logout'); ?></a>
+												<a href="<?php echo base_url() . "wadmin/staff/profile/" . $id ?>" data-toggle="tooltip" title="" data-original-title="My Profile"><i class="fa fa-user"></i>Profile</a>
+												<a class="pl25" href="<?php echo base_url(); ?>wadmin/admin/changepass" data-toggle="tooltip" title="" data-original-title="Change Password"><i class="fa fa-key"></i><?php echo $this->lang->line('password'); ?></a> <a class="pull-right" href="<?php echo base_url(); ?>site/logout"><i class="fa fa-sign-out fa-fw"></i><?php echo $this->lang->line('logout'); ?></a>
 											</div>
 										</div><!--./sstopuser--></li>
 								</ul>
@@ -265,7 +267,7 @@
 
 			$.ajax({
 				       type: "POST",
-				       url: base_url + "admin/language/defoult_language/"+id,
+				       url: base_url + "wadmin/language/defoult_language/"+id,
 				       data: {},
 				       //dataType: "json",
 				       success: function (data) {
@@ -283,7 +285,7 @@
 
 			$.ajax({
 				       type: "POST",
-				       url: base_url + "admin/language/user_language/"+lang_id,
+				       url: base_url + "wadmin/language/user_language/"+lang_id,
 				       data: {},
 				       //dataType: "json",
 				       success: function (data) {

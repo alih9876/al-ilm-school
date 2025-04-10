@@ -18,7 +18,7 @@
                             <h3 class="box-title"><i class="fa fa-users"></i> <?php echo $this->lang->line('add')." ".$this->lang->line('disable')." ".$this->lang->line('reason'); ?></h3>
                         </div> 
                        
-                        <form id="form1" action="<?php echo base_url(); ?>admin/disable_reason"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                        <form id="form1" action="<?php echo base_url(); ?>wadmin/disable_reason"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
                                 <?php if ($this->session->flashdata('msg')) { 
                                     $msg=$this->session->flashdata('msg');
@@ -84,7 +84,7 @@
                                     foreach($results as $value){ ?>
                                         <tr>
                                             <td><?php echo $value['reason'];  ?></td>
-                                            <td class="text-right"><a data-placement="left" class="btn btn-default btn-xs" href="<?php echo base_url(); ?>admin/disable_reason/edit/<?php echo $value['id'];?>" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
+                                            <td class="text-right"><a data-placement="left" class="btn btn-default btn-xs" href="<?php echo base_url(); ?>wadmin/disable_reason/edit/<?php echo $value['id'];?>" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
 
                                                 <a data-placement="left" onclick="return confirm('<?php echo $this->lang->line('delete_confirm'); ?>')" class="btn btn-default btn-xs" href="<?php echo base_url()?>admin/disable_reason/delete/<?php echo $value['id']?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>"><i class="fa fa-remove"></i></a></td>
                                             

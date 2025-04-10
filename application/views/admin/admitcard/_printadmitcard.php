@@ -29,6 +29,7 @@
 
 
 <?php
+
 if (!empty($student_details)) {
     foreach ($student_details as $student_key => $student_value) {
         ?>

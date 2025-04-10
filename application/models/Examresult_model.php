@@ -120,6 +120,59 @@ class Examresult_model extends CI_Model {
         return $query->result_array();
     }
 
+
+
+
+
+
+    // public function getCollectiveExamResults($exam_id, $post_exam_group_id, $students) {
+    //     $result = array('exam_connection' => 0, 'students' => array(), 'exams' => array(), 'exam_connection_list' => array());
+    //     $exam = explode(',',$exam_id);
+    //     $exam_connection = false;
+    //     $exam_connections = $this->examgroup_model->getExamGroupConnectionList($post_exam_group_id);
+    //     if (!empty($exam_connections)) {
+    //         $lastkey = key(array_slice($exam_connections, -1, 1, true));
+    //         foreach ($exam as $key => $value) {
+    //             if ($exam_connections[$lastkey]->exam_group_class_batch_exams_id == $value) {
+    //                 $exam_connection = true;
+    //                 $result['exam_connection'] = 1;
+    //             }
+    //         }
+    //     }
+    //     $result['exam_connection_list'] = $exam_connections;
+    //     foreach ($students as $student_key => $student_value) {
+    //         $student = $this->examstudent_model->getStudentdetailByCollectiveExam($student_value,$exam_id);
+    //         // print_r($student);
+    //         // exit;
+    //         $student['exam_result'] = array();
+    //         if ($exam_connection) {
+    //             foreach ($exam_connections as $exam_connection_key => $exam_connection_value) {
+    //                 $exam_group_class_batch_exam_student = $this->examstudent_model->getStudentByExamAndStudentID($student_value, $exam_connection_value->exam_group_class_batch_exams_id);
+
+    //                 $exam = $this->examgroup_model->getExamByID($exam_connection_value->exam_group_class_batch_exams_id);
+
+    //                  $student['exam_result']['exam_roll_no_' . $exam_connection_value->exam_group_class_batch_exams_id]=$exam_group_class_batch_exam_student->roll_no;
+
+
+    //                 $student['exam_result']['exam_result_' . $exam_connection_value->exam_group_class_batch_exams_id] = $this->getStudentResultByExam($exam_connection_value->exam_group_class_batch_exams_id, $exam_group_class_batch_exam_student->id);
+
+
+    //                 $result['exams']['exam_' . $exam_connection_value->exam_group_class_batch_exams_id] = $exam;
+    //             }
+    //             $result['students'][] = $student;
+    //         } else {
+    //             $exam_group_class_batch_exam_student = $this->examstudent_model->getStudentByCollectiveExamAndStudentID($student_value, $exam_id);
+    //             $student['exam_roll_no'] = $exam_group_class_batch_exam_student->roll_no;
+    //             $student['exam_result'] = $this->getStudentCollectiveResultByExam($exam_id, $exam_group_class_batch_exam_student->id);
+    //             $result['students'][] = $student;
+    //         }
+    //     }
+
+    //     return $result;
+    // }
+
+
+
     public function getExamResults($exam_id, $post_exam_group_id, $students) {
 
         $result = array('exam_connection' => 0, 'students' => array(), 'exams' => array(), 'exam_connection_list' => array());
@@ -165,8 +218,28 @@ class Examresult_model extends CI_Model {
     }
 
     public function getStudentResultByExam($exam_id, $student_id) {
-        $sql = "SELECT exam_group_class_batch_exam_subjects.*,exam_group_exam_results.id as `exam_group_exam_results_id`,exam_group_exam_results.attendence,exam_group_exam_results.get_marks,exam_group_exam_results.note,subjects.name,subjects.code FROM `exam_group_class_batch_exam_subjects` inner JOIN exam_group_exam_results on exam_group_exam_results.exam_group_class_batch_exam_subject_id=exam_group_class_batch_exam_subjects.id INNER JOIN exam_group_class_batch_exam_students on exam_group_exam_results.exam_group_class_batch_exam_student_id=exam_group_class_batch_exam_students.id and exam_group_class_batch_exam_students.id=" . $this->db->escape($student_id) . " INNER JOIN subjects on subjects.id=exam_group_class_batch_exam_subjects.subject_id WHERE exam_group_class_batch_exam_subjects.exam_group_class_batch_exams_id=" . $this->db->escape($exam_id);
+        $sql = "SELECT exam_group_class_batch_exam_subjects.*,exam_group_exam_results.id as `exam_group_exam_results_id`,exam_group_exam_results.attendence,exam_group_exam_results.get_marks,exam_group_exam_results.note,subjects.name,subjects.code FROM `exam_group_class_batch_exam_subjects`
+        inner JOIN exam_group_exam_results on exam_group_exam_results.exam_group_class_batch_exam_subject_id=exam_group_class_batch_exam_subjects.id
+        INNER JOIN exam_group_class_batch_exam_students on exam_group_exam_results.exam_group_class_batch_exam_student_id=exam_group_class_batch_exam_students.id
+        and exam_group_class_batch_exam_students.id=" . $this->db->escape($student_id) . "
+        INNER JOIN subjects on subjects.id=exam_group_class_batch_exam_subjects.subject_id
+        WHERE exam_group_class_batch_exam_subjects.exam_group_class_batch_exams_id=" . $this->db->escape($exam_id);
         $query = $this->db->query($sql);
+        return $query->result();
+    } 
+
+
+    public function getStudentCollectiveResultByExam($exam_id, $student_id) {
+        $sql = "SELECT exam_group_class_batch_exam_subjects.*,exam_group_exam_results.id as `exam_group_exam_results_id`,exam_group_exam_results.attendence,exam_group_exam_results.get_marks,exam_group_exam_results.note,subjects.name,subjects.code
+        FROM `exam_group_class_batch_exam_subjects`
+        inner JOIN exam_group_exam_results on exam_group_exam_results.exam_group_class_batch_exam_subject_id=exam_group_class_batch_exam_subjects.id
+        INNER JOIN exam_group_class_batch_exam_students on exam_group_exam_results.exam_group_class_batch_exam_student_id=exam_group_class_batch_exam_students.id
+        and exam_group_class_batch_exam_students.id=" . $this->db->escape($student_id) . "
+        INNER JOIN subjects on subjects.id=exam_group_class_batch_exam_subjects.subject_id
+        WHERE exam_group_class_batch_exam_subjects.exam_group_class_batch_exams_id IN ($exam_id)";
+        $query = $this->db->query($sql);
+        // print_r($query->result());
+        // exit;
         return $query->result();
     }
 

@@ -13,7 +13,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="box-header with-border">
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
-                    <form id='form1' action="<?php echo site_url('admin/payroll') ?>"  method="post" accept-charset="utf-8">
+                    <form id='form1' action="<?php echo site_url('wadmin/payroll') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <div class="row">
 
@@ -180,7 +180,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('staff_payroll', 'can_add')) {
                                                         ?>
-                                                        <a class="btn btn-default btn-xs" onclick="return confirm('Are you sure you want to revert this record')" href="<?php echo base_url() . "admin/payroll/revertpayroll/" . $staff["payslip_id"] . "/" . $month_selected . "/" . date("Y") . "/" . $role_selected ?>" title="Revert">
+                                                        <a class="btn btn-default btn-xs" onclick="return confirm('Are you sure you want to revert this record')" href="<?php echo base_url() . "wadmin/payroll/revertpayroll/" . $staff["payslip_id"] . "/" . $month_selected . "/" . date("Y") . "/" . $role_selected ?>" title="Revert">
                                                             <i class="fa fa-undo"> </i>
                                                         </a>
             <?php } ?>
@@ -194,7 +194,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('staff_payroll', 'can_delete')) {
                                                         ?>
-                                                        <a href="<?php echo base_url() ?>admin/payroll/deletepayroll/<?php echo $staff["payslip_id"] . "/" . $month_selected . "/" . date("Y") . "/" . $role_selected ?>" class="btn btn-default btn-xs" onclick="return confirm('Are you sure you want to revert this record')" title="Revert">
+                                                        <a href="<?php echo base_url(); ?>wadmin/payroll/deletepayroll/<?php echo $staff["payslip_id"] . "/" . $month_selected . "/" . date("Y") . "/" . $role_selected ?>" class="btn btn-default btn-xs" onclick="return confirm('Are you sure you want to revert this record')" title="Revert">
                                                             <i class="fa fa-undo"> </i>
                                                         </a>
                                                         <?php
@@ -213,7 +213,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('staff_payroll', 'can_add')) {
                                                         ?>
-                                                        <a class="btn btn-primary btn-xs checkbox-toggle edit_setting" role="button" href="<?php echo base_url() . "admin/payroll/create/" . $month_selected . "/" . $year . "/" . $staff["id"] ?>"><?php echo $this->lang->line('generate'); ?> <?php echo $this->lang->line('payroll'); ?></a>
+                                                        <a class="btn btn-primary btn-xs checkbox-toggle edit_setting" role="button" href="<?php echo base_url() . "wadmin/payroll/create/" . $month_selected . "/" . $year . "/" . $staff["id"] ?>"><?php echo $this->lang->line('generate'); ?> <?php echo $this->lang->line('payroll'); ?></a>
                                             <?php } ?>
                                                 </td>
                                         <?php } ?>
@@ -229,7 +229,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 }
 ?>
             </div>
-            <form action="<?php echo base_url('admin/payroll/create') ?>" method="post" id="formsubmit">
+            <form action="<?php echo base_url('wadmin/payroll/create') ?>" method="post" id="formsubmit">
                 <input type="hidden" name="month" id="month">
                 <input type="hidden" name="year" id="year">
                 <input type="hidden" name="staffid" id="staffid">
@@ -266,7 +266,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
             <div class="modal-body">
 
                 <div class="row">
-                    <form role="form" id="schsetting_form" action="<?php echo site_url('admin/payroll/paymentSuccess') ?>">
+                    <form role="form" id="schsetting_form" action="<?php echo site_url('wadmin/payroll/paymentSuccess') ?>">
 
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label for="exampleInputEmail1">
@@ -346,7 +346,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy',]) ?>';
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/payroll/paymentRecord',
+            url: base_url + 'wadmin/payroll/paymentRecord',
             type: 'POST',
             data: {staffid: id, month: month, year: year},
             dataType: "json",
@@ -423,7 +423,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/payroll/payslipView',
+            url: base_url + 'wadmin/payroll/payslipView',
             type: 'POST',
             data: {payslipid: id},
             //dataType: "json",
@@ -450,7 +450,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/payroll/payslipView',
+            url: base_url + 'wadmin/payroll/payslipView',
             type: 'POST',
             data: {payslipid: id},
             //dataType: "json",
@@ -468,7 +468,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         var div_data = "";
         $.ajax({
             type: "POST",
-            url: base_url + "admin/staff/getEmployeeByRole",
+            url: base_url + "wadmin/staff/getEmployeeByRole",
             data: {'role': role},
             dataType: "json",
             success: function (data) {
@@ -508,7 +508,7 @@ if (isset($_POST["year"])) {
         var $this = $(this);
         $this.button('loading');
         $.ajax({
-            url: '<?php echo site_url("admin/payroll/paymentSuccess") ?>',
+            url: '<?php echo site_url("wadmin/payroll/paymentSuccess") ?>',
             type: 'post',
             data: $('#schsetting_form').serialize(),
             dataType: 'json',

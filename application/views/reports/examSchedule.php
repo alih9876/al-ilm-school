@@ -229,7 +229,7 @@
                             <b style="text-align:center"><?php echo $this->lang->line('date'); ?>: <?php echo date($this->customlib->getSchoolDateFormat()); ?></b></td></tr></table>   
             </div>
             <div id="details" class="clearfix">  
-                <form role="form" id="" class="" method="post" action="<?php echo site_url('admin/mark/create') ?>">
+                <form role="form" id="" class="" method="post" action="<?php echo site_url('wadmin/mark/create') ?>">
                     <?php echo $this->customlib->getCSRF(); ?>
                     <div class="table-responsive">
                         <table class="table table-hover">

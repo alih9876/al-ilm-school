@@ -1,7 +1,7 @@
 <div class="error_connection">
 	
 </div>
-<form method="POST" action="<?php echo site_url('admin/examgroup/ajaxConnectForm'); ?>" id="connectExamForm">
+<form method="POST" action="<?php echo site_url('wadmin/examgroup/ajaxConnectForm'); ?>" id="connectExamForm">
 
 	  <input type="hidden" name="examgroup_id" value="<?php echo $examgroup_id; ?>">
 

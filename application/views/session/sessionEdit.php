@@ -23,6 +23,19 @@
                                     <input autofocus="" id="session" name="session" placeholder="" type="text" class="form-control"  value="<?php echo set_value('session', $session['session']); ?>" />
                                     <span class="text-danger"><?php echo form_error('session'); ?></span>
                                 </div>
+
+                                <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('from'); ?></label><small class="req"> *</small>
+                                            <input id="from_date" name="from_date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('from_date',$session['from_date'] ? date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($session['from_date'])) : ''); ?>" />
+                                            <span class="text-danger"><?php echo form_error('from_date'); ?></span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('to'); ?></label><small class="req"> *</small>
+                                            <input id="to_date" name="to_date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('to_date',$session['to_date'] ? date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($session['to_date'])) : ''); ?>" />
+                                            <span class="text-danger"><?php echo form_error('to_date'); ?></span>
+                                        </div>
+
                             </div>
                             <div class="box-footer">
                                 <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('save'); ?></button>

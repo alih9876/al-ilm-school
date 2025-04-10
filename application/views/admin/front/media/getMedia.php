@@ -42,7 +42,7 @@
         var file_type = $('.file_type').val();
 
         $.ajax({
-            url: "<?php echo base_url(); ?>admin/front/media/getPage/" + page,
+            url: "<?php echo base_url(); ?>wadmin/front/media/getPage/" + page,
             method: "GET",
             data: {'keyword': keyword, 'file_type': file_type},
             dataType: "json",

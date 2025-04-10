@@ -17,13 +17,13 @@
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                         <div class="box-tools pull-right">
                             <?php if ($this->rbac->hasPrivilege('marks_register', 'can_add')) { ?>
-                                <a href="<?php echo base_url(); ?>admin/mark/create" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>" >
+                                <a href="<?php echo base_url(); ?>wadmin/mark/create" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>" >
                                     <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
                                 </a>
                             <?php } ?>
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/mark') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
+                    <form action="<?php echo site_url('wadmin/mark') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
                         <div class="box-body">
                             <div class="row">
                                 <input type="hidden" name="save_exam" value="search" >                               
@@ -100,7 +100,7 @@
                             if ($examSchedule['status'] == "yes") {
                                 ?>
 
-                                <form role="form" id="" class="" method="post" action="<?php echo site_url('admin/mark/create') ?>">
+                                <form role="form" id="" class="" method="post" action="<?php echo site_url('wadmin/mark/create') ?>">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <input type="hidden" name="class_id" value="<?php echo $class_id; ?>">
                                     <input type="hidden" name="section_id" value="<?php echo $section_id; ?>">

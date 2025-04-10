@@ -15,7 +15,7 @@
                     <div class="box-header with-border">
                         <h3 class="box-title"><?php echo $title; ?></h3>
                     </div><!-- /.box-header -->
-                    <form action="<?php echo site_url("admin/exam/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url("wadmin/exam/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <?php echo validation_errors(); ?>

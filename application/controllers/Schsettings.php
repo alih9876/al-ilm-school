@@ -46,6 +46,58 @@ class Schsettings extends Admin_Controller
         $this->load->view('setting/settingList_old', $data);
         $this->load->view('layout/footer', $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function index()
     {
         if (!$this->rbac->hasPrivilege('general_setting', 'can_view')) {
@@ -75,6 +127,7 @@ class Schsettings extends Admin_Controller
         $currencyPlace          = $this->customlib->getCurrencyPlace();
         $data['currencyPlace']  = $currencyPlace;
         $data['result']         = $this->setting_model->getSetting();
+
         /*error_reporting(E_ALL);
  ini_set('display_errors', 'On');*/
         // $data['campuses']         = $this->setting_model->getCampuses();
@@ -86,6 +139,61 @@ class Schsettings extends Admin_Controller
         $this->load->view('setting/settingList', $data);
         $this->load->view('layout/footer', $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private function getCampuses()
     {
         $this->db->from('campuses');
@@ -191,6 +299,36 @@ class Schsettings extends Admin_Controller
             echo json_encode($array);
         } 
     }
+
+
+
+    public function ajax_edit_login_image(){
+
+        $this->form_validation->set_rules('id', $this->lang->line('id'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        if ($this->form_validation->run() == false) {
+            $data = array(
+                'file' => form_error('file'),
+            );
+            $array = array('success' => false, 'error' => $data);
+            echo json_encode($array);
+        } else {
+            $id = $this->input->post('id');
+
+            if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                $fileInfo = pathinfo($_FILES["file"]["name"]);
+                $img_name = $id . '.' . $fileInfo['extension'];
+                move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/school_content/login/" . $img_name);
+            }
+            $data_record = array('id' => $id, 'login_page_image' => $img_name);
+            $this->setting_model->add($data_record);
+            $array = array('success' => true, 'error' => '', 'message' => $this->lang->line('success_message'));
+            echo json_encode($array);
+        } 
+    }
+
+
+
     public function editLogo($id)
     {
         $data['title']       = 'School Logo';
@@ -262,6 +400,144 @@ class Schsettings extends Admin_Controller
         echo json_encode($data);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function ajax_schedit()
     {
 
@@ -269,13 +545,34 @@ class Schsettings extends Admin_Controller
             access_denied();
         }
         $auto_staff_id = false;
+        $Sms_sender=$this->input->post('sms_sender');
+        $Fine_type=$this->input->post('fine_type');
+
+        if($Sms_sender == 'whatsapp'){
+        $this->form_validation->set_rules('instance_id', 'Instance ID', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('access_token', 'Access Token', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('whatsapp_url', 'WhatsApp Url', 'trim|required|xss_clean');
+        }
+        if($Fine_type == 'Absolute' || $Fine_type == 'Percentage'){
+            $this->form_validation->set_rules('fine_value', 'Fine Value', 'trim|required|xss_clean');
+        }
+
+        $this->form_validation->set_rules('second_year_dec_price', 'Second Year Declaration Form Price', 'required');
+        $this->form_validation->set_rules('account_title', 'Account Title', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('account_number', 'Account Number', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('bank_name', 'Bank Name', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('branch_name', 'Branch Name', 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_session_id', $this->lang->line('session'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('sms_hold', "sms_hold", 'trim|required|xss_clean');
         $this->form_validation->set_rules('fee_due_days', $this->lang->line('fees_due_days'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_name', $this->lang->line('school_name'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_phone', $this->lang->line('phone'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_start_month', $this->lang->line('start_month'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_address', $this->lang->line('address'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_email', $this->lang->line('email'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('sms_sender', 'SMS Sender', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('fine_type', 'Fine Type', 'trim|required|xss_clean');
+     
         $this->form_validation->set_rules('sch_lang_id', $this->lang->line('language'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_currency_symbol', $this->lang->line('currency_symbol'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('sch_timezone', $this->lang->line('timezone'), 'trim|required|xss_clean');
@@ -306,7 +603,20 @@ class Schsettings extends Admin_Controller
             $data = array(
                 'is_student_house'          => form_error('is_student_house'),
              
+                'second_year_dec_price'                 => form_error('second_year_dec_price'),
+
                 'sch_session_id'            => form_error('sch_session_id'),
+                'sms_hold'            => form_error('sms_hold'),
+                'sms_sender'            => form_error('sms_sender'),
+                'fine_type'            => form_error('fine_type'),
+                'fine_value'            => form_error('fine_value'),
+                'account_title'            => form_error('account_title'),
+                'account_number'            => form_error('account_number'),
+                'bank_name'            => form_error('bank_name'),
+                'branch_name'            => form_error('branch_name'),
+                'instance_id'            => form_error('instance_id'),
+                'access_token'            => form_error('access_token'),
+                'whatsapp_url'            => form_error('whatsapp_url'),
                 'sch_name'                  => form_error('sch_name'),
                 'sch_phone'                 => form_error('sch_phone'),
                 'sch_start_month'           => form_error('sch_start_month'),
@@ -337,7 +647,120 @@ class Schsettings extends Admin_Controller
             echo json_encode($array);
         } else {
             $setting_result = $this->setting_model->getSetting();
- 
+            if($Sms_sender == 'whatsapp'){
+                $sms_detail = $this->smsconfig_model->getActiveSMS();
+                $Instance_id             = $this->input->post('instance_id'); 
+                $Access_token             = $this->input->post('access_token');  
+                $Whatsapp_url             = $this->input->post('whatsapp_url');     
+                $Notify_num             = $this->input->post('notif_numbers'); 
+                $firstPart = substr($Notify_num, 0, strpos($Notify_num, '3'));
+        
+                if($firstPart != '92'){
+                    $position = strpos( $Notify_num , '0');
+                    if ($position !== false) {
+                        $modifiedString = substr_replace( $Notify_num , '92', $position, strlen('0'));
+                        $length = strlen($modifiedString);
+                        if($length == 12){
+                            $message = urlencode("Hello User");
+            
+                           // $SMSurl = "https://my.whapi.biz/api/send?number=$modifiedString&type=text&message=$message&instance_id=$Instance_id&access_token=$Access_token"; 
+                        //    $SMSurl = "https://api.rangebroadcast.com/api/send?number=$modifiedString&type=text&message=$message&instance_id=$Instance_id&access_token=$Access_token";
+                           $SMSurl = "$Whatsapp_url?number=$modifiedString&type=text&message=$message&instance_id=$Instance_id&access_token=$Access_token";  
+                         
+                           $ch = curl_init();
+                        
+                            curl_setopt($ch, CURLOPT_URL,$SMSurl);
+                            curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+                            curl_setopt($ch, CURLOPT_HEADER, 0);
+                            $response = curl_exec ($ch);
+                            $err      = curl_error($ch);
+                            curl_close($ch);
+                            $Response = json_decode($response);
+                            // print_r($err);
+                            // exit;
+                            if($Response->status=='error'){
+                                $Err_message = $Response->message;
+                                $array = array('status' => 'Error', 'error' => $Err_message);
+                                    echo json_encode($array);
+                                    exit;
+                                // print_r($Err_message);
+                            }
+                            if($err){
+                                $array = array('status' => 'Error', 'error' => $err);
+                                echo json_encode($array);
+                                exit;
+                            }
+                          
+                        }
+                    }
+                }
+                else if($firstPart === '+92'){
+                  
+                    $position = strpos( $Notify_num , '+92');
+                    if ($position !== false) {
+                        $modifiedString = substr_replace( $Notify_num , '92', $position, strlen('+92'));
+                        $length = strlen($modifiedString);
+                        if($length == 12){
+                            $message = urlencode("Hello User");
+                          
+                            $SMSurl = "$Whatsapp_url?number=$modifiedString&type=text&message=$message&instance_id=$Instance_id&access_token=$Access_token"; 
+                            $ch = curl_init();
+
+                            curl_setopt($ch, CURLOPT_URL,$SMSurl);
+                            curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+                            curl_setopt($ch, CURLOPT_HEADER, 0);
+                            $response = curl_exec ($ch);
+                            $err      = curl_error($ch);
+                            curl_close($ch);
+                            $Response = json_decode($response);
+                            if($Response->status=='error'){
+                                $Err_message = $Response->message;
+                                $array = array('status' => 'Error', 'error' => $Err_message);
+                                    echo json_encode($array);
+                                    exit;
+                                // print_r($Err_message);
+                            }
+                            if($err){
+                                $array = array('status' => 'Error', 'error' => $err);
+                                echo json_encode($array);
+                                exit;
+                            }
+                        }
+                    }
+                }
+                else if($firstPart === '92'){
+                  
+                    $length = strlen( $Notify_num );
+                    if($length == 12){
+                        $message = urlencode("Hello User");
+                     
+                        $SMSurl = "$Whatsapp_url?number=$Notify_num&type=text&message=$message&instance_id=$Instance_id&access_token=$Access_token"; 
+                        $ch = curl_init();
+
+                        curl_setopt($ch, CURLOPT_URL,$SMSurl);
+                        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+                        curl_setopt($ch, CURLOPT_HEADER, 0);
+                        $response = curl_exec ($ch);
+                        $err      = curl_error($ch);
+                        curl_close($ch);
+                        $Response = json_decode($response);
+                        if($Response->status=='error'){
+                            $Err_message = $Response->message;
+                            $array = array('status' => 'Error', 'error' => $Err_message);
+                                echo json_encode($array);
+                                exit;
+                            // print_r($Err_message);
+                        }
+                        if($err){
+                            $array = array('status' => 'Error', 'error' => $err);
+                            echo json_encode($array);
+                            exit;
+                        }
+                    }
+                }
+                 
+        
+            }
             $data = array(
                 'id'                        => $this->input->post('sch_id'),
                 'attendence_type'           => $this->input->post('attendence_type'),
@@ -346,6 +769,8 @@ class Schsettings extends Admin_Controller
                 'phone'                     => $this->input->post('sch_phone'),
                 'notif_numbers'             => $this->input->post('notif_numbers'),
                 'dise_code'                 => $this->input->post('sch_dise_code'),
+                'voucher_instructions'              => $this->input->post('voucher_instruction'),
+                'fee_declaration'                 => $this->input->post('declaration_statement'),
                 'start_month'               => $this->input->post('sch_start_month'),
                 'address'                   => $this->input->post('sch_address'),
                 'email'                     => $this->input->post('sch_email'),
@@ -373,7 +798,18 @@ class Schsettings extends Admin_Controller
                 'online_admission'          => $this->input->post('online_admission'),
                 'staffid_auto_insert'       => $this->input->post('staffid_auto_insert'),
                 'class_teacher'             => $this->input->post('class_teacher'),
-               
+                'fine_type'             => $this->input->post('fine_type'), 
+                'fine_value'             => $this->input->post('fine_value'), 
+                'account_title'             => $this->input->post('account_title'), 
+                'account_number'             => $this->input->post('account_number'), 
+                'bank_name'             => $this->input->post('bank_name'), 
+                'branch_name'             => $this->input->post('branch_name'), 
+                'arrears_fine'             => $this->input->post('arrears_fine'), 
+                'sms_sender'             => $this->input->post('sms_sender'), 
+                'instance_id'             => $this->input->post('instance_id'),   
+                'access_token'             => $this->input->post('access_token'),   
+                'whatsapp_url'             => $this->input->post('whatsapp_url'),   
+                'sms_hold'             => $this->input->post('sms_hold'),               
                 'biometric_device'            => $this->input->post('biometric_device'),
                 'biometric'            => $this->input->post('biometric'),
                 'is_duplicate_fees_invoice' => $this->input->post('is_duplicate_fees_invoice'),
@@ -436,6 +872,64 @@ class Schsettings extends Admin_Controller
             echo json_encode($array);
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   function ajax_applogo() {

@@ -26,7 +26,7 @@
                         if ($this->rbac->hasPrivilege('pages', 'can_add')) {
                             ?>
                             <div class="box-tools pull-right">
-                                <a href="<?php echo site_url('admin/front/page/create'); ?>" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></a>
+                                <a href="<?php echo site_url('wadmin/front/page/create'); ?>" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></a>
 
                             </div>
                         <?php } ?>
@@ -95,7 +95,7 @@
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('pages', 'can_edit')) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo site_url('admin/front/page/edit/' . $page['slug']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo site_url('wadmin/front/page/edit/' . $page['slug']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                         <?php
@@ -104,7 +104,7 @@
 
                                                         if ($page['page_type'] != "default") {
                                                             ?>
-                                                            <a data-placement="left" href="<?php echo site_url('admin/front/page/delete/' . $page['slug']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                            <a data-placement="left" href="<?php echo site_url('wadmin/front/page/delete/' . $page['slug']); ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
                                                             <?php

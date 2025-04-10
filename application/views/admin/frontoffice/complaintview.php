@@ -14,7 +14,7 @@
                             <h3 class="box-title"><?php echo $this->lang->line('add'); ?> <?php echo $this->lang->line('complain'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form id="form1" action="<?php echo site_url('admin/complaint') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
+                        <form id="form1" action="<?php echo site_url('wadmin/complaint') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">
 
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -148,20 +148,20 @@
                                                 <td class="mailbox-date pull-right">
                                                     <a data-placement="left" onclick="getRecord(<?php echo $value['id']; ?>)" class="btn btn-default btn-xs" data-target="#complaintdetails" title="<?php echo $this->lang->line('view') ?>" data-toggle="modal"  data-original-title="<?php echo $this->lang->line('view') ?>"><i class="fa fa-reorder"></i></a>
 													
-                                                    <?php if ($value['image'] !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>admin/complaint/download/<?php echo $value['image']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Download">
+                                                    <?php if ($value['image'] !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>wadmin/complaint/download/<?php echo $value['image']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Download">
                                                             <i class="fa fa-download"></i>
                                                         </a>  <?php } ?> 
                                                     <?php if ($this->rbac->hasPrivilege('complaint', 'can_edit')) { ?>    
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/complaint/edit/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit') ?>" data-original-title="<?php echo $this->lang->line('edit') ?>">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/complaint/edit/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit') ?>" data-original-title="<?php echo $this->lang->line('edit') ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     <?php } ?>
                                                     <?php if ($this->rbac->hasPrivilege('complaint', 'can_delete')) { ?>
-                                                        <?php if ($value['image'] !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>admin/complaint/imagedelete/<?php echo $value['id']; ?>/<?php echo $value['image']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete') ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                        <?php if ($value['image'] !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>wadmin/complaint/imagedelete/<?php echo $value['id']; ?>/<?php echo $value['image']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete') ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
                                                         <?php } else { ?>
-                                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/complaint/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete') ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/complaint/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete') ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
                                                         <?php }
@@ -214,7 +214,7 @@
     function getRecord(id) {
         //alert(id);
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/complaint/details/' + id,
+            url: '<?php echo base_url(); ?>wadmin/complaint/details/' + id,
             success: function (result) {
                 //alert(result);
                 $('#getdetails').html(result);

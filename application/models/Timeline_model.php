@@ -26,6 +26,8 @@ class Timeline_model extends CI_Model {
         }
     }
 
+    //////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////
     public function getStudentTimeline($id, $status = '') {
 
         if (!empty($status)) {
@@ -35,6 +37,9 @@ class Timeline_model extends CI_Model {
         $query = $this->db->where("student_id", $id)->order_by("timeline_date", "asc")->get("student_timeline");
         return $query->result_array();
     }
+
+    ////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////
 
     public function getStaffTimeline($id, $status = '') {
 

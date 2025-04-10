@@ -294,7 +294,7 @@
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/teacher/getSubjctByClassandSection",
+                url: base_url + "wadmin/teacher/getSubjctByClassandSection",
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: "json",
                 success: function (data) {

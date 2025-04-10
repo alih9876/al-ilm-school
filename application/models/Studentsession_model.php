@@ -9,6 +9,7 @@ class Studentsession_model extends CI_Model
 
     public function __construct()
     {
+        $this->load->config('ci-blog');
         parent::__construct();
         $this->current_session = $this->setting_model->getCurrentSession();
     }
@@ -81,7 +82,29 @@ class Studentsession_model extends CI_Model
         $query = $this->db->query($query);
         return $query->row();
     }
+    public function addStudents($student_id,$class_id,$section_id,$session_id){
+        $this->db->trans_start();
+        $this->db->trans_strict(false);
+        $insert_array =[
+            'session_id'=>$session_id,
+            'student_id'=>$student_id,
+            'class_id'=>$class_id,
+            'section_id'=>$section_id,
+        ];
+        $this->db->insert('student_session', $insert_array);
+        $this->db->trans_complete();
 
+        if ($this->db->trans_status() === false) {
+
+            $this->db->trans_rollback();
+            return false;
+        } else {
+
+            $this->db->trans_commit();
+            return true;
+        }
+    
+    }
     public function add($insert_array, $student_id)
     {
         $not_delarray = array();
@@ -176,5 +199,62 @@ class Studentsession_model extends CI_Model
         return $query->row();
 
     }
+
+
+    public function getStudentSessionDetail($student_session_id) {
+
+        $this->db->where('id', $student_session_id);
+        $q = $this->db->get('student_session');
+
+        if ($q->num_rows() > 0) {
+            return $q->row_array();
+        // $row = $q->row();
+        // $this->db->where('id', $row->id);
+          
+        } else {
+          
+            return false;
+        }
+    }
+
+
+    public function updateStudentSession($data) {
+
+     
+        if (isset($data['id'])) {
+            $this->db->where('id', $data['id']);
+            $this->db->update('student_session', $data);
+            $message   = UPDATE_RECORD_CONSTANT . " On student_session id " . $data['id'];
+            $action    = "Update";
+            $record_id = $insert_id = $data['id'];
+            // print_r($record_id); exit;
+            // $this->log($message, $record_id, $action); 
+            return $record_id;       
+        } else {
+                $this->db->insert('student_session', $data);
+                $insert_id = $this->db->insert_id();
+                $message   = INSERT_RECORD_CONSTANT . " On student_session id " . $insert_id;
+                $action    = "Insert";
+                $record_id = $insert_id;
+                // $this->log($message, $record_id, $action);
+                return $record_id;    
+        }
+    }
+
+
+
+
+    public function getVoucherInstalmentType($student_session_id) {
+
+     
+        $this->db->select()->from('student_session');
+        $this->db->where('id', $student_session_id);
+        // $this->db->where('session_id', $this->current_session);
+        $this->db->order_by('id');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
 
 }

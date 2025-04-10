@@ -24,7 +24,7 @@
                     </div>
 
                     <div class="box-body">
-                        <form action="<?php echo site_url('admin/timetable/getteachertimetable'); ?>" id="getTimetable" class="row">
+                        <form action="<?php echo site_url('wadmin/timetable/getteachertimetable'); ?>" id="getTimetable" class="row">
                          <div class="col-lg-4 col-md-4 col-sm-4">   
                             <div class="form-group">
                                 <label for="teacher"><?php echo $this->lang->line('teachers'); ?><small class="req"> *</small></label>

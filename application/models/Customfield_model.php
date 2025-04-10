@@ -194,4 +194,19 @@ class customfield_model extends MY_Model
         return $result;       
     }
 
+
+    function get_custom_fields_value($belong_table_id,$custom_field_id) {
+      
+
+        $this->db->from('custom_field_values');
+        $this->db->where('belong_table_id', $belong_table_id);
+        $this->db->where('custom_field_id', $custom_field_id);
+        $this->db->order_by("custom_field_values.id", "asc");
+        $query  = $this->db->get();
+        $result = $query->row_array();
+        return $result;       
+    }
+
+
+
 }

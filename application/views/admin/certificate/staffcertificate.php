@@ -27,7 +27,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <h3 class="box-title">Add Staff Certificates --r</h3>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form id="form1" enctype="multipart/form-data" action="<?php echo site_url('admin/Staffcertificate/create') ?>"  id="certificateform" name="certificateform" method="post" accept-charset="utf-8">
+                    <form id="form1" enctype="multipart/form-data" action="<?php echo site_url('wadmin/Staffcertificate/create') ?>"  id="certificateform" name="certificateform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -129,10 +129,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                                                 </td>
                                                 <td class="mailbox-date pull-right no-print">
-                                                    <a href="<?php echo base_url(); ?>admin/Staffcertificate/edit/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                    <a href="<?php echo base_url(); ?>wadmin/Staffcertificate/edit/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
                                                     </a>
-                                                    <a href="<?php echo base_url(); ?>admin/Staffcertificate/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                    <a href="<?php echo base_url(); ?>wadmin/Staffcertificate/delete/<?php echo $certificate->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
                                                 </td>

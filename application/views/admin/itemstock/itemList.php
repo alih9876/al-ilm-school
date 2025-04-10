@@ -20,7 +20,7 @@
                             <h3 class="box-title"><?php echo $this->lang->line('add_item_stock'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form id="form1" action="<?php echo base_url() ?>admin/itemstock"  id="itemstockform" name="itemstockform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                        <form id="form1" action="<?php echo base_url(); ?>wadmin/itemstock"  id="itemstockform" name="itemstockform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
 
                             <div class="box-body">
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -241,17 +241,17 @@
                                                 <td class="mailbox-date pull-right">
                                                     <?php if ($items['attachment']) {
                                                         ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/itemstock/download/<?php echo $items['attachment'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/itemstock/download/<?php echo $items['attachment'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('download'); ?>">
                                                             <i class="fa fa-download"></i>
                                                         </a>
                                                     <?php }
                                                     ?>
         <?php if ($this->rbac->hasPrivilege('item_stock', 'can_edit')) { ?> 
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/itemstock/edit/<?php echo $items['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/itemstock/edit/<?php echo $items['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
         <?php } if ($this->rbac->hasPrivilege('item_stock', 'can_delete')) { ?> 
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/itemstock/delete/<?php echo $items['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/itemstock/delete/<?php echo $items['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
         <?php } ?>
@@ -302,7 +302,7 @@
                 var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                 $.ajax({
                     type: "GET",
-                    url: base_url + "admin/itemstock/getItemByCategory",
+                    url: base_url + "wadmin/itemstock/getItemByCategory",
                     data: {'item_category_id': item_category_id_post},
                     dataType: "json",
                     success: function (data) {
@@ -350,7 +350,7 @@
             //  console.log(item_category_id);
             $.ajax({
                     type: "GET",
-                    url: base_url + "admin/itemstock/getItemunit",
+                    url: base_url + "wadmin/itemstock/getItemunit",
                     data: {'id': item_category_id},
                     dataType: "json",
                     success: function (data) {

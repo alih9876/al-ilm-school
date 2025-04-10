@@ -18,7 +18,7 @@
                         <div class="box-tools pull-right">
                             <?php if($this->rbac->hasPrivilege('issue_item','can_add')){
                                 ?>
-                                 <a href="<?php echo site_url('admin/issueitem/create') ?>" type="button" class="btn btn-primary btn-sm" ><i class="fa fa-plus"></i> <?php echo $this->lang->line('issue_item'); ?></a>
+                                 <a href="<?php echo site_url('wadmin/issueitem/create') ?>" type="button" class="btn btn-primary btn-sm" ><i class="fa fa-plus"></i> <?php echo $this->lang->line('issue_item'); ?></a>
                                 <?php
                             }?>
                            
@@ -111,7 +111,7 @@
                                                 <td class="mailbox-date pull-right">
 
                                                     <?php if($this->rbac->hasPrivilege('issue_item','can_delete')){
-                                                        ?><a data-placement="left" href="<?php echo base_url(); ?>admin/issueitem/delete/<?php echo $item['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        ?><a data-placement="left" href="<?php echo base_url(); ?>wadmin/issueitem/delete/<?php echo $item['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
                                                         <?php
@@ -200,7 +200,7 @@
         var item_issue_id = $('#item_issue_id').val();
         $.ajax(
                 {
-                    url: "<?php echo site_url('admin/issueitem/returnItem') ?>",
+                    url: "<?php echo site_url('wadmin/issueitem/returnItem') ?>",
                     type: "POST",
                     data: {'item_issue_id': item_issue_id},
                     dataType: 'Json',

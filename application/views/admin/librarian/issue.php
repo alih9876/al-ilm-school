@@ -63,7 +63,7 @@ if ($memberList->member_type == "student") {
                     </div><!-- /.box-header -->
                     <!-- form start -->
 
-                    <form id="form1" action="<?php echo site_url('admin/member/issue/' . $memberList->lib_member_id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/member/issue/' . $memberList->lib_member_id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
 
                         <div class="box-body">
                             <?php
@@ -195,7 +195,7 @@ $count++;
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                     <h4 class="modal-title" id="myModalLabel"><?php echo $this->lang->line('confirm_return'); ?></h4>
                 </div>
-                  <form action="<?php echo site_url('admin/member/bookreturn') ?>" method="POST" id="return_book">
+                  <form action="<?php echo site_url('wadmin/member/bookreturn') ?>" method="POST" id="return_book">
                 <div class="modal-body issue_retrun_modal-body">
 
                     <input type="hidden" name="id" id="return_model_id" value="0">
@@ -253,7 +253,7 @@ $count++;
 
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/book/getAvailQuantity",
+                url: base_url + "wadmin/book/getAvailQuantity",
                 data: {'book_id': book_id},
                 dataType: "json",
                 beforeSend: function () {

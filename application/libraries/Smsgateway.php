@@ -38,7 +38,7 @@ class Smsgateway
 
     }
 
-    public function sendSMS($send_to, $template = '', $detail)
+    public function sendSMS($send_to, $template = '', $detail,$student_id=null)
     {
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
         if ($template != "") {
@@ -87,6 +87,23 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    if($student_id != null){
+                    $student = $this->_CI->student_model->get($student_id);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
+                }
+
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -124,6 +141,7 @@ class Smsgateway
 
     public function sentRegisterSMS($id, $send_to, $template)
     {
+
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
         $msg        = $this->getStudentRegistrationContent($id, $template);
         if (!empty($sms_detail)) {
@@ -166,6 +184,20 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $student = $this->_CI->student_model->get($id);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -204,6 +236,7 @@ class Smsgateway
     public function sentAddFeeSMS($detail, $template)
     {
 
+    
         // $msg = $this->getAddFeeContent($detail, $template);
 
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
@@ -249,6 +282,24 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $Student_id = get_studentid_from_studentfeesmasterid($detail->student_fees_master_id);
+                    if($Student_id != null){
+                    $student = $this->_CI->student_model->get($Student_id);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
+                }
+                
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -285,7 +336,7 @@ class Smsgateway
     public function sentAbsentStudentSMS($detail, $template)
     {
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
-
+     
         if (!empty($sms_detail)) {
 
             $send_to = $detail['guardian_phone'];
@@ -330,12 +381,30 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $student = $this->_CI->student_model->get($detail['student_id']);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
+
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
                 );
+              
                 $this->_CI->load->library('msgnineone', $params);
                 $this->_CI->msgnineone->sendSMS($send_to, $msg);
+
             } else if ($sms_detail->type == 'smscountry') {
                 $params = array(
                     'username'  => $sms_detail->username,
@@ -366,11 +435,16 @@ class Smsgateway
 
     public function sentStaffAttendanceSMS($send_to, $msg)
     {
+
+      
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
 
+      
         if (!empty($sms_detail)) {
 
 
+          
+    
             if ($sms_detail->type == 'clickatell') {
                 $params = array(
                     'apiToken' => $sms_detail->api_id,
@@ -410,12 +484,18 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
                 );
+           
                 $this->_CI->load->library('msgnineone', $params);
-                $this->_CI->msgnineone->sendSMSWCA($send_to, $msg);
+                $this->_CI->msgnineone->sendSMS($send_to, $msg);
+
+                // var_dump( $params);
+                // exit("12");
+
             } else if ($sms_detail->type == 'smscountry') {
                 $params = array(
                     'username'  => $sms_detail->username,
@@ -453,6 +533,7 @@ class Smsgateway
             $msg     = $this->getPresentStudentContent($detail, $template);
 
             if ($sms_detail->type == 'clickatell') {
+             
                 $params = array(
                     'apiToken' => $sms_detail->api_id,
                 );
@@ -468,7 +549,7 @@ class Smsgateway
                     return false;
                 }
             } else if ($sms_detail->type == 'twilio') {
-
+            
                 $params = array(
                     'mode'        => 'sandbox',
                     'account_sid' => $sms_detail->api_id,
@@ -491,6 +572,20 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $student = $this->_CI->student_model->get($detail['student_id']);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -499,6 +594,7 @@ class Smsgateway
                 $this->_CI->load->library('msgnineone', $params);
                 $this->_CI->msgnineone->sendSMS($send_to, $msg);
             } else if ($sms_detail->type == 'smscountry') {
+          
                 $params = array(
                     'username'  => $sms_detail->username,
                     'sernderid' => $sms_detail->senderid,
@@ -507,6 +603,7 @@ class Smsgateway
                 $this->_CI->load->library('smscountry', $params);
                 $this->_CI->smscountry->sendSMS($send_to, $msg);
             } else if ($sms_detail->type == 'text_local') {
+             
                 $params = array(
                     'username' => $sms_detail->username,
                     'hash'     => $sms_detail->password,
@@ -514,13 +611,14 @@ class Smsgateway
                 $this->_CI->load->library('textlocalsms', $params);
                 $this->_CI->textlocalsms->sendSms(array($send_to), $msg, $sms_detail->senderid);
             } else if ($sms_detail->type == 'custom') {
+             
                 $this->_CI->load->library('customsms');
                 $from    = $sms_detail->contact;
                 $to      = $send_to;
                 $message = $msg;
                 $this->_CI->customsms->sendSMS($to, $message);
             } else {
-
+            
             }
         }
     }
@@ -576,6 +674,7 @@ class Smsgateway
     public function sentExamResultSMS($detail, $template)
     {
 
+
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
         $msg        = $this->getStudentResultContent($detail, $template);
 
@@ -621,6 +720,20 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    $student = $this->_CI->student_model->get($detail['student_id']);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                }
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -660,6 +773,8 @@ class Smsgateway
     {
         $sms_detail = $this->_CI->smsconfig_model->getActiveSMS();
         $msg        = $this->getLoginCredentialContent($sender_details['credential_for'], $sender_details, $template);
+
+     
 
         $send_to = $sender_details['contact_no'];
         if (!empty($sms_detail)) {
@@ -702,6 +817,23 @@ class Smsgateway
                 }
 
             } else if ($sms_detail->type == 'msg_nineone') {
+                $setting = $this->_CI->setting_model->getSetting();
+                $sms_sender = $setting->sms_sender;
+                if($sms_sender == "whatsapp"){
+                    if($sender_details['credential_for'] == 'student'){
+                    $student = $this->_CI->student_model->get($sender_details['id']);
+                    if(!empty($student)){
+                        $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                        if($Whatsapp_number != null){
+                            $send_to = $Whatsapp_number;
+                        }
+                        else{
+                            $send_to =$student['guardian_phone'];
+                        }
+                    }
+                 }
+                }
+
                 $params = array(
                     'authkey'  => $sms_detail->authkey,
                     'senderid' => $sms_detail->senderid,
@@ -816,7 +948,21 @@ class Smsgateway
                         }
 
                     } else if ($sms_detail->type == 'msg_nineone') {
-
+                        $setting = $this->_CI->setting_model->getSetting();
+                        $sms_sender = $setting->sms_sender;
+                        if($sms_sender == "whatsapp"){
+                            $student = $this->_CI->student_model->get($detail['student_id']);
+                            if(!empty($student)){
+                                $Whatsapp_number = get_student_whatsapp_number($student['id'],'students');
+                                if($Whatsapp_number != null){
+                                    $send_to = $Whatsapp_number;
+                                }
+                                else{
+                                    $send_to =$student['guardian_phone'];
+                                }
+                            }
+                        }
+        
                         $params = array(
                             'authkey'  => $sms_detail->authkey,
                             'senderid' => $sms_detail->senderid,

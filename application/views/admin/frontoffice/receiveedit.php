@@ -12,7 +12,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $this->lang->line('edit'); ?> <?php echo $this->lang->line('postal_receive'); ?></h3>
                         </div><!-- /.box-header -->
-                        <form id="form1"  action="<?php echo site_url('admin/receive/editreceive/' . $receiveData['id']) ?>" method="post" accept-charset="utf-8" enctype="multipart/form-data" >
+                        <form id="form1"  action="<?php echo site_url('wadmin/receive/editreceive/' . $receiveData['id']) ?>" method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">
                                 <?php echo $this->session->flashdata('msg') ?>
                                 <div class="form-group">
@@ -108,19 +108,19 @@
                                                 <td class="mailbox-date pull-right">
 
                                                     <a data-placement="left" onclick="getRecord(<?php echo $value->id; ?>)" class="btn btn-default btn-xs" data-target="#receviedetails" data-toggle="modal"  title="View"><i class="fa fa-reorder"></i></a>
-        <?php if ($value->image !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>admin/dispatch/download/<?php echo $value->image; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('download'); ?>">
+        <?php if ($value->image !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>wadmin/dispatch/download/<?php echo $value->image; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('download'); ?>">
                                                             <i class="fa fa-download"></i>
                                                         </a>  <?php } ?>   <?php if ($this->rbac->hasPrivilege('postal_receive', 'can_edit')) { ?>                                              
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/receive/editreceive/<?php echo $value->id; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/receive/editreceive/<?php echo $value->id; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     <?php } if ($this->rbac->hasPrivilege('postal_receive', 'can_delete')) { ?>
 
-                                                        <?php if ($value->image !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>admin/receive/imagedelete/<?php echo $value->id; ?>/<?php echo $value->image; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                        <?php if ($value->image !== "") { ?><a data-placement="left" href="<?php echo base_url(); ?>wadmin/receive/imagedelete/<?php echo $value->id; ?>/<?php echo $value->image; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
             <?php }else{ ?>
-                                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/receive/delete/<?php echo $value->id; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/receive/delete/<?php echo $value->id; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                                 <i class="fa fa-remove"></i>
                                                             </a>
             <?php } ?>
@@ -162,7 +162,7 @@
     function getRecord(id) {
         //alert(id);
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/dispatch/details/' + id + '/receive',
+            url: '<?php echo base_url(); ?>wadmin/dispatch/details/' + id + '/receive',
             success: function (result) {
                 //alert(result);
                 $('#getdetails').html(result);

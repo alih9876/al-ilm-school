@@ -150,7 +150,7 @@
         //  alert(follow_date);
 
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/enquiry/follow_up_insert',
+            url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_insert',
             type: 'POST',
             dataType: 'json',
             data: $("#folow_up_data").serialize(),
@@ -185,11 +185,11 @@
 
     // function follow_up(id) {
     //     $.ajax({
-    //         url: '<?php echo base_url(); ?>admin/enquiry/follow_up/' + id,
+    //         url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up/' + id,
     //         success: function (data) {
     //             $('#getdetails_follow_up').html(data);
     //             $.ajax({
-    //                 url: '<?php echo base_url(); ?>admin/enquiry/follow_up_list/' + id,
+    //                 url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_list/' + id,
     //                 success: function (data) {
     //                     $('#timeline').html(data);
     //                 },
@@ -208,11 +208,11 @@
 function follow_up_new(id, status) {
          
             $.ajax({
-                url: '<?php echo base_url(); ?>admin/enquiry/follow_up/' + id + '/' + status,
+                url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up/' + id + '/' + status,
                 success: function (data) {
                     $('#getdetails_follow_up').html(data);
                     $.ajax({
-                        url: '<?php echo base_url(); ?>admin/enquiry/follow_up_list/' + id,
+                        url: '<?php echo base_url(); ?>wadmin/enquiry/follow_up_list/' + id,
                         success: function (data) {
                             $('#timeline').html(data);
                         },
@@ -232,7 +232,7 @@ function follow_up_new(id, status) {
        //alert(status+id);
 
         $.ajax({
-            url: '<?php echo base_url(); ?>admin/enquiry/change_status/',
+            url: '<?php echo base_url(); ?>wadmin/enquiry/change_status/',
             type: 'POST',
             dataType: 'json',
             data: {status: status, id: id},

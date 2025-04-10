@@ -20,7 +20,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="box-tools pull-right">
                             <?php if($this->rbac->hasPrivilege('import_book','can_view')){
                                 ?>
-                                <a class="btn btn-sm btn-primary" href="<?php echo base_url(); ?>admin/book/import" autocomplete="off"><i class="fa fa-plus"></i> <?php echo $this->lang->line('import')." ".$this->lang->line('book'); ?></a> 
+                                <a class="btn btn-sm btn-primary" href="<?php echo base_url(); ?>wadmin/book/import" autocomplete="off"><i class="fa fa-plus"></i> <?php echo $this->lang->line('import')." ".$this->lang->line('book'); ?></a> 
                                 <?php
                             }?>
                                 
@@ -29,7 +29,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     </div><!-- /.box-header -->
                     <!-- form start -->
 
-                    <form id="form1" action="<?php echo site_url('admin/book/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/book/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body row">
                             <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>

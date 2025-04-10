@@ -9,10 +9,10 @@
             <div class="col-md-2">
                 <div class="box border0">
                     <ul class="tablists">
-                        <li><a href="<?php echo site_url('admin/visitorspurpose') ?>"><?php echo $this->lang->line('purpose'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/complainttype') ?>"><?php echo $this->lang->line('complain_type'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/source') ?>" class="active"><?php echo $this->lang->line('source'); ?></a></li>
-                        <li><a href="<?php echo site_url('admin/reference') ?>"><?php echo $this->lang->line('reference'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/visitorspurpose') ?>"><?php echo $this->lang->line('purpose'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/complainttype') ?>"><?php echo $this->lang->line('complain_type'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/source') ?>" class="active"><?php echo $this->lang->line('source'); ?></a></li>
+                        <li><a href="<?php echo site_url('wadmin/reference') ?>"><?php echo $this->lang->line('reference'); ?></a></li>
                     </ul>
                 </div>
             </div><!--./col-md-3--> 
@@ -24,7 +24,7 @@
                             <h3 class="box-title"><?php echo $this->lang->line('add'); ?> <?php echo $this->lang->line('source'); ?></h3>
                         </div><!-- /.box-header -->
 
-                        <form id="form1" action="<?php echo site_url('admin/source') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
+                        <form id="form1" action="<?php echo site_url('wadmin/source') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">                        
                                 <?php echo $this->session->flashdata('msg') ?>
                                 <div class="form-group">
@@ -103,11 +103,11 @@
 
                                                 <td class="mailbox-date pull-right">
         <?php if ($this->rbac->hasPrivilege('setup_font_office', 'can_edit')) { ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/source/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/source/edit/<?php echo $value['id']; ?>"  class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
         <?php } if ($this->rbac->hasPrivilege('setup_font_office', 'can_delete')) { ?>
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/source/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/source/delete/<?php echo $value['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
 

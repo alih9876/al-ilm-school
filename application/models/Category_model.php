@@ -15,6 +15,8 @@ class Category_model extends MY_Model {
      * @param int $id
      * @return mixed
      */
+    /////////////////////////////////////////////
+
     public function get($id = null) {
         $this->db->select()->from('categories');
         if ($id != null) {
@@ -29,6 +31,7 @@ class Category_model extends MY_Model {
             return $query->result_array();
         }
     }
+    ////////////////////////////////////////////////////////
 
     /**
      * This function will delete the record based on the id

@@ -17,7 +17,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <?php if ($this->session->flashdata('msg')) { ?> <div class="alert alert-success">  <?php echo $this->session->flashdata('msg') ?> </div> <?php } ?>
                         <div class="row">
                             <div class="">
-                                <form role="form" action="<?php echo site_url('admin/member/student') ?>" method="post" class=""> 
+                                <form role="form" action="<?php echo site_url('wadmin/member/student') ?>" method="post" class=""> 
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="col-sm-6">
                                         <div class="form-group">
@@ -178,7 +178,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                 <input type="hidden" name="click_member_id" value="0" id="click_member_id">
                 <!-- content goes here -->
-                <form action="<?php echo site_url('admin/member/add') ?>" id="add_member" method="post">
+                <form action="<?php echo site_url('wadmin/member/add') ?>" id="add_member" method="post">
                     <input type="hidden" name="member_id" value="0" id="member_id">
                     <div class="form-group">
                         <label for="exampleInputEmail1"><?php echo $this->lang->line('library_card_no'); ?></label>
@@ -259,7 +259,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
             $this.button('loading');
             $.ajax({
                 type: "POST",
-                url: '<?php echo site_url('admin/member/surrender') ?>',
+                url: '<?php echo site_url('wadmin/member/surrender') ?>',
                 data: {'member_id': memberid}, // serializes the form's elements.
                 dataType: 'JSON',
                 success: function (response)

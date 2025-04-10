@@ -28,7 +28,7 @@
                         <h3 class="box-title">Follow Up's of(<?php echo $enquiry_data['name']; ?>)  --r</h3>
                     </div><!-- /.box-header -->
 
-                    <form id="form1" action="<?php echo site_url('admin/enquiry/follow_up/' . $id) ?>"   method="post" >
+                    <form id="form1" action="<?php echo site_url('wadmin/enquiry/follow_up/' . $id) ?>"   method="post" >
                         <div class="box-body">
                             <!-- <?php if ($this->session->flashdata('msg')) { ?>
                                 <?php echo $this->session->flashdata('msg') ?>
@@ -115,11 +115,11 @@
                                                         <?php echo $value['note']; ?> 
                                                     </div>
                                                     <div class="timeline-footer">
-                                                        <a href="<?php echo base_url(); ?>admin/enquiry/follow_up_edit/<?php echo $id; ?>/<?php echo $value['id']; ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
+                                                        <a href="<?php echo base_url(); ?>wadmin/enquiry/follow_up_edit/<?php echo $id; ?>/<?php echo $value['id']; ?>" class="btn btn-primary btn-xs" data-toggle="tooltip" title="" data-original-title="Edit">
                                                             Edit
                                                         </a>
 
-                                                        <a href="<?php echo base_url(); ?>admin/enquiry/follow_up_delete/<?php echo $id; ?>/<?php echo $value['id']; ?>" class="btn btn-danger btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
+                                                        <a href="<?php echo base_url(); ?>wadmin/enquiry/follow_up_delete/<?php echo $id; ?>/<?php echo $value['id']; ?>" class="btn btn-danger btn-xs" data-toggle="tooltip" title="" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');" data-original-title="Delete">
 
                                                             Delete</a>
                                                     </div>

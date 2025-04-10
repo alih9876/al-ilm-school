@@ -9,6 +9,11 @@ class Smsconfig_model extends MY_Model {
         parent::__construct();
     }
 
+
+
+
+    
+
     public function get($id = null) {
         $this->db->select()->from('sms_config');
         if ($id != null) {

@@ -22,7 +22,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/staff/disablestafflist') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/staff/disablestafflist') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-12">
                                             <div class="form-group"> 
@@ -50,7 +50,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
-                                    <form role="form" action="<?php echo site_url('admin/staff/disablestafflist') ?>" method="post" class="">
+                                    <form role="form" action="<?php echo site_url('wadmin/staff/disablestafflist') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <div class="col-sm-12">
                                             <div class="form-group">
@@ -109,7 +109,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <tr>
                                                     <td><?php echo $staff['employee_id']; ?></td>
                                                     <td>
-                                                        <a href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $staff['id']; ?>"><?php echo $staff['name'] . " " . $staff['surname']; ?>
+                                                        <a href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $staff['id']; ?>"><?php echo $staff['name'] . " " . $staff['surname']; ?>
                                                         </a>
                                                     </td>
 
@@ -119,10 +119,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <td><?php echo $staff['contact_no']; ?></td>
 
                                                     <td class="pull-right">
-                                                        <a data-placement="left" href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
+                                                        <a data-placement="left" href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
                                                             <i class="fa fa-reorder"></i>
                                                         </a>
-                                                        <!-- <a href="<?php echo base_url(); ?>admin/staff/edit/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <!-- <a href="<?php echo base_url(); ?>wadmin/staff/edit/<?php echo $staff['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a> -->
                                                     </td>
@@ -178,9 +178,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                         <div class="overlay3">
                                                             <div class="stafficons">
 
-                                                                <a title="<?php echo $this->lang->line('show'); ?>" href="<?php echo base_url() . "admin/staff/profile/" . $staff["id"] ?>"><i class="fa fa-navicon"></i></a>
+                                                                <a title="<?php echo $this->lang->line('show'); ?>" href="<?php echo base_url() . "wadmin/staff/profile/" . $staff["id"] ?>"><i class="fa fa-navicon"></i></a>
             <?php if ($this->rbac->hasPrivilege('staff', 'can_edit')) { ?>
-                                                                 <a title="<?php echo $this->lang->line('edit'); ?>" href="<?php echo base_url() . "admin/staff/edit/" . $staff["id"] ?>"><i class=" fa fa-pencil"></i></a> 
+                                                                 <a title="<?php echo $this->lang->line('edit'); ?>" href="<?php echo base_url() . "wadmin/staff/edit/" . $staff["id"] ?>"><i class=" fa fa-pencil"></i></a> 
                                                 <?php } ?>
                                                             </div>
                                                         </div>

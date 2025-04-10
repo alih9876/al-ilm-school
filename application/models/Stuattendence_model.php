@@ -34,6 +34,9 @@ class Stuattendence_model extends MY_Model
             return $query->result_array();
         }
     }
+
+    //////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////
     public function get_shifts($id = null)
     {
         $this->db->select()->from('shifts');
@@ -49,6 +52,8 @@ class Stuattendence_model extends MY_Model
             return $query->result();
         }
     }
+    ///////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////
 
     public function get_shift_classes($id, $session_id){
         $this->db->where('shift_id', $id);
@@ -124,6 +129,9 @@ class Stuattendence_model extends MY_Model
 
     public function add($data)
     {
+
+
+
         $this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
         //=======================Code Start===========================
@@ -355,40 +363,91 @@ class Stuattendence_model extends MY_Model
         return $count['total'];
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////
     public function process_biometric($session_id)
     {
-        // error_reporting(E_ALL);
         $this->db->select()->from('biometric_logs');
         $this->db->where('posted', 0);
         $this->db->order_by('log_time');
         // $this->db->where('staff_id', 2);
         $query = $this->db->get();
         $logs = $query->result_array();
+
+
         // var_dump($logs);exit;
         $st_log_ids = array();
         $stf_log_ids = array();
         $present_list = array();
-        ini_set('display_errors', 1);
+        // ini_set('display_errors', 1);
         $this->load->model("setting_model");
-        $settings = $this->setting_model->getSetting();        
+        $settings = $this->setting_model->getSetting();   
+        
+
+
         foreach ($logs as $log) {
             $utype = $log['utype'];
             if($utype == 2){
                 //Staff Attendance
                 $this->db->where('id', $log['staff_id']);
                 $sshift = $this->db->get('staff');
+
                 if($sshift->num_rows() > 0){
                     // exit;
                     $ashift = $sshift->row();   
                     $ashift = $ashift->shift_id;
                     $shift = $this->get_shifts($ashift);
+
                     if(!isset($shift['shift_start']))
                         continue;
                     $sch_start = $shift['shift_start'];
                     $sch_end = $shift['shift_end'];
                     $mark_late = $shift['mark_late'];
                     $mark_absent = $shift['mark_absent'];
-                    $checkout_start = $shift['checkout_start'];
+                    $checkout_start = $shift['checkout_start']; 
+
+
                 }
                 else 
                     continue;
@@ -396,6 +455,8 @@ class Stuattendence_model extends MY_Model
                 $date = $ltime->format('Y-m-d');
                 $time = $ltime->format('H:i:s');
                 
+                
+
 
 
                 $endTime = strtotime("+".$mark_late." minutes", strtotime($sch_start));
@@ -407,38 +468,36 @@ class Stuattendence_model extends MY_Model
                 // echo $time;
                 // echo $mark_late;
                 
+
+
+                
+
+
+
                 if(strtotime($time) <= strtotime($sch_start) || strtotime($time) <= strtotime($mark_late)){
                     // $check = 'Checkin';
                     $check = 1;
+
                 }
                 if(strtotime($time) >= strtotime($mark_late) && strtotime($time) < strtotime($mark_absent) ){
                     // echo $check = 'Late Checkin';
                     $check = 2;
+
                 }
                 if(strtotime($time) >= strtotime($mark_absent) && strtotime($time) < strtotime($checkout_start)){
                     // $check = 'Absent';
                     $check = 3;
+
                 }
                 
                 if(strtotime($time) >= strtotime($checkout_start) ){
                     // $check = 'checkout';
                     $check = 7;
+
                 }
-                // echo $check;
-                /*$this->db->where([
-                    'staff_id' => $log['staff_id'],
-                    'staff_attendance_type_id' => $check,
-                    'date' => date('Y-m-d',strtotime($log['log_time'])),
-                    'remark' => 'auto marked biometric'
-                ]);*/
-                    //Check if already exists
-                // $check_record = $this->db->get('staff_attendance');
-                    // var_dump($check_record->num_rows());exit;
-                /*if($check_record->num_rows() > 0){
-                    $this->db->where('id', $log['id']);
-                    $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
-                    continue;
-                }*/
+
+
+
 
                 $this->db->order_by('check_time', 'DESC');
                 $this->db->where([
@@ -448,10 +507,17 @@ class Stuattendence_model extends MY_Model
                 
                 $check_record = $this->db->get('staff_attendance');
 
+
+
+
+
+
                 // var_dump($check_record);exit;
-                
                 if($check_record->num_rows() > 0 && $check != 7){
+               
+
                     $res = $check_record->row();
+
                     if( $res->staff_attendance_type_id == 1 || $res->staff_attendance_type_id == 2){
                         $this->db->where('id', $log['id']);
                         $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
@@ -462,377 +528,451 @@ class Stuattendence_model extends MY_Model
                      $this->db->update('biometric_logs',['posted'=>1, 'log_type'=> 10]);   
                      continue;
                  }
-             }else{
+             }
+            //  else if($check_record->num_rows() > 0 && $check == 7){
+
+            //  }
+             else{
                 if($check == 7){
-
+                  
                 }
             }
 
-                /*if(empty($check)){
-                    print_r($log);
-                    echo $time;exit;
-                }*/
 
-                $arr = array(
-                    'staff_id' => $log['staff_id'],
-                    'staff_attendance_type_id' => $check,
-                    'check_time' => $log['log_time'],
-                    'date' => date('Y-m-d',strtotime($log['log_time'])),
-                    'created_at' => date('Y-m-d h:i:s'),
-                    'remark' => 'auto marked biometric'
-                );
-                $stf_log_ids[] = $log['staff_id'];
+
+
+
+
+            $arr = array(
+                'staff_id' => $log['staff_id'],
+                'staff_attendance_type_id' => $check,
+                'check_time' => $log['log_time'],
+                'date' => date('Y-m-d',strtotime($log['log_time'])),
+                'created_at' => date('Y-m-d h:i:s'),
+                'remark' => 'auto marked biometric'
+            );
+
+            $stf_log_ids[] = $log['staff_id'];  
+
+            
                 // print_r($arr);
-                $this->staffattendancemodel->add($arr);
-                $this->db->where('id',$log['id']);
-                $this->db->update('biometric_logs',['posted'=>1]);
+                $this->db->order_by('check_time', 'DESC');
+                $this->db->where([
+                    'staff_id' => $log['staff_id'],
+                    'date' => date('Y-m-d',strtotime($log['log_time'])),
+                    'staff_attendance_type_id' => 7,
+                ]);
+                
+                $check_exists = $this->db->get('staff_attendance');
 
-            }
-        }
-        // exit;
-        if(!empty($stf_log_ids)){
-        // print_r($stf_log_ids);exit;;
-            /*->join("staff", "staff.id = staff_attendance.staff_id")*/
-            $this->db->from('staff');
-            $this->db->where("is_active", 1);
-            $query = $this->db->get();
-            $staff = $query->result_array();
-       // print_r($staff);exit;
-            $absent_list = array();
-            if(!empty($staff)){
-                foreach ($staff as $stf) {
-                    $check_rec = $this->db->query("SELECT count(*) as numb FROM staff_attendance WHERE staff_id = ".$stf['id']." AND date = '". date('Y-m-d',strtotime($log['log_time'])) ."' ");
-                    $res = $check_rec->row();
-                    
-                    if($res->numb == 0){
-                        $absent_list[] = $stf['id'];
-                        $arr = array(
-                            'staff_id' => $stf['id'],
-                            'created_at' => date('Y-m-d h:i:s'),
-                            'staff_attendance_type_id' => 3,
-                            'date' => date('Y-m-d',strtotime($log['log_time'])),
-                            'remark' => 'auto marked absent biometric'
-                        );
-                        $insert_id = $this->staffattendancemodel->add($arr);    
-                    }
+                if($check_exists->num_rows() === 0){
+            $this->staffattendancemodel->add($arr);
+                }
 
-                }
-                $attendance_list['present'] = $stf_log_ids;
-                $attendance_list['absent'] = $absent_list;
-                if (!empty($absent_list) || !empty($st_log_ids)) {
-                // print_r($attendance_list);exit;
-                    $this->mailsmsconf->mailsms('staff_attendence', $attendance_list, $date);
-                }
-            }
+
+                // var_dump( $stf_log_ids);
+                // exit("6");
+
+            $this->db->where('id',$log['id']);
+            $this->db->update('biometric_logs',['posted'=>1]);
         }
-        // exit;
     }
-
-    public function periodic_biometric_students($session_id)
-    {
-
-        $st_log_ids = array();
-        $stf_log_ids = array();
-        $present_list = array();        
-        $this->load->model("setting_model");
-        $settings = $this->setting_model->getSetting();
+        // exit;
+    
 
 
-        $this->db->select()->from('biometric_logs');
-        $this->db->where('posted', 0);
-        $this->db->where('utype', 1);
+    if(!empty($stf_log_ids)){
+
+
+        $this->db->from('staff');
+        $this->db->where("is_active", 1);
         $query = $this->db->get();
-        $logs = $query->result_array();      
-        foreach ($logs as $log) {
+        $staff = $query->result_array();
 
-            $this->db->where('student_id', $log['student_id']);
-            $sshift = $this->db->get('student_shifts');
-            if($sshift->num_rows() > 0){
 
-                $ashift = $sshift->row();   
-                $ashift = $ashift->shift_id;
-                $shift = $this->get_shifts($ashift);
+
+       // print_r($staff);exit;
+        $absent_list = array();
+        if(!empty($staff)){
+            foreach ($staff as $stf) {
+                $check_rec = $this->db->query("SELECT count(*) as numb FROM staff_attendance WHERE staff_id = ".$stf['id']." AND date = '". date('Y-m-d',strtotime($log['log_time'])) ."' ");
+                $res = $check_rec->row();
+
+
+                if($res->numb == 0){
+                    $absent_list[] = $stf['id'];
+
+
+
+                    $arr = array(
+                        'staff_id' => $stf['id'],
+                        'created_at' => date('Y-m-d h:i:s'),
+                        'staff_attendance_type_id' => 3,
+                        'date' => date('Y-m-d',strtotime($log['log_time'])),
+                        'remark' => 'auto marked absent biometric'
+                    );
+                    $insert_id = $this->staffattendancemodel->add($arr);    
+                }
+
+            }
+            $attendance_list['present'] = $stf_log_ids;
+            $attendance_list['absent'] = $absent_list;
+
+
+
+            if (!empty($absent_list) || !empty($st_log_ids)) {
+                // print_r($attendance_list);exit;
+                $this->mailsmsconf->mailsms('staff_attendence', $attendance_list, $date);
+
+                    // var_dump("HIIIIIIIIIIIIIIIIIII");
+                    // exit("4");
+            }
+        }
+    }
+        // var_dump($stf_log_ids);
+        // exit("2");
+
+        // exit;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+public function periodic_biometric_students($session_id)
+{
+
+    $st_log_ids = array();
+    $stf_log_ids = array();
+    $present_list = array();        
+    $this->load->model("setting_model");
+    $settings = $this->setting_model->getSetting();
+
+
+    $this->db->select()->from('biometric_logs');
+    $this->db->where('posted', 0);
+    $this->db->where('utype', 1);
+    $query = $this->db->get();
+    $logs = $query->result_array();   
+
+    foreach ($logs as $log) {
+       
+        $this->db->where('student_id', $log['student_id']);
+        $sshift = $this->db->get('student_shifts');
+        if($sshift->num_rows() > 0){
+          
+            $ashift = $sshift->row();   
+            $ashift = $ashift->shift_id;
+            $shift = $this->get_shifts($ashift);
                     // var_dump($shift);
-                $sch_start = $shift['shift_start'];
-                $sch_end = $shift['shift_end'];
-                $mark_late = $shift['mark_late'];
-                $mark_absent = $shift['mark_absent'];
-                $checkout_start = $shift['checkout_start'];
-            }
-            else {
-                continue;
-            }
-            $ltime = new DateTime($log['log_time']);
-            $date = $ltime->format('Y-m-d');
-            $time = $ltime->format('h:i:s');
+            $sch_start = $shift['shift_start'];
+            $sch_end = $shift['shift_end'];
+            $mark_late = $shift['mark_late'];
+            $mark_absent = $shift['mark_absent'];
+            $checkout_start = $shift['checkout_start'];
+        }
+        else {
+         
+            continue;
+        }
+   
+     
+        $ltime = new DateTime($log['log_time']);
+        $date = $ltime->format('Y-m-d');
+        $time = $ltime->format('h:i:s');
 
-            $endTime = strtotime("+".$mark_late." minutes", strtotime($sch_start));
-            $mark_late = date("h:i:s", $endTime);
+        $endTime = strtotime("+".$mark_late." minutes", strtotime($sch_start));
+        $mark_late = date("h:i:s", $endTime);
 
-            $endTime = strtotime("+".$mark_absent." minutes", strtotime($sch_start));
-            $mark_absent = date("h:i:s", $endTime);
+        $endTime = strtotime("+".$mark_absent." minutes", strtotime($sch_start));
+        $mark_absent = date("h:i:s", $endTime);
 
-            $check = 10;
+        $check = 10;
 
-            if(strtotime($time) <= strtotime($sch_start) || strtotime($time) <= strtotime($mark_late)){
+        if(strtotime($time) <= strtotime($sch_start) || strtotime($time) <= strtotime($mark_late)){
                     // $check = 'Checkin';
-                $check = 1;
-            }
-            if(strtotime($time) >= strtotime($mark_late) && strtotime($time) < strtotime($mark_absent) ){
+            $check = 1;
+        }
+        if(strtotime($time) >= strtotime($mark_late) && strtotime($time) < strtotime($mark_absent) ){
                     // $check = 'Late Checkin';
-                $check = 3;
-            }
-            if(strtotime($time) >= strtotime($mark_absent) && strtotime($time) < strtotime($checkout_start)){
+            $check = 3;
+        }
+        if(strtotime($time) >= strtotime($mark_absent) && strtotime($time) < strtotime($checkout_start)){
                     // $check = 'Absent';
-                $check = 4;
-            }
+            $check = 4;
+        }
 
-            if(strtotime($time) >= strtotime($checkout_start) ){
+        if(strtotime($time) >= strtotime($checkout_start) ){
                     // $check = 'checkout';
-                $check = 7;
-            }
+            $check = 7;
+        }
                 // var_dump($check);
                 // continue;
-            if($check == 10){
+        if($check == 10){
                     // echo $time;
                     // echo 'asd';
                     // echo $checkout_start;
                     // echo $sch_start;exit;
-            }                
+        }                
 
-            $this->db->select('id','student_id')->from('student_session');
-            $this->db->where('student_id', $log['student_id']);
-            $this->db->order_by('id','desc');
-            $q = $this->db->get();
-            if ($q->num_rows() > 0) {
+        $this->db->select('id','student_id')->from('student_session');
+        $this->db->where('student_id', $log['student_id']);
+        $this->db->order_by('id','desc');
+        $q = $this->db->get();
+        if ($q->num_rows() > 0) {
                 // echo 'yes';exit;
-                $qr = $q->row_array();
-                $student_session_id = $qr['id'];
-                $stuattendence = array();
-                $stuattendence['student_session_id'] = $student_session_id;
-                $stuattendence['biometric_attendence'] = 1;
-                $stuattendence['date'] = $date;
-                $stuattendence['remark'] = 'Biometric auto marked';
-                $stuattendence['attendence_type_id'] = $check;
+            $qr = $q->row_array();
+            $student_session_id = $qr['id'];
+            $stuattendence = array();
+            $stuattendence['student_session_id'] = $student_session_id;
+            $stuattendence['biometric_attendence'] = 1;
+            $stuattendence['date'] = $date;
+            $stuattendence['remark'] = 'Biometric auto marked';
+            $stuattendence['attendence_type_id'] = $check;
 
-                $stuattendence['is_active'] = 'no';
-                $this->db->where($stuattendence);
+            $stuattendence['is_active'] = 'no';
+            $this->db->where($stuattendence);
                     //Check if already exists
                     // print_r($stuattendence);
-                $check_record = $this->db->get('student_attendences');
+            $check_record = $this->db->get('student_attendences');
                     // var_dump($check_record->num_rows());
-                if($check_record->num_rows() > 0){
-                    $this->db->where('id', $log['id']);
-                    $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
-                    continue;
-                }
-                $stuattendence['check_time'] = $log['log_time'];
-                $stuattendence['biometric_device_data'] = json_encode($log);
-                $stuattendence['created_at'] = date('Y-m-d H:i:s');
-                $stuattendence['updated_at'] = date('Y-m-d H:i:s');
+            if($check_record->num_rows() > 0){
+                $this->db->where('id', $log['id']);
+                $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
+                continue;
+            }
+            $stuattendence['check_time'] = $log['log_time'];
+            $stuattendence['biometric_device_data'] = json_encode($log);
+            $stuattendence['created_at'] = date('Y-m-d H:i:s');
+            $stuattendence['updated_at'] = date('Y-m-d H:i:s');
 
-                $this->db->insert('student_attendences', $stuattendence);
-                $st_log_ids[] = $log['student_id'];
-                $present_list[] = $student_session_id;
-                if($this->db->affected_rows() == 1){
-                    $this->db->where('id',$log['id']);
-                    $this->db->update('biometric_logs',['log_type' => $check, 'posted'=>1]);
-                }else{
-                    
-                }
+            $this->db->insert('student_attendences', $stuattendence);
+            $st_log_ids[] = $log['student_id'];
+            $present_list[] = $student_session_id;
+            if($this->db->affected_rows() == 1){
+                $this->db->where('id',$log['id']);
+                $this->db->update('biometric_logs',['log_type' => $check, 'posted'=>1]);
+            }else{
 
             }
+
         }
-        if(!empty($st_log_ids)){
-            $this->db->select('id,student_id')->from('student_session');
-            $this->db->where('session_id', $session_id);
-
-            $query = $this->db->get();
-            $date = date('m.d.Y',strtotime($log['log_time']));
-
-            echo 'sending to present';
-            $this->mailsmsconf->mailsms('present_attendence', $present_list, $date);
-        }
-
     }
-
-    public function process_absent_students($session_id){
-        $date = date("Y-m-d");
-        $this->db->where('date', $date);
-        $this->db->where('attendence_type_id', 1);
-        $st_log_ids = array();
-        $today_present = $this->db->get("student_attendences");
-        if($today_present->num_rows() > 0){
-            $tps = $today_present->result_array();
-            foreach($tps as $tp){
-                $this->db->where("id", $tp['student_session_id']);
-                $qr = $this->db->get("student_session");
-                $res = $qr->row_array();
-                $st_log_ids[] = $res['student_id'];
-            }
-        }
-
+//    print_r($ii);
+//    exit;
+//    print_r($st_log_ids);
+//    exit;
+    if(!empty($st_log_ids)){
         $this->db->select('id,student_id')->from('student_session');
         $this->db->where('session_id', $session_id);
 
         $query = $this->db->get();
-        $absent_list = array();
-        // var_dump($query);
-        if($query->num_rows() > 0){
-            $sessions = $query->result_array();
-            // print_r($sessions);exit;
-            foreach ($sessions as $session) {
-               if(in_array($session['student_id'], $st_log_ids)){
-                // echo 'Here it is';exit;
-                //Attendance marked, don't do anything
-               }else{
-                // Mark this as absent
-                $stuattendence = array();
-                $stuattendence['student_session_id'] = $session['id'];
-                $stuattendence['biometric_attendence'] = 1;
-                $stuattendence['date'] = $date;
-                $stuattendence['attendence_type_id'] = 4;
-                $stuattendence['is_active'] = 'no';
-                $stuattendence['remark'] = 'auto marked absent on biometric update';
-                $stuattendence['created_at'] = date('Y-m-d H:i:s');
-                $stuattendence['updated_at'] = date('Y-m-d H:i:s');
+        $date = date('m.d.Y',strtotime($log['log_time']));
 
-                $absent_list[] = $stuattendence['student_session_id'];
-                        // exit;
-                $this->db->insert('student_attendences', $stuattendence);
-
-                    // $log_ids[] = $log['student_id'];
-                if($this->db->affected_rows() == 1){
-                }else{
-                    // print_r($this->db->error());
-                }
-
-            }
-        }
-        $date = date("m.d.Y");
-        if (!empty($absent_list)) {
-            $this->mailsmsconf->mailsms('absent_attendence', $absent_list, $date);
-        }
+        echo 'sending to present';
+        $this->mailsmsconf->mailsms('present_attendence', $present_list, $date);
     }
-    }
+  
+}
 
 
-    public function process_biometric_students($session_id)
-    {
-        $st_log_ids = array();
-        $stf_log_ids = array();
-        $present_list = array();        
-        $this->load->model("setting_model");
-        $settings = $this->setting_model->getSetting();
 
 
-        $this->db->select()->from('biometric_logs');
-        $this->db->where('posted', 0);
-        $this->db->where('utype', 1);
-        $query = $this->db->get();
-        $logs = $query->result_array();      
-        foreach ($logs as $log) {
 
-            $this->db->where('student_id', $log['student_id']);
-            $sshift = $this->db->get('student_shifts');
-            if($sshift->num_rows() > 0){
 
-                $ashift = $sshift->row();   
-                $ashift = $ashift->shift_id;
-                $shift = $this->get_shifts($ashift);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////
+public function process_biometric_students($session_id)
+{
+    $st_log_ids = array();
+    $stf_log_ids = array();
+    $present_list = array();        
+    $this->load->model("setting_model");
+    $settings = $this->setting_model->getSetting();
+
+//Total 713 Records
+
+    $this->db->select()->from('biometric_logs');
+    $this->db->where('posted', 0);
+    $this->db->where('utype', 1);
+
+    // $this->db->where('DATE(log_time)','2023-11-23');
+    // $this->db->limit(200, 0);
+    // $this->db->limit(200);
+    $query = $this->db->get();
+    $logs = $query->result_array();  
+    // echo count($logs); exit;
+    foreach ($logs as $log) {
+
+        $this->db->where('student_id', $log['student_id']);
+        $sshift = $this->db->get('student_shifts');
+        if($sshift->num_rows() > 0){
+
+            $ashift = $sshift->row();   
+            $ashift = $ashift->shift_id;
+            $shift = $this->get_shifts($ashift);
                     // var_dump($shift);
-                $sch_start = $shift['shift_start'];
-                $sch_end = $shift['shift_end'];
-                $mark_late = $shift['mark_late'];
-                $mark_absent = $shift['mark_absent'];
-                $checkout_start = $shift['checkout_start'];
-            }
-            else {
-                continue;
-            }
-            $ltime = new DateTime($log['log_time']);
-            $date = $ltime->format('Y-m-d');
-            $time = $ltime->format('h:i:s');
+            $sch_start = $shift['shift_start'];
+            $sch_end = $shift['shift_end'];
+            $mark_late = $shift['mark_late'];
+            $mark_absent = $shift['mark_absent'];
+            $checkout_start = $shift['checkout_start'];
+        }
+        else {
+            continue;
+        }
 
-            $endTime = strtotime("+".$mark_late." minutes", strtotime($sch_start));
-            $mark_late = date("h:i:s", $endTime);
+     
 
-            $endTime = strtotime("+".$mark_absent." minutes", strtotime($sch_start));
-            $mark_absent = date("h:i:s", $endTime);
+        $ltime = new DateTime($log['log_time']);
+        $date = $ltime->format('Y-m-d');
+        $time = $ltime->format('h:i:s');
 
-            $check = 10;
+        $endTime = strtotime("+".$mark_late." minutes", strtotime($sch_start));
+        $mark_late = date("h:i:s", $endTime);
 
-            if(strtotime($time) <= strtotime($sch_start) || strtotime($time) <= strtotime($mark_late)){
+        $endTime = strtotime("+".$mark_absent." minutes", strtotime($sch_start));
+        $mark_absent = date("h:i:s", $endTime);
+
+        $check = 10;
+
+        if(strtotime($time) <= strtotime($sch_start) || strtotime($time) <= strtotime($mark_late)){
                     // $check = 'Checkin';
-                $check = 1;
-            }
-            if(strtotime($time) >= strtotime($mark_late) && strtotime($time) < strtotime($mark_absent) ){
+            $check = 1;
+        }
+        if(strtotime($time) >= strtotime($mark_late) && strtotime($time) < strtotime($mark_absent) ){
                     // $check = 'Late Checkin';
-                $check = 3;
-            }
-            if(strtotime($time) >= strtotime($mark_absent) && strtotime($time) < strtotime($checkout_start)){
+            $check = 3;
+        }
+        if(strtotime($time) >= strtotime($mark_absent) && strtotime($time) < strtotime($checkout_start)){
                     // $check = 'Absent';
-                $check = 4;
-            }
+            $check = 4;
+        }
 
-            if(strtotime($time) >= strtotime($checkout_start) ){
+        if(strtotime($time) >= strtotime($checkout_start) ){
                     // $check = 'checkout';
-                $check = 7;
-            }
+            $check = 7;
+        }
                 // var_dump($check);
                 // continue;
-            if($check == 10){
+        if($check == 10){
                     // echo $time;
                     // echo 'asd';
                     // echo $checkout_start;
                     // echo $sch_start;exit;
-            }                
+        }                
 
-            $this->db->select('id','student_id')->from('student_session');
-            $this->db->where('student_id', $log['student_id']);
-            $this->db->order_by('id','desc');
-            $q = $this->db->get();
-            if ($q->num_rows() > 0) {
+        $this->db->select('id','student_id')->from('student_session');
+        $this->db->where('student_id', $log['student_id']);
+        $this->db->order_by('id','desc');
+        $q = $this->db->get();
+        if ($q->num_rows() > 0) {
                 // echo 'yes';exit;
-                $qr = $q->row_array();
-                $student_session_id = $qr['id'];
-                $stuattendence = array();
-                $stuattendence['student_session_id'] = $student_session_id;
+            $qr = $q->row_array();
+            $student_session_id = $qr['id'];
+            $stuattendence = array();
+            $stuattendence['student_session_id'] = $student_session_id;
 
-                $stuattendence['biometric_attendence'] = 1;
-                $stuattendence['date'] = $date;
-                $stuattendence['remark'] = 'Biometric auto marked';
-                $stuattendence['attendence_type_id'] = $check;
+            $stuattendence['biometric_attendence'] = 1;
+            $stuattendence['date'] = $date;
+            $stuattendence['remark'] = 'Biometric auto marked';
+            $stuattendence['attendence_type_id'] = $check;
 
-                $stuattendence['is_active'] = 'no';
-                $this->db->where($stuattendence);
+            $stuattendence['is_active'] = 'no';
+            $this->db->where($stuattendence);
                     //Check if already exists
                     // print_r($stuattendence);
-                $check_record = $this->db->get('student_attendences');
+            $check_record = $this->db->get('student_attendences');
                     // var_dump($check_record->num_rows());
-                if($check_record->num_rows() > 0){
-                    $this->db->where('id', $log['id']);
-                    $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
-                    continue;
-                }
-                $stuattendence['check_time'] = $log['log_time'];
-                $stuattendence['biometric_device_data'] = json_encode($log);
-                $stuattendence['created_at'] = date('Y-m-d H:i:s');
-                $stuattendence['updated_at'] = date('Y-m-d H:i:s');
+                  
 
-                $this->db->insert('student_attendences', $stuattendence);
-                $st_log_ids[] = $log['student_id'];
-                $present_list[] = $student_session_id;
-                if($this->db->affected_rows() == 1){
-                    $this->db->where('id',$log['id']);
-                    $this->db->update('biometric_logs',['log_type' => $check, 'posted'=>1]);
-
-                }else{
-                    // print_r($this->db->error());
-                }
-
+            if($check_record->num_rows() > 0){
+                $this->db->where('id', $log['id']);
+                $this->db->update('biometric_logs', ['log_type'=>10,'posted'=>1]);
+                continue;
             }
+         
+            //Total Log entries for today date  = 305
+            $stuattendence['check_time'] = $log['log_time'];
+            $stuattendence['biometric_device_data'] = json_encode($log);
+            $stuattendence['created_at'] = date('Y-m-d H:i:s');
+            $stuattendence['updated_at'] = date('Y-m-d H:i:s');
+            ++$count;
+            $this->db->insert('student_attendences', $stuattendence);
+            $st_log_ids[] = $log['student_id'];
+            $present_list[] = $student_session_id;
+            if($this->db->affected_rows() == 1){
+                $this->db->where('id',$log['id']);
+                $this->db->update('biometric_logs',['log_type' => $check, 'posted'=>1]);
+
+            }else{
+                    // print_r($this->db->error());
+            }
+
         }
+    }
 
 /*            //Temp ABC
         $this->db->select()->from('biometric_logs');
@@ -966,11 +1106,13 @@ class Stuattendence_model extends MY_Model
     if(!empty($st_log_ids)){
         /*$this->db->select('id,student_id')->from('student_session');
         $this->db->where('session_id', $session_id);
-
+        
         $query = $this->db->get();*/
         $date = date('m.d.Y',strtotime($log['log_time']));
 
+     
             // echo 'sending to present';
+        
         $this->mailsmsconf->mailsms('present_attendence', $present_list, $date);
                 // echo count($present_list);
             // echo 'sent to present';
@@ -1019,6 +1161,161 @@ class Stuattendence_model extends MY_Model
     }*/
 }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////////////
+public function process_absent_students($session_id, $date = NULL) {
+    if($date == NULL)
+        $date = date("Y-m-d");
+    $this->db->where('date', $date);
+    $this->db->where('attendence_type_id', 1);
+    $st_log_ids = array();
+    $today_present = $this->db->get("student_attendences");
+    if($today_present->num_rows() > 0){
+        $tps = $today_present->result_array();
+        foreach($tps as $tp){
+            $this->db->where("id", $tp['student_session_id']);
+            $qr = $this->db->get("student_session");
+            $res = $qr->row_array();
+            $st_log_ids[] = $res['student_id'];
+        }
+    }
+
+    // CHeck for shifts that time has passed and later get student ids of those shifts.
+    $res = $this->db->query("SELECT id from `shifts` where DATE_FORMAT(NOW()+INTERVAL 5 HOUR,'%H:%i:%s') > shift_start+INTERVAL 1 HOUR");
+    $shifts = array();
+    $res = $res->result();
+    foreach ($res as $shft) {
+        $shifts[] = $shft->id;
+    }
+$shift_students = array();
+    if(!empty($shifts))
+{
+    $res = $this->db->query("SELECT students.id from `students` LEFT JOIN student_shifts ss ON ss.student_id = students.id WHERE ss.shift_id IN (".implode(",", $shifts).")");
+    
+    $res = $res->result();
+    foreach ($res as $sst) {
+        $shift_students[] = $sst->id;
+    }
+}
+    // echo "SELECT id from `shifts` where DATE_FORMAT(NOW(),'%H:%i:%s') > shift_start+INTERVAL 1 HOUR";
+    // print_r($shifts);exit;
+
+
+    $this->db->select('id,student_id')->from('student_session');
+    $this->db->where('session_id', $session_id);
+    $query = $this->db->get();
+    $absent_list = array();
+        // var_dump($query);
+
+    if($query->num_rows() > 0){
+        $sessions = $query->result_array();
+            // print_r($sessions);exit;
+
+        foreach ($sessions as $session) {
+           if(in_array($session['student_id'], $st_log_ids)){
+                //Attendance marked, don't do anything
+
+           }else{
+            if(!in_array($session['student_id'], $shift_students)){
+                continue;
+                // It means user is not in a shift till this time.
+            }
+                // Mark this as absent
+
+            $stuattendence = array();
+            $stuattendence['student_session_id'] = $session['id'];
+            $stuattendence['biometric_attendence'] = 1;
+            $stuattendence['date'] = $date;
+            $stuattendence['attendence_type_id'] = 4;
+            $stuattendence['is_active'] = 'no';
+            $stuattendence['remark'] = 'auto marked absent on biometric update';
+            
+
+            $this->db->where($stuattendence);
+            $q = $this->db->get('student_attendences');
+
+            if ($q->num_rows() > 0) {
+                continue;
+            }
+
+            $stuattendence['created_at'] = date('Y-m-d H:i:s');
+            $stuattendence['updated_at'] = date('Y-m-d H:i:s');
+
+
+            $absent_list[] = $stuattendence['student_session_id'];
+                        // exit;
+            $this->db->insert('student_attendences', $stuattendence);
+
+                    // $log_ids[] = $log['student_id'];
+            if($this->db->affected_rows() == 1){
+            }else{
+                    // print_r($this->db->error());
+            }
+
+        }
+    }
+
+
+    $date = date("m.d.Y");
+
+    if (!empty($absent_list)) {
+        $this->mailsmsconf->mailsms('absent_attendence', $absent_list, $date);
+        
+    }
+}
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 }

@@ -63,7 +63,7 @@
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             type: "POST",
-            url: base_url + "admin/language/editlanguage",
+            url: base_url + "wadmin/language/editlanguage",
             data: {'recordid': recordid, 'key_id': key_id, 'id': id, 'value': value, 'langid': langid},
             dataType: "json",
             success: function (data) {

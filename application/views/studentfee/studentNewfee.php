@@ -68,6 +68,7 @@ $language_name = $language["short_code"];
                 </div>
             </aside>
         </div></div>
+
     <!-- /.control-sidebar -->
     <section class="content">
         <div class="row">
@@ -135,6 +136,7 @@ $language_name = $language["short_code"];
                                                                 }
                                                             }
                                                             ?>
+                                                            
                                                         </td>
                                                         <?php 
                                 if ($sch_setting->rte) { ?> 
@@ -143,7 +145,11 @@ $language_name = $language["short_code"];
                                                         </td>
                                                     <?php } ?>
                                                     </tr>
-
+                                                    <tr>
+                                                        <!-- <th><?php echo $this->lang->line('package'); ?></th> -->
+                                                        <th><?php echo "Package"; ?></th>
+                                                        <td><?php echo $Package; ?></td>
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -156,49 +162,78 @@ $language_name = $language["short_code"];
                                 <div style="background: #dadada; height: 1px; width: 100%; clear: both; margin-bottom: 10px;"></div>
                             </div>
                         </div>
+                 
                         <div class="row">
                         <div class="col-md-12">
                             <!-- Horizontal Form -->
                             <div class="box box-primary">
                                 <div class="box-header ptbnull">
+
+
                                     <h3 class="box-title titlefix"><?php echo $this->lang->line('fees_master_list') . " : " . $this->setting_model->getCurrentSessionName(); ?></h3>
                                     <button type="button" class="btn btn-sm btn-warning collectSelected pull-right"  id="collect_fees" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.." autocomplete="off"><i class="fa fa-money"></i> Assign Fee</button>
-                                    <input type="hidden" id="student_session_id" name="student_session_id" id="" value="<?php echo $student_session_id; ?>">
+
+                                    <input type="hidden" id="student_session_id" name="student_session_id" value="<?php echo $student_session_id; ?>">
+                     
                                 </div><!-- /.box-header -->
 
+                                <div class="box-header ptbnull">
+                                <!-- <?php if (in_array($feemasterSingle->id, $resultlist, TRUE)){ ?>
+    <span>Rs.  </span><input type="number" name="amountSingle" id="" value="<?php echo $feemasterSingle->student_amount->amount; ?>">
+<?php } else{ ?>
+
+    <span>Rs.  </span><input type="number" name="amountSingle" id="" value="<?php echo $feegroup_result[0]->feetypes[0]->amount; ?>">
+
+    <?php  }?> -->
+
+    <span>Rs.  </span><input type="number" name="amountSingle" id="" value="">
+                                </div>
                                 <div class="box-body">
                                     <div class="download_label"><?php echo $this->lang->line('fees_master_list') . " : " . $this->setting_model->getCurrentSessionName(); ?></div>
                                     <div class="mailbox-messages">
                                     <div class="table-responsive">  
                                         <table class="table table-striped table-bordered table-hover example" id="input_table">
-                                            <thead>
+                                            
+                                        <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="checkbox mb0 mt0">
                                                             <label class="labelbold"><input type="checkbox" id="select_all"/> <?php echo $this->lang->line('all'); ?></label>
                                                         </div>
                                                     </th>
+
                                                     <th><?php echo $this->lang->line('fees_group'); ?></th>
+
                                                     <th><?php echo $this->lang->line('fees_code'); ?></th>
 
-                                                    <th class="text-right">Actual Fees</th>
-                                                    <th >Fee</th>
+                                                    <th><?php echo "Actual Fees"; ?></th>
+
+                                                    <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
+
+                                                    <!-- <th >Discount</th> -->
                                                 </tr>
                                             </thead>
+
+
                                             <tbody>
                                                 <?php
-                                                //print_r($feemasterList); exit;
-                                                foreach ($feemasterList as $feegroup) {
+                                                // print_r($feemasterList); exit;
+                                                foreach ($feemasterList as $key=> $feegroup) {
                                                     ?>
+                                                    
                                                     <tr class="<?php if (in_array($feegroup->id, $resultlist, TRUE)){echo "selected";} ?>">
+
+
                                                         <td>
-                                                            <input class="clicked" type="checkbox" onclick='handleClick(this);' name="feegroup_id[]" id="" value="<?php echo $feegroup->id; ?>" <?php if (in_array($feegroup->id, $resultlist)){echo "checked";} ?>>
+                                                            <input class="clicked" type="checkbox" onclick='handleClick(this);' name="feegroup_id[]" id="" data-fee_session_group_id="<?php echo $feegroup->id; ?>" value="<?php echo $feegroup->feetypes[0]->id; ?>" <?php if (in_array($feegroup->id, $resultlist)){echo "checked";} ?>>
                                                         </td>
+
+                                                        
                                                         <td class="mailbox-name">
                                                             <a href="#" data-toggle="popover" class="detail_popover"><?php echo $feegroup->group_name; ?></a>
-
-
                                                         </td>
+
+
 
 
                                                         <td class="mailbox-name">
@@ -217,12 +252,78 @@ $language_name = $language["short_code"];
                                                             </ul>
                                                         </td>
 
+
+                                                        <?php if($feegroup->student_amount->amount){
+                                                            if($feegroup->student_amount->amount != '0.00'){?>
+                                                        <td>
+                                                        <span>Rs.  </span><span><?php echo $feegroup->student_amount->amount; ?></span>
+                                                        </td>
+                                                        <?php } else { ?>
+                                                        <td><span>Rs.  </span><span><?php echo $feegroup->feetypes[0]->fee_type_amount; ?></span></td>
+                                                            <?php } ?>
+                                                        <?php 
+                                                        }
+                                                         else if ($feegroup->feetypes[0]->fee_type_amount && $feegroup->feetypes[0]->fee_type_amount != '0.00'){ ?>
+                                                            <td>
+                                                        <span>Rs.  </span><span><?php echo $feegroup->feetypes[0]->fee_type_amount; ?></span>
+                                                        </td>
+                                                            <?php } else{ ?>
+                                                                <td> <span>Rs.  </span><span><?php echo "0.00"; ?></span>  </td>
+                                                                <?php } ?>
+                                                        <td>
+                                                            <button data-diff="<?php echo $key+1; ?>" type = "button" class="diff <?php echo $key; ?>" title="<?php echo $this->lang->line('different'); ?>"><i class="fa fa-file"></i></button>
+                                                            
+                                                            <?php if($feegroup->student_amount->amount){
+                                                                if($feegroup->student_amount->amount != '0.00'){?>
+                                                            <span id="amountindividual_<?php echo $key+1; ?>"><span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->student_amount->amount; ?>"></span>
+                                                            <?php } elseif($feegroup->feetypes[0]->fee_type_amount && $feegroup->feetypes[0]->fee_type_amount != '0.00'){ ?>
+                                                                <span id="amountindividual_<?php echo $key+1; ?>" class = "ss-none"><span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->feetypes[0]->fee_type_amount; ?>"></span>
+                                                                <?php } else{ ?>
+                                                                    <span id="amountindividual_<?php echo $key+1; ?>" class = "ss-none"><span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->feetypes[0]->fee_type_amount; ?>"></span>
+                                                                    <?php } ?>
+                                                            <?php }
+                                                            elseif($feegroup->feetypes[0]->fee_type_amount && $feegroup->feetypes[0]->fee_type_amount != '0.00'){ ?>
+                                                                    <span id="amountindividual_<?php echo $key+1; ?>" class = "ss-none"><span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->feetypes[0]->fee_type_amount; ?>"></span>
+                                                               <?php }else{
+                                                                  ?>
+                                                            <span id="amountindividual_<?php echo $key+1; ?>" class = "ss-none"><span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->feetypes[0]->fee_type_amount; ?>"></span>
+                                                                <?php } ?>
+
+                                                                <?php if($feegroup->student_amount->amount){
+                                                                    if($feegroup->student_amount->amount != '0.00'){?>
+                                                                    <input type="hidden" name="amountCheck" id="amountCheck_<?php echo $key+1; ?>" value="1">
+                                                                    <?php } elseif($feegroup->feetypes[0]->fee_type_amount && $feegroup->feetypes[0]->fee_type_amount != '0.00'){ ?>
+                                                                        <input type="hidden" name="amountCheck" id="amountCheck_<?php echo $key+1; ?>" value="0">
+                                                                        <?php } else{ ?>
+                                                                            <input type="hidden" name="amountCheck" id="amountCheck_<?php echo $key+1; ?>" value="0">
+                                                                            <?php } ?>
+                                                            <?php }elseif($feegroup->feetypes[0]->fee_type_amount && $feegroup->feetypes[0]->fee_type_amount != '0.00'){?>
+                                                                <input type="hidden" name="amountCheck" id="amountCheck_<?php echo $key+1; ?>" value="0">
+                                                                <?php }else{ ?>
+                                                            <input type="hidden" name="amountCheck" id="amountCheck_<?php echo $key+1; ?>" value="0">
+                                                                <?php } ?>
+                                                        </td>
+                                                        <!-- <?php if (in_array($feegroup->id, $resultlist, TRUE)){ ?>
+
                                                         <td class="pull-right">
-                                                            <span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo  $feetype_value->amount; ?>" disabled>
+                                                       
+                                                            <span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feegroup->student_amount->amount; ?>">
                                                         </td>
-                                                        <td class=> 
-                                                            <span>Rs.  </span><input type="number" name="amount_discount" id="" value="<?php echo  (isset($resultlistinfo[$feegroup->id]))?$resultlistinfo[$feegroup->id]:0; ?>" min="0" max="<?php echo  $feetype_value->amount; ?>">
+
+                                                        <?php } else{ ?>
+
+                                                            <td class="pull-right">
+                                                         
+                                                            <span>Rs.  </span><input type="number" name="amount" id="" value="<?php echo $feetype_value->amount; ?>">
                                                         </td>
+
+                                                            <?php  }?> -->
+
+
+                                                        
+                                                        <!-- <td> 
+                                                            <span>Rs.  </span><input readonly type="number" class="amount_discount" name="amount_discount" id="amount_discount_<?php echo $feegroup->feetypes[0]->id; ?>" value="<?php echo  (isset($resultlistinfo[$feegroup->id]))?$resultlistinfo[$feegroup->id]:0; ?>" min="0" data-max="<?php echo  $feetype_value->amount; ?>" max="<?php echo  $feetype_value->amount; ?>">
+                                                        </td> -->
                                                     </tr>
                                                     <?php
                                                 }
@@ -255,8 +356,31 @@ $language_name = $language["short_code"];
 
 </div>
 
+
 <script type="text/javascript">
     $(document).ready(function () {
+        var check = $("input[name='feegroup_id[]']:checked").length;
+            if(check == 0){
+                $('#collect_fees').html('Save Changes');
+        }
+        else if(check != 0){
+            $('#collect_fees').html('Assign Fee');
+        }
+        
+        var indexes = -1;
+        // $("table#input_table tr").each(function(event) {
+        //     // alert($(this).val());  
+        //     ++indexes;  
+        //             var amountCheck = $(this).find('input[name="amountCheck"]').val();  
+        //             if(amountCheck == '1'){
+        //                 $('#amountindividual_'+indexes).removeClass('ss-none');
+        //             }
+        //             else{
+                      
+        //                 $('#amountindividual_'+indexes).addClass('ss-none');
+        //             }
+        //         });
+
     $(".date_fee").datepicker({
                         format: date_format,
                         autoclose: true,
@@ -296,6 +420,129 @@ $language_name = $language["short_code"];
 
 
 <script type="text/javascript">
+
+var indexing =0;
+$(document).on('click', '.diff', function () {
+    var diff_id = $(this).data('diff');
+    //   alert(diff_id);
+    var amountCheck =   $('#amountCheck_'+diff_id).val();
+    if(amountCheck == '0'){
+      $('#amountindividual_'+diff_id).removeClass('ss-none');
+      $('#amountCheck_'+diff_id).val('1');
+    }
+    else{
+     $('#amountindividual_'+diff_id).addClass('ss-none');   
+     $('#amountCheck_'+diff_id).val('0');
+    }
+});
+
+
+
+        ///////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////
+        $(document).on('click', '#collect_fees', function (e)
+        {   
+            // var confirm=confirm('Are You Sure?');
+            var check = $("input[name='feegroup_id[]']:checked").length;
+            // if(check == 0){
+            //     alert("Please check at least one fee group!!")
+            //     return;
+            // }
+            // else{
+            if (confirm('Are you sure ?')) {
+                var selected =[];
+                var student_session_id = $('#student_session_id').val();
+                var amount = $('input[name="amountSingle"]').val();
+                // if(amount == ''){
+                //     alert("Please enter amount");
+                //     return;
+                // }
+           
+                $("table#input_table tr.selected").each(function(event) {
+                    var amountCheck = $(this).find('input[name="amountCheck"]').val();
+                    if(amountCheck == '1'){
+                        var amount = $(this).find('input[name="amount"]').val();
+                        if(amount == ''){
+                        // alert("Please enter amount");
+                        // event.preventDefault();
+                        // return;
+                          amount = 0;
+                    }
+                    }
+                    else if(amountCheck == '0'){
+                       var amount = $('input[name="amountSingle"]').val();
+                       var amount2 = $(this).find('input[name="amount"]').val();
+                       if(amount == ''){
+                        if(amount2 != ''){
+                            amount = amount2;
+                        }else{
+                            amount = 0;
+                        //     alert("Please enter amount");
+                        // event.preventDefault();
+                        // return;
+                        }
+                    }
+                    }
+                    var fee_groups_feetype_id = $(this).find('input[name="feegroup_id[]"]').val();
+                    var fee_session_group_id = $(this).find('input[name="feegroup_id[]"]').data("fee_session_group_id");
+                    var amount_discount = $(this).find('input[name="amount_discount"]').val();
+                 
+                 
+               
+                    // exit(1);
+                    selected.push({fee_session_group_id:fee_session_group_id, fee_groups_feetype_id:fee_groups_feetype_id, amount:amount,student_session_id:student_session_id,amount_discount:amount_discount });
+                   
+                });
+            
+          
+                //     exit("2");
+                // console.log(selected);
+                if (selected.length === 0) {
+                    $.ajax({
+                    type: "POST",
+                    dataType: 'Json',
+                    url: "<?php echo site_url('studentfee/addfeegroup_student'); ?>",
+                    data: {student_session_id:student_session_id}, // serializes the form's elements.
+                    success: function (data)
+                    {
+                        if (data.status == "fail") {
+                            // var message = "";
+                           
+                            errorMsg(data.message);
+                        } else {
+                            successMsg(data.message);
+                        }
+
+                        this.button('reset');
+                    }
+                });
+} else {
+    $.ajax({
+                    type: "POST",
+                    dataType: 'Json',
+                    url: "<?php echo site_url('studentfee/addfeegroup_student'); ?>",
+                    data: {selected,student_session_id:student_session_id}, // serializes the form's elements.
+                    success: function (data)
+                    {
+                        if (data.status == "fail") {
+                            // var message = "";
+                           
+                            errorMsg(data.message);
+                        } else {
+                            successMsg(data.message);
+                        }
+
+                        this.button('reset');
+                    }
+                });
+}
+              
+            }
+        // }
+    });
+
+
+
     $(document).on('click', '.save_button', function (e) {
         var $this = $(this);
         $this.button('loading');
@@ -376,6 +623,16 @@ $language_name = $language["short_code"];
 
         return true;
     }
+
+
+    //////////////////////////////////////////////////////////////////
+    $(document).on('keyup', '.amount_discount', function (e) {
+        if(parseInt($(this).val()) > parseInt($(this).data("max"))){
+            $(this).val($(this).data("max"));
+            Popup("Discount value can't exceed Actual Fee");
+        }
+    });
+    ///////////////////////////////////////////////////////////////////////
     $(document).ready(function () {
         $('.delmodal').modal({
             backdrop: 'static',
@@ -671,7 +928,7 @@ $language_name = $language["short_code"];
         var dis_description = $('#dis_description').val();
 
         $.ajax({
-            url: '<?php echo site_url("admin/feediscount/applydiscount") ?>',
+            url: '<?php echo site_url("wadmin/feediscount/applydiscount") ?>',
             type: 'post',
             data: {
                 discount_payment_id: discount_payment_id,
@@ -725,6 +982,57 @@ $language_name = $language["short_code"];
         });
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         $(document).on('click', '.collectSelected', function () {
             var $this = $(this);
             var array_to_collect_fees = [];
@@ -771,43 +1079,102 @@ $language_name = $language["short_code"];
             });
 
         });
-        $(document).on('click', '#collect_fees', function ()
-        {   
-            // var confirm=confirm('Are You Sure?');
-            if (confirm('Are you sure ?')) {
-                var selected =[];
-                var student_session_id = $('#student_session_id').val();
-                $("table#input_table tr.selected").each(function() {
-                    var fee_session_group_id = $(this).find('input[name="feegroup_id[]"]').val();
-                    var amount_discount = $(this).find('input[name="amount_discount"]').val();
-                    var amount = $(this).find('input[name="amount"]').val();
-                    selected.push({fee_session_group_id: fee_session_group_id, amount: amount,student_session_id:student_session_id,amount_discount: amount_discount });
-                });
-                $.ajax({
-                    type: "POST",
-                    dataType: 'Json',
-                    url: "<?php echo site_url('studentfee/addfeegroup_student'); ?>",
-                    data: {selected,student_session_id:student_session_id}, // serializes the form's elements.
-                    success: function (data)
-                    {
-                        if (data.status == "fail") {
-                            var message = "";
-                            $.each(data.error, function (index, value) {
 
-                                message += value;
-                            });
-                            errorMsg(message);
-                        } else {
-                            successMsg(data.message);
-                        }
 
-                        this.button('reset');
-                    }
-                });
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     });
 
-    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     $(function () {
         $(document).on('change', "#discount_group", function () {
             var amount = $('option:selected', this).data('disamount');
@@ -862,13 +1229,29 @@ $language_name = $language["short_code"];
         e.preventDefault(); // avoid to execute the actual submit of the form.
     });
 
+    //////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////
     $("#select_all").change(function () {  //"select all" change 
         $('input:checkbox').not(this).prop('checked', this.checked);
         // $(".checkbox").prop('checked', $(this).prop("checked")); //change all ".checkbox" checked status
     });
+
+
+
+
+
+
     function handleClick(cb) {
         // display("Clicked, new value = " + cb.checked);
-        //alert('hiiii');
+        // alert('hiiii');
+        var check = $("input[name='feegroup_id[]']:checked").length;
+            if(check == 0){
+                $('#collect_fees').html('Save Changes');
+        }
+        else if(check != 0){
+            $('#collect_fees').html('Assign Fee');
+        }
+
         $(cb).closest('tr').find('input[type="number"]').prop('required', true);
         if($(cb).is(':checked'))
         {
@@ -879,4 +1262,9 @@ $language_name = $language["short_code"];
             $(cb).closest('tr').removeClass("selected");
         }
     }
+
+
+
+
+
 </script>

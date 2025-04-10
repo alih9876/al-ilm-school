@@ -18,7 +18,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             </div>  
                             <div class="col-md-8 ">
                                 <div class="btn-group pull-right">
-                                    <a href="<?php echo base_url() ?>admin/payroll" type="button" class="btn btn-primary btn-xs">
+                                    <a href="<?php echo base_url(); ?>wadmin/payroll" type="button" class="btn btn-primary btn-xs">
                                         <i class="fa fa-arrow-left"></i> </a>
                                 </div>
                             </div>
@@ -146,7 +146,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                     </div>
                     <!-- /.box-body -->
-                    <form class="form-horizontal" action="<?php echo site_url('admin/payroll/payslip') ?>" method="post"  id="employeeform">
+                    <form class="form-horizontal" action="<?php echo site_url('wadmin/payroll/payslip') ?>" method="post"  id="employeeform">
                         <div class="box-header">
                             <div class="row display-flex">
                                 <div class="col-md-4 col-sm-4">

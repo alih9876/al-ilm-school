@@ -30,7 +30,7 @@
                                 <?php echo $this->customlib->getCSRF(); ?>
                         <!-- /.tab-pane -->
                         <div class="tab-pane active" id="tab_3">
-                            <form role="form"  enctype="multipart/form-data" action="<?php echo site_url('admin/print_headerfooter/edit') ?>" class="" method="post">
+                            <form role="form"  enctype="multipart/form-data" action="<?php echo site_url('wadmin/print_headerfooter/edit') ?>" class="" method="post">
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
@@ -62,7 +62,7 @@
                         <!-- /.tab-pane -->
 
                         <div class="tab-pane" id="tab_4">
-                            <form role="form" action="<?php echo site_url('admin/print_headerfooter/edit') ?>" class="" enctype="multipart/form-data" method="post">
+                            <form role="form" action="<?php echo site_url('wadmin/print_headerfooter/edit') ?>" class="" enctype="multipart/form-data" method="post">
                                 <div class="row">
                                   <div class="col-md-12">     
                                      <div class="form-group">

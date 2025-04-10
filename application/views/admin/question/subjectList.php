@@ -86,7 +86,7 @@
             <div class="modal-body" style="max-height: 300px;overflow: auto;">
 
                 <div class="row">
-                    <form method="post" id="auto_exam_form" action="<?php echo base_url()?>admin/question/qprint">
+                    <form method="post" id="auto_exam_form" action="<?php echo base_url()?>wadmin/question/qprint">
                         <input type="hidden" name="subject_name" value="0" id="subject_name">
                         <input type="hidden" name="subject_id" value="0" id="subject_id">
                         <div class="col-md-12 col-sm-12">

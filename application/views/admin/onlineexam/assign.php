@@ -10,7 +10,7 @@
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
                     <div class="box-body">
-                        <form role="form" action="<?php echo site_url('admin/onlineexam/assign/' . $id) ?>" method="post" class="row">
+                        <form role="form" action="<?php echo site_url('wadmin/onlineexam/assign/' . $id) ?>" method="post" class="row">
 
                             <?php echo $this->customlib->getCSRF(); ?>
                           
@@ -59,7 +59,7 @@
 
                     </div>
                 
-                <form method="post" action="<?php echo site_url('admin/onlineexam/addstudent') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/onlineexam/addstudent') ?>" id="assign_form">
 
 
                     <?php

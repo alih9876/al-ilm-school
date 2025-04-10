@@ -32,7 +32,7 @@ class Feetype extends Admin_Controller {
             );
             $this->feetype_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">FeesGroup added successfully</div>');
-            redirect('admin/feetype/index');
+            redirect('wadmin/feetype/index');
         }
         $feegroup_result = $this->feetype_model->get();
         $data['feetypeList'] = $feegroup_result;
@@ -45,7 +45,7 @@ class Feetype extends Admin_Controller {
     function delete($id) {
         $data['title'] = 'Fees Master List';
         $this->feetype_model->remove($id);
-        redirect('admin/feetype/index');
+        redirect('wadmin/feetype/index');
     }
 
     function edit($id) {
@@ -73,7 +73,7 @@ class Feetype extends Admin_Controller {
             );
             $this->feetype_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">Feetype updated successfully</div>');
-            redirect('admin/feetype/index');
+            redirect('wadmin/feetype/index');
         }
     }
 

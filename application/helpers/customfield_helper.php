@@ -4,9 +4,55 @@ if (!defined('BASEPATH')) {
     exit('No direct script access allowed');
 }
 
+
+if (!function_exists('get_student_whatsapp_number')) {
+
+    function get_student_whatsapp_number($student_id,$belongs_to) {
+        $Whatsapp_number = null;
+        $CI = &get_instance();
+        $CI->db->from('custom_fields');
+        $CI->db->where('belong_to', $belongs_to);
+        $CI->db->where('name', 'Father whatsapp');
+        $CI->db->order_by('custom_fields.belong_to','asc');
+        $CI->db->order_by('custom_fields.weight','asc');
+        $query = $CI->db->get();
+        $result = $query->row_array();
+        if(!empty($result)){
+            $custom_field_id = $result['id'];
+            $CI = &get_instance();
+            $CI->db->from('custom_field_values');
+            $CI->db->where('belong_table_id', $student_id);
+            $CI->db->where('custom_field_id', $custom_field_id);
+            $CI->db->order_by('custom_field_values.id','asc');
+            $query = $CI->db->get();
+            $result2 = $query->row_array();
+            if(!empty($result2)){
+                $custom_field_value = $result2['field_value'];
+                if($custom_field_value != '' && $custom_field_value != null){
+                    $Whatsapp_number = $custom_field_value;
+                }
+                else{
+                    $Whatsapp_number = null;
+                }
+            }
+            else{
+                //////////
+                $Whatsapp_number = null;
+            }
+        }
+        else{
+            //////////
+            $Whatsapp_number = null;
+        }
+        return $Whatsapp_number;
+    }
+
+}
 if (!function_exists('display_custom_fields')) {
 
-    function display_custom_fields($belongs_to, $rel_id = false, $where = array()) {
+    function display_custom_fields($belongs_to, $rel_id = false, $where = array(),$is_add = '0') {
+        // print_r($is_add);
+        // exit;
         $CI = &get_instance();
         $CI->db->from('custom_fields');
         $CI->db->where('belong_to', $belongs_to);
@@ -15,13 +61,14 @@ if (!function_exists('display_custom_fields')) {
         $query = $CI->db->get();
         $result = $query->result_array();
         $fields_html = '';
-       
         foreach ($result as $result_key => $field) {
 
             $type = $field['type'];
-
+            $is_editable = $field['editable'];
+            // print_r( $is_editable);
             $label = ucfirst($field['name']);
-            $field_name = 'custom_fields[' . $field['belong_to'] . '][' . $field['id'] . ']';
+            // $field_name = 'custom_fields[' . $field['belong_to'] . '][' . $field['id'] . ']';
+            $field_name = 'custom_fields[' . $field['belong_to'] . '][' . $field['id'] . '][' . $is_editable . ']';
             if ($field['bs_column'] == '' || $field['bs_column'] == 0) {
                 $field['bs_column'] = 12;
             }
@@ -39,38 +86,38 @@ if (!function_exists('display_custom_fields')) {
             $fields_html .= '<div class="col-md-' . $field['bs_column'] . '">';
             if ($field['type'] == 'input' || $field['type'] == 'number') {
                 $type = $field['type'] == 'input' ? 'text' : 'number';
-                $fields_html .= render_input_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_input_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'textarea') {
-                $fields_html .= render_textarea_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_textarea_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'select') {
 
                 $options = optionSplit($field['field_values']);
 
 
-                $fields_html .= render_select_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_select_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'multiselect') {
                 $options = optionSplit($field['field_values']);
-                $fields_html .= render_multiselect_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_multiselect_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'checkbox') {
 
                 $options = optionSplit($field['field_values']);
-                $fields_html .= render_checkbox_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_checkbox_field($field_name, $options, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'date_picker') {
 
                 $type = $field['type'];
-                $fields_html .= render_date_picker_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_date_picker_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'date_picker_time') {
 
                 $type = $field['type'];
-                $fields_html .= render_date_picker_time_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_date_picker_time_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'colorpicker') {
 
                 $type = $field['type'];
-                $fields_html .= render_colorpicker_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_colorpicker_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             } elseif ($field['type'] == 'link') {
 
                 $type = $field['type'];
-                $fields_html .= render_link_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation']);
+                $fields_html .= render_link_field($field_name, $label, $value, $type, $input_class,$field['belong_to'],$field['id'],$field['validation'],$is_editable,$is_add);
             }
             $fields_html .= '</div>';
         }
@@ -78,13 +125,15 @@ if (!function_exists('display_custom_fields')) {
         return $fields_html;
     }
 
-    function render_input_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_input_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
 
         if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+         
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
         }
         if (!empty($input_class)) {
             $input_class = ' ' . $input_class;
@@ -99,46 +148,67 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
-        $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
-
-        $input .= '<span class="text-danger">' . form_error($name) . '</span>';
-        $input .= '</div>';
-
-
-        return $input;
-    }
-
-    function render_textarea_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
-        $input = '';
-        $_form_group_attr = '';
-        $_input_attrs = '';
-        if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+        if($is_editable == '1'){
+            $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
         }
-        if (!empty($input_class)) {
-            $input_class = ' ' . $input_class;
+        else{
+            if($is_add == '1'){
+                $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
+            }
+            else{
+            $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '" disabled>';
+            }
         }
-
-        $input .= '<div class="form-group">';
-
-        if ($label != '') {
-            $input .= '<label for="' . $name . '" class="control-label">' . $label . '</label>';
-        }
-
-        if($validation){
-            $input.="<small class='req'> *</small>";
-        }
-        $input .= '<textarea id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' >' . $value . '</textarea>';
-
-        $input .= '<span class="text-danger">' . form_error($name) . '</span>';
-        $input .= '</div>';
-
-
-        return $input;
-    }
-
-    function render_select_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
      
+
+        $input .= '<span class="text-danger">' . form_error($name) . '</span>';
+        $input .= '</div>';
+
+
+        return $input;
+    }
+
+    function render_textarea_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
+      
+        $input = '';
+        $_form_group_attr = '';
+        $_input_attrs = '';
+        if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
+        }
+        if (!empty($input_class)) {
+            $input_class = ' ' . $input_class;
+        }
+
+        $input .= '<div class="form-group">';
+
+        if ($label != '') {
+            $input .= '<label for="' . $name . '" class="control-label">' . $label . '</label>';
+        }
+
+        if($validation){
+            $input.="<small class='req'> *</small>";
+        }
+        if($is_editable == '1'){
+        $input .= '<textarea id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' >' . $value . '</textarea>';
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<textarea id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' >' . $value . '</textarea>';
+            }
+            else{
+        $input .= '<textarea id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" disabled ' . $_input_attrs . ' >' . $value . '</textarea>';   
+            }
+    }
+        $input .= '<span class="text-danger">' . form_error($name) . '</span>';
+        $input .= '</div>';
+
+
+        return $input;
+    }
+
+    function render_select_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
@@ -156,7 +226,18 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
+        if($is_editable == '1'){
         $input .= '<select id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . '>';
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<select id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . '>';
+                }
+                else{
+            // print_r($is_editable);
+         $input .= '<select id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" disabled ' . $_input_attrs . '>';  
+                }
+        }
         $input .= '<option value="">Select</option>';
         foreach ($options as $option_key => $option_value) {
         $input .= '<option value="' . $option_value . '" '. set_select($name, $option_value, (set_value($name,$value) == $option_value ) ? TRUE: FALSE ).'>' . $option_value . '</option>';
@@ -168,7 +249,7 @@ if (!function_exists('display_custom_fields')) {
         return $input;
     }
 
-    function render_multiselect_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_multiselect_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
@@ -186,7 +267,18 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
-        $input .= '<select id="' . $name . '" name="' . $name . '[]" class="form-control' . $input_class . '" ' . $_input_attrs . ' multiple  >' . $value . '>';
+        if($is_editable == '1'){
+            $input .= '<select id="' . $name . '" name="' . $name . '[]" class="form-control' . $input_class . '" ' . $_input_attrs . ' multiple  >' . $value . '>';
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<select id="' . $name . '" name="' . $name . '[]" class="form-control' . $input_class . '" ' . $_input_attrs . ' multiple  >' . $value . '>';
+            }
+            else{
+            $input .= '<select id="' . $name . '" name="' . $name . '[]" class="form-control' . $input_class . '" disabled ' . $_input_attrs . ' multiple  >' . $value . '>'; 
+            }
+        }
+     
         $input .= '<option value="">Select</option>';
         foreach ($options as $option_key => $option_value) {
 
@@ -217,7 +309,7 @@ if (!function_exists('display_custom_fields')) {
         return $input;
     }
 
-    function render_checkbox_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_checkbox_field($name, $options, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
      
 
         $input = '';
@@ -253,7 +345,17 @@ if (!function_exists('display_custom_fields')) {
            } 
                 $input .= '<label class="checkbox-inline">';
           
+                if($is_editable == '1'){
             $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '[]"  value="' . $option_value . '" '.set_checkbox($name, $option_value,  $chk_status).'>' . $option_value . '</label>';
+                }
+                else{
+                    if($is_add == '1'){
+                        $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '[]"  value="' . $option_value . '" '.set_checkbox($name, $option_value,  $chk_status).'>' . $option_value . '</label>';
+                            }
+                            else{
+                    $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '[]"  value="' . $option_value . '" disabled '.set_checkbox($name, $option_value,  $chk_status).'>' . $option_value . '</label>';     
+                }
+                }
             $input .= '</label>';
         }
 
@@ -263,12 +365,13 @@ if (!function_exists('display_custom_fields')) {
         return $input;
     }
 
-    function render_date_picker_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_date_picker_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
         if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
         }
         if (!empty($input_class)) {
             $input_class = ' ' . $input_class;
@@ -283,8 +386,17 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
+        if($is_editable == '1'){
         $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control date' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
-
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control date' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
+                }
+                else{
+        $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control date' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '" disabled>';   
+                }
+    }
         $input .= '<span class="text-danger">' . form_error($name) . '</span>';
         $input .= '</div>';
 
@@ -292,12 +404,13 @@ if (!function_exists('display_custom_fields')) {
         return $input;
     }
 
-    function render_date_picker_time_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_date_picker_time_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
         if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
         }
         if (!empty($input_class)) {
             $input_class = ' ' . $input_class;
@@ -312,8 +425,17 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
+        if($is_editable == '1'){
         $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control datetime' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
-
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control datetime' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
+                }
+                else{
+            $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control datetime' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '" disabled>';    
+                }
+        }
         $input .= '<span class="text-danger">' . form_error($name) . '</span>';
         $input .= '</div>';
 
@@ -321,12 +443,13 @@ if (!function_exists('display_custom_fields')) {
         return $input;
     }
 
-    function render_colorpicker_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+    function render_colorpicker_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
         if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
         }
         if (!empty($input_class)) {
             $input_class = ' ' . $input_class;
@@ -341,8 +464,17 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
+        if($is_editable == '1'){
         $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control color' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
-
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control color' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
+                }
+                else{
+        $input .= '<input  id="' . $name . '" name="' . $name . '" class="form-control color' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '" disabled>'; 
+                }
+    }
         $input .= '<span class="text-danger">' . form_error($name) . '</span>';
         $input .= '</div>';
 
@@ -352,13 +484,14 @@ if (!function_exists('display_custom_fields')) {
 
 
 
-        function render_link_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation) {
+        function render_link_field($name, $label = '', $value = '', $type = 'text', $input_class = '',$belong_to,$field_id,$validation,$is_editable,$is_add) {
         $input = '';
         $_form_group_attr = '';
         $_input_attrs = '';
 
         if(isset($_POST['custom_fields'][$belong_to][$field_id])) {
-        $value=$_POST['custom_fields'][$belong_to][$field_id];
+        // $value=$_POST['custom_fields'][$belong_to][$field_id];
+        $value=$_POST['custom_fields'][$belong_to][$field_id][$is_editable];
         }
         if (!empty($input_class)) {
             $input_class = ' ' . $input_class;
@@ -373,8 +506,17 @@ if (!function_exists('display_custom_fields')) {
         if($validation){
             $input.="<small class='req'> *</small>";
         }
+        if($is_editable == '1'){
         $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
-
+        }
+        else{
+            if($is_add == '1'){
+                $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '">';
+                }
+                else{
+            $input .= '<input type="' . $type . '" id="' . $name . '" name="' . $name . '" class="form-control' . $input_class . '" ' . $_input_attrs . ' value="' . $value . '" disabled>';  
+                }
+        }
         $input .= '<span class="text-danger">' . form_error($name) . '</span>';
         $input .= '</div>';
 

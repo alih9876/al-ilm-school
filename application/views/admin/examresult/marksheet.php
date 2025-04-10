@@ -14,7 +14,7 @@
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examresult/marksheet') ?>" method="post" class="row">
+                        <form role="form" action="<?php echo site_url('wadmin/examresult/marksheet') ?>" method="post" class="row">
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="col-sm-6 col-lg-4 col-md-4">
@@ -134,7 +134,7 @@
                 <?php
                 if (isset($studentList)) {
                     ?>
-                    <form method="post" action="<?php echo base_url('admin/examresult/printmarksheet') ?>" id="printMarksheet">
+                    <form method="post" action="<?php echo base_url('wadmin/examresult/printmarksheet') ?>" id="printMarksheet">
 <input type="hidden" name="marksheet_template" value="<?php echo $marksheet_template;?>">
 
                         
@@ -256,7 +256,7 @@
 
     //         $.ajax({
     //             type: "POST",
-    //             url: baseurl + "admin/examgroup/getExamGroupByClassSection",
+    //             url: baseurl + "wadmin/examgroup/getExamGroupByClassSection",
     //             data: {'class_id': class_id, "section_id": section_id, "session_id": session_id},
     //             dataType: "JSON",
     //             beforeSend: function () {
@@ -326,7 +326,7 @@
 
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/examgroup/getExamByExamgroup",
+                url: base_url + "wadmin/examgroup/getExamByExamgroup",
                 data: {'exam_group_id': exam_group_id},
                 dataType: "json",
                 beforeSend: function () {

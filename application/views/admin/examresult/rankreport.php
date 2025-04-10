@@ -15,7 +15,7 @@
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examresult/rankreport') ?>" method="post">
+                        <form role="form" action="<?php echo site_url('wadmin/examresult/rankreport') ?>" method="post">
 
                             <?php echo $this->customlib->getCSRF(); ?>
 
@@ -526,7 +526,7 @@
 
                                                                         $.ajax({
                                                                             type: "POST",
-                                                                            url: base_url + "admin/examgroup/getExamByExamgroup",
+                                                                            url: base_url + "wadmin/examgroup/getExamByExamgroup",
                                                                             data: {'exam_group_id': exam_group_id},
                                                                             dataType: "json",
                                                                             beforeSend: function () {

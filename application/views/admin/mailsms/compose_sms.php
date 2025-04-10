@@ -46,7 +46,7 @@
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_group">
-                            <form action="<?php echo site_url('admin/mailsms/send_group_sms') ?>" method="post" id="group_form">
+                            <form action="<?php echo site_url('wadmin/mailsms/send_group_sms') ?>" method="post" id="group_form">
                                 <!-- /.box-header -->
                                 <div class="box-body">
                                     <div class="row">
@@ -118,7 +118,7 @@ foreach ($roles as $role_key => $role_value) {
                         </div>
                         <!-- /.tab-pane -->
                         <div class="tab-pane" id="tab_perticular">
-                            <form action="<?php echo site_url('admin/mailsms/send_individual_sms') ?>" method="post" id="individual_form">
+                            <form action="<?php echo site_url('wadmin/mailsms/send_individual_sms') ?>" method="post" id="individual_form">
 
                                 <!-- /.box-header -->
                                 <div class="box-body">
@@ -214,7 +214,7 @@ foreach ($roles as $role_key => $role_value) {
                             </form>
                         </div>
                         <div class="tab-pane" id="tab_class">
-                            <form action="<?php echo site_url('admin/mailsms/send_class_sms') ?>" method="post" id="class_form">
+                            <form action="<?php echo site_url('wadmin/mailsms/send_class_sms') ?>" method="post" id="class_form">
 
                                 <div class="box-body">
                                     <div class="row">
@@ -286,7 +286,7 @@ if (set_value('class_id') == $class['id']) {
                             </form>
                         </div>
                          <div class="tab-pane" id="tab_birthday">
-                            <form action="<?php echo site_url('admin/mailsms/send_birthday_sms') ?>" method="post" id="birthday_form">
+                            <form action="<?php echo site_url('wadmin/mailsms/send_birthday_sms') ?>" method="post" id="birthday_form">
 
                                 <!-- /.box-header -->
                                 <div class="box-body">
@@ -432,7 +432,7 @@ foreach ($birthDaysList['staff'] as $staff_key => $staff_value) {
 
             $.ajax({
                 type: "POST",
-                url: "<?php echo site_url('admin/mailsms/search') ?>",
+                url: "<?php echo site_url('wadmin/mailsms/search') ?>",
                 data: {'keyword': $(this).val(), 'category': category_selected},
                 dataType: 'JSON',
                 beforeSend: function () {

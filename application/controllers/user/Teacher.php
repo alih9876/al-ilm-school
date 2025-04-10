@@ -117,7 +117,7 @@ class Teacher extends Student_Controller
             $ids = implode(",", $array);
             $this->teachersubject_model->deleteBatch($ids);
             $this->session->set_flashdata('msg', '<div class="alert alert-success">Record Updated Successfully!!!</div>');
-            redirect('admin/teacher/assignTeacher');
+            redirect('wadmin/teacher/assignTeacher');
         }
     }
 
@@ -144,7 +144,7 @@ class Teacher extends Student_Controller
     {
         $data['title'] = 'Teacher List';
         $this->teacher_model->remove($id);
-        redirect('admin/teacher/index');
+        redirect('wadmin/teacher/index');
     }
 
     public function create()
@@ -187,7 +187,7 @@ class Teacher extends Student_Controller
                 $this->student_model->add($data_img);
             }
             $this->session->set_flashdata('msg', '<div teacher="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/teacher/index');
+            redirect('wadmin/teacher/index');
         }
     }
 
@@ -264,7 +264,7 @@ class Teacher extends Student_Controller
                 $this->student_model->add($data_img);
             }
             $this->session->set_flashdata('msg', '<div teacher="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/teacher/index');
+            redirect('wadmin/teacher/index');
         }
     }
 

@@ -104,7 +104,7 @@
                         <h3 class="box-title"><?php echo $this->lang->line('add_menu_item'); ?></h3>
                     </div><!-- /.box-header -->
                     <!-- form start -->
-                    <form id="form1" action="<?php echo site_url('admin/front/menus/additem/' . urlencode($result['slug'])); ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/front/menus/additem/' . urlencode($result['slug'])); ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <input type="hidden" name="menu_id" value="<?php echo $result['id'] ?>">
                             <?php if ($this->session->flashdata('msg')) { ?>
@@ -171,7 +171,7 @@
                     <div class="box-header ptbnull">
                         <h3 class="box-title titlefix"><?php echo $this->lang->line('menu_item_list'); ?></h3>
                     </div><!-- /.box-header -->
-                    <form id="form1" action="<?php echo site_url('admin/front/menus/update') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                    <form id="form1" action="<?php echo site_url('wadmin/front/menus/update') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <div class="mailbox-controls">
                                 <div class="pull-right">
@@ -199,7 +199,7 @@
 
 
                                                         <span class="pull-right">
-                                                            <a href="<?php echo site_url('admin/front/menus/edititem/' . $menu['slug'] . "/" . $top_menu) ?>" class="btn btn-xs" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>    
+                                                            <a href="<?php echo site_url('wadmin/front/menus/edititem/' . $menu['slug'] . "/" . $top_menu) ?>" class="btn btn-xs" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>    
                                                             <a href="#" class="btn btn-xs" title="<?php echo $this->lang->line('delete'); ?>" data-id="<?php echo $menu['id']; ?>" id="deleteItem" data-toggle="modal" data-target="#confirm-delete"><i class="fa fa-remove"></i></a>
                                                         </span>
 
@@ -218,7 +218,7 @@
                                                                         <?php echo $submenu_value['menu']; ?>
 
                                                                         <span class="pull-right">
-                                                                            <a href="<?php echo site_url('admin/front/menus/edititem/' . $submenu_value['slug'] . "/" . $top_menu) ?>" class="btn btn-xs" title="Edit Item"><i class="fa fa-pencil"></i></a>  
+                                                                            <a href="<?php echo site_url('wadmin/front/menus/edititem/' . $submenu_value['slug'] . "/" . $top_menu) ?>" class="btn btn-xs" title="Edit Item"><i class="fa fa-pencil"></i></a>  
                                                                             <a href="#" class="btn btn-xs" title="Delete Item" data-id="<?php echo $submenu_value['id']; ?>" id="deleteItem" data-toggle="modal" data-target="#confirm-delete"><i class="fa fa-remove"></i></a>
                                                                         </span>
 
@@ -272,7 +272,7 @@
 
             $.ajax({
                 type: "post",
-                url: '<?php echo site_url("admin/front/menus/deleteMenuItem") ?>',
+                url: '<?php echo site_url("wadmin/front/menus/deleteMenuItem") ?>',
                 dataType: 'JSON',
                 data: {'id': id},
                 beforeSend: function () {
@@ -333,7 +333,7 @@
             toleranceElement: '> div',
             update: function () {
                 var list = $(this).nestedSortable('toHierarchy');
-                var urls = baseurl + "admin/front/menus/updateMenu";
+                var urls = baseurl + "wadmin/front/menus/updateMenu";
                 $.ajax({
                     url: urls,
                     type: 'post',

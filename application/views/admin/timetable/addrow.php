@@ -4,7 +4,7 @@
 <div class="row clearfix">
     <div class="col-md-12 column">
         <a id="add_row" class="addrow addbtnright btn btn-primary btn-sm pull-right"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add') . " " . $this->lang->line('new'); ?></a>
-        <form method="POST" action="<?php echo site_url('admin/timetable/savetimetable'); ?>" id="form_<?php echo $day; ?>" class="commentForm autoscroll">
+        <form method="POST" action="<?php echo site_url('wadmin/timetable/savetimetable'); ?>" id="form_<?php echo $day; ?>" class="commentForm autoscroll">
             <?php
 //print_r($subject);
             ?>
@@ -255,7 +255,7 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: base_url + "admin/timetable/savegroup",
+                    url: base_url + "wadmin/timetable/savegroup",
                     data: $('#form_' + form_id).serialize(),
                     dataType: 'json',
                     beforeSend: function () {

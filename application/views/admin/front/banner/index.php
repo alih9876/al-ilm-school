@@ -92,7 +92,7 @@
             $('.modal-media-body').html("");
             $.ajax({
                 type: "POST",
-                url: baseurl + "admin/front/media/getMedia",
+                url: baseurl + "wadmin/front/media/getMedia",
                 dataType: 'text',
                 data: {},
                 beforeSend: function () {
@@ -130,7 +130,7 @@
                 if (content_type === "image/gif" || content_type === "image/jpeg" || content_type === "image/png") {
                     $.ajax({
                         type: "POST",
-                        url: baseurl + "admin/front/banner/add",
+                        url: baseurl + "wadmin/front/banner/add",
                         dataType: 'json',
                         data: {'content_id': content_id},
                         beforeSend: function () {
@@ -193,7 +193,7 @@
         if (result==true) {
            $.ajax({
                     type: "POST",
-                    url: baseurl + "admin/front/banner/remove",
+                    url: baseurl + "wadmin/front/banner/remove",
                     dataType: 'json',
                     data: {'content_id': content_id},
                     beforeSend: function () {

@@ -9,7 +9,7 @@
             <div class="col-md-12">
                 <div class="box box-primary">
                     <br/>
-                    <form action="<?php echo site_url('admin/admin/changepass') ?>"  id="passwordform" name="passwordform" method="post" data-parsley-validate="" class="form-horizontal form-label-left" novalidate="">
+                    <form action="<?php echo site_url('wadmin/admin/changepass') ?>"  id="passwordform" name="passwordform" method="post" data-parsley-validate="" class="form-horizontal form-label-left" novalidate="">
                         <?php if ($this->session->flashdata('msg')) { ?>
                             <?php echo $this->session->flashdata('msg') ?>
                         <?php } ?>                      

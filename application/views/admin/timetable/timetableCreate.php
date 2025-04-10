@@ -51,7 +51,7 @@
                         <div class="box-tools pull-right">
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/timetable/create') ?>" method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url('wadmin/timetable/create') ?>" method="post" accept-charset="utf-8">
                         <div class="box-body">
 
                             <?php echo $this->customlib->getCSRF(); ?>
@@ -203,7 +203,7 @@
                         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                         $.ajax({
                             type: "POST",
-                            url: base_url + "admin/subjectgroup/getGroupByClassandSection",
+                            url: base_url + "wadmin/subjectgroup/getGroupByClassandSection",
                             data: {'class_id': class_id, 'section_id': section_id},
                             dataType: "json",
                             success: function (data) {
@@ -255,7 +255,7 @@
                         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                         $.ajax({
                             type: "POST",
-                            url: base_url + "admin/subjectgroup/getGroupByClassandSection",
+                            url: base_url + "wadmin/subjectgroup/getGroupByClassandSection",
                             data: {'class_id': class_id, 'section_id': section_id},
                             dataType: "json",
                             success: function (data) {
@@ -291,7 +291,7 @@
 
                     $.ajax({
                         type: 'POST',
-                        url: base_url + "admin/timetable/getBydategroupclasssection",
+                        url: base_url + "wadmin/timetable/getBydategroupclasssection",
                         data: {'day': ajax_data.day, 'class_id': ajax_data.c, 'section_id': ajax_data.s, 'subject_group_id': ajax_data.group},
                         dataType: 'json',
                         beforeSend: function () {

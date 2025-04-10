@@ -4,6 +4,250 @@ if (!defined('BASEPATH')) {
     exit('No direct script access allowed');
 }
 
+if (!function_exists(' getNetFineAmount')) {
+    function getNetFineAmount($amount) {
+        $CI =& get_instance();
+        $sch_setting_detail =  $CI->setting_model->getSetting();
+        $fine_type = $sch_setting_detail->fine_type;
+        $fine_value = $sch_setting_detail->fine_value;
+        if( $fine_type &&  $fine_value){
+            if($fine_type == "Absolute"){
+                $temp_net_fine = $fine_value;
+                $net_fine = number_format($temp_net_fine, 2, '.', '');
+            }
+            else{
+                $temp_1 = $fine_value/100;
+                $temp_net_fine = $amount * $temp_1;
+                $net_fine = number_format($temp_net_fine, 2, '.', '');
+            }
+       }
+       else{
+        $fine_type = "Percentage";
+        $fine_value = 1;
+        $temp_1 = $fine_value/100;
+        $temp_net_fine = $amount * $temp_1;
+        $net_fine = number_format($temp_net_fine, 2, '.', '');
+       }
+       $net_fine_amount =  number_format($net_fine+ $amount,2,'.','');
+       return  $net_fine_amount;
+    }
+
+}
+
+if (!function_exists(' number_to_words_updated')) {
+    function convert_number_to_words($number) {
+        $hyphen = ' ';
+        $conjunction = ' and ';
+        $separator = ' ';
+        $negative = 'negative ';
+        $decimal = ' and Cents ';
+
+        $dictionary = array(
+            0 => 'Zero',
+            1 => 'One',
+            2 => 'Two',
+            3 => 'Three',
+            4 => 'Four',
+            5 => 'Five',
+            6 => 'Six',
+            7 => 'Seven',
+            8 => 'Eight',
+            9 => 'Nine',
+            10 => 'Ten',
+            11 => 'Eleven',
+            12 => 'Twelve',
+            13 => 'Thirteen',
+            14 => 'Fourteen',
+            15 => 'Fifteen',
+            16 => 'Sixteen',
+            17 => 'Seventeen',
+            18 => 'Eighteen',
+            19 => 'Nineteen',
+            20 => 'Twenty',
+            30 => 'Thirty',
+            40 => 'Fourty',
+            50 => 'Fifty',
+            60 => 'Sixty',
+            70 => 'Seventy',
+            80 => 'Eighty',
+            90 => 'Ninety',
+            100 => 'Hundred',
+            1000 => 'Thousand',
+            1000000 => 'Million',
+        );
+
+
+        if (!is_numeric($number)) {
+            return false;
+        }
+    
+        
+      
+
+        if ($number < 0) {
+            return $negative . convert_number_to_words(abs($number));
+        }
+    
+        $string = $fraction = null;
+    
+
+        if (strpos($number, '.') !== false) {
+            list($number, $fraction) = explode('.', $number);
+        }
+
+
+        switch (true) {
+            case $number < 21:
+                $string = $dictionary[$number];
+                break;
+            case $number < 100:
+                $tens = ((int)($number / 10)) * 10;
+                $units = $number % 10;
+                $string = $dictionary[$tens];
+                if ($units) {
+                    $string .= $hyphen . $dictionary[$units];
+                }
+                break;
+            case $number < 1000:
+                $hundreds = $number / 100;
+                $remainder = $number % 100;
+                $string = $dictionary[$hundreds] . ' ' . $dictionary[100];
+                if ($remainder) {
+                    $string .= $conjunction . convert_number_to_words($remainder);
+                }
+                break;
+            default:
+                $baseUnit = pow(1000, floor(log($number, 1000)));
+                $numBaseUnits = (int)($number / $baseUnit);
+                $remainder = $number % $baseUnit;
+                $string = convert_number_to_words($numBaseUnits) . ' ' . $dictionary[$baseUnit];
+                if ($remainder) {
+                    $string .= $remainder < 100 ? $conjunction : $separator;
+                    $string .= convert_number_to_words($remainder);
+                }
+                break;
+        }
+
+
+     
+        if (null !== $fraction && is_numeric($fraction)) {
+            $string .= $decimal;
+            $words = array();
+            foreach (str_split((string)$fraction) as $number) {
+                $words[] = $dictionary[$number];
+            }
+            $string .= implode(' ', $words);
+        }
+    
+        return $string;
+    
+    }}
+
+
+
+
+if (!function_exists(' number_to_words')) {
+function number_to_words($number) {
+    $words = array(
+        0 => '',
+        1 => 'One',
+        2 => 'Two',
+        3 => 'Three',
+        4 => 'Four',
+        5 => 'Five',
+        6 => 'Six',
+        7 => 'Seven',
+        8 => 'Eight',
+        9 => 'Nine',
+        10 => 'Ten',
+        11 => 'Eleven',
+        12 => 'Twelve',
+        13 => 'Thirteen',
+        14 => 'Fourteen',
+        15 => 'Fifteen',
+        16 => 'Sixteen',
+        17 => 'Seventeen',
+        18 => 'Eighteen',
+        19 => 'Nineteen',
+        20 => 'Twenty',
+        30 => 'Thirty',
+        40 => 'Forty',
+        50 => 'Fifty',
+        60 => 'Sixty',
+        70 => 'Seventy',
+        80 => 'Eighty',
+        90 => 'Ninety'
+    );
+
+    if ($number < 20) {
+        return ucfirst($words[$number]);
+    }
+
+    if ($number < 100) {
+        return ucfirst($words[($number / 10) * 10] . ' ' . $words[$number % 10]);
+    }
+
+    if ($number < 1000) {
+        return ucfirst($words[floor($number / 100)] . ' Hundred ' . number_to_words($number % 100));
+    }
+
+    if ($number < 1000000) {
+        return ucfirst(number_to_words(floor($number / 1000)) . ' Thousand ' . number_to_words($number % 1000));
+    }
+
+    if ($number < 1000000000) {
+        return ucfirst(number_to_words(floor($number / 1000000)) . ' Million ' . number_to_words($number % 1000000));
+    }
+
+    if ($number < 1000000000000) {
+        return ucfirst(number_to_words(floor($number / 1000000000)) . ' Billion ' . number_to_words($number % 1000000000));
+    }
+
+    return '';
+
+}}
+
+
+
+
+if (!function_exists('get_studentid_from_studentfeesmasterid')) {
+
+    function get_studentid_from_studentfeesmasterid($student_fees_master_id)
+    {
+
+        $Student_id = null;
+        $CI = &get_instance();
+        $CI->db->from('student_fees_master');
+        $CI->db->where('id', $student_fees_master_id);
+        $CI->db->order_by('student_fees_master.id');
+        $query  = $CI->db->get();
+        $result = $query->row_array();
+        if(!empty($result)){
+            $Student_session_id = $result['student_session_id'];
+            $CI = &get_instance();
+            $CI->db->from('student_session');
+            $CI->db->where('id', $Student_session_id);
+            $CI->db->order_by('student_session.id');
+            $query  = $CI->db->get();
+            $result2 = $query->row_array();
+            if(!empty($result2)){
+                $Student_id = $result2['student_id'];
+            }
+            else{
+                /////////
+                $Student_id = null;
+            }
+        }
+        else{
+            //////
+            $Student_id = null;
+        }
+        return $Student_id;
+    }
+
+}
+
+
 if (!function_exists('is_subAttendence')) {
 
     function is_subAttendence()
@@ -53,7 +297,27 @@ if (!function_exists('get_subjects')) {
     }
 
 }
-
+if(!function_exists('RunInBackground')){
+    function RunInBackground($data = array()) {
+    ob_end_clean();
+    header("Content-Encoding: none");
+    header("Connection: close");
+    ignore_user_abort();
+    ob_start();
+    if (!empty($data)) {
+        header('Content-Type: application/json');
+        echo json_encode($data);
+    }
+    $size = ob_get_length();
+    header("Content-Length: $size");
+    ob_end_flush();
+    flush();
+    session_write_close();
+    if (is_callable('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    }
+}
+}
 if(!function_exists('subject_chapters')){
     function subject_chapters($subject){
         $CI = &get_instance();

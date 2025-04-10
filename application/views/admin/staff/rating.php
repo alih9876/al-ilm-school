@@ -61,7 +61,7 @@
                                         foreach($resultlist as $value){?>
                                            <tr>
                                             <td><?php echo $value['employee_id'];?></td>
-                                            <td><a href="<?php echo base_url(); ?>admin/staff/profile/<?php echo $value['id'];?>" ><?php echo $value['name']; ?></a></td>
+                                            <td><a href="<?php echo base_url(); ?>wadmin/staff/profile/<?php echo $value['id'];?>" ><?php echo $value['name']; ?></a></td>
                                           
                                            <td><?php 
                                             $j=5;

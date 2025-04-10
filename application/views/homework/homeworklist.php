@@ -496,7 +496,7 @@ $language_name = $language["short_code"];
     //         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
     //         $.ajax({
     //             type: "POST",
-    //             url: base_url + "admin/teacher/getSubjctByClassandSection",
+    //             url: base_url + "wadmin/teacher/getSubjctByClassandSection",
     //             data: {'class_id': class_id, 'section_id': section_id},
     //             dataType: "json",
     //             success: function (data) {
@@ -723,7 +723,7 @@ $language_name = $language["short_code"];
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
+                url: base_url + 'wadmin/subjectgroup/getGroupByClassandSection',
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -761,7 +761,7 @@ $language_name = $language["short_code"];
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
+                url: base_url + 'wadmin/subjectgroup/getGroupsubjects',
                 data: {'subject_group_id': subject_group_id},
                 dataType: 'JSON',
                 beforeSend: function () {

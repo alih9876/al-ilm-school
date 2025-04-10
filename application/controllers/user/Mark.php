@@ -138,7 +138,7 @@ class Mark extends Student_Controller {
     function delete($id) {
         $data['title'] = 'Mark List';
         $this->mark_model->remove($id);
-        redirect('admin/mark/index');
+        redirect('wadmin/mark/index');
     }
 
     function create() {
@@ -217,7 +217,7 @@ class Mark extends Student_Controller {
                         $this->examresult_model->add_exam_result($record);
                     }
                 }
-                redirect('admin/mark');
+                redirect('wadmin/mark');
             }
             $this->load->view('layout/header', $data);
             $this->load->view('admin/mark/markCreate', $data);
@@ -243,7 +243,7 @@ class Mark extends Student_Controller {
             );
             $this->mark_model->add($data);
             $this->session->set_flashdata('msg', '<div mark="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/mark/index');
+            redirect('wadmin/mark/index');
         }
     }
 

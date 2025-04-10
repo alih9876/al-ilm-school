@@ -209,6 +209,26 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <?php }?>
                 </div>
                 <div class="row">
+                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="exampleInputFile"> <?php echo "Type"; ?> </label><small class="req"> *</small>
+                                        <select class="form-control" name="student_type">
+                                            <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                         
+                                                <option  value="schooling" <?php if ($student['type'] == "schooling") {
+                                                    echo "selected";
+                                                }
+                                            ?>><?php echo "Schooling"; ?></option>
+
+                                                <option  value="college" <?php if ($student['type'] == "college") {
+                                                    echo "selected";
+                                                }
+                                            ?>><?php echo "College"; ?></option>
+                                       
+                                    </select>
+                                    <span class="text-danger"><?php echo form_error('student_type'); ?></span>
+                                </div>
+                            </div>
                     <?php if ($sch_setting->admission_date) {?>
                         <div class="col-md-3">
                             <div class="form-group">
@@ -896,7 +916,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                 var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
                 $.ajax({
                     type: "GET",
-                    url: baseurl + "admin/hostelroom/getRoom",
+                    url: baseurl + "wadmin/hostelroom/getRoom",
                     data: {'hostel_id': hostel_id},
                     dataType: "json",
                     beforeSend: function () {

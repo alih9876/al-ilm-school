@@ -10,6 +10,9 @@ class Audit_model extends MY_Model {
         $this->current_session = $this->setting_model->getCurrentSession();
     }
 
+    ///////////////////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////
     function get($limit=null,$offset=NULL){
     	$this->db->select('logs.*, CONCAT_WS("",staff.name,staff.surname," (",staff.employee_id,")") as name')->from('logs');
     	 $this->db->join('staff', 'staff.id = logs.user_id');
@@ -18,7 +21,9 @@ class Audit_model extends MY_Model {
         $query = $this->db->get();
         return $query->result_array();
     }
-
+////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////
     public function count(){
         $query=$this->db->select('count(*) as total')->get('logs')->row_array();
         return $query['total'];

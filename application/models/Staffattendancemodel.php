@@ -52,6 +52,8 @@ class Staffattendancemodel extends MY_Model
 
     public function add($data)
     {
+
+     
         $this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
         //=======================Code Start===========================
@@ -78,11 +80,13 @@ class Staffattendancemodel extends MY_Model
         /*Optional*/
         if ($this->db->trans_status() === false) {
             # Something went wrong.
+
             $this->db->trans_rollback();
+
             return false;
 
         } else {
-            //return $return_value;
+         
         }
     }
 

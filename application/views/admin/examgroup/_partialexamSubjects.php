@@ -14,7 +14,7 @@
             <button type="button" name="add" class="btn btn-primary btn-sm add pull-right" autocomplete="off"><span class="fa fa-plus"></span> <?php echo $this->lang->line('add')." ".$this->lang->line('exam')." ".$this->lang->line('subject');?></button>
     </div>
 </div>
-<form action="<?php echo site_url('admin/examgroup/addexamsubject') ?>" method="POST" class="ssaddSubject ptt10 autoscroll">
+<form action="<?php echo site_url('wadmin/examgroup/addexamsubject') ?>" method="POST" class="ssaddSubject ptt10 autoscroll">
     <input type="hidden" name="exam_group_class_batch_exam_id" value="<?php echo $exam_id; ?>">
     <div class="">
       <table class="table table-bordered" id="item_table">

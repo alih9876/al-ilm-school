@@ -134,7 +134,7 @@
 										}; ?></td>
 										  <td class="mailbox-date pull-right no-print">
                                             <?php if($this->rbac->hasPrivilege('lesson','can_edit')){?>
-                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/lessonplan/editlesson/<?php echo $result_value['subject_group_class_sections_id'] ?>/<?php echo $result_value['subject_group_subject_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
+                                            <a data-placement="left" href="<?php echo base_url(); ?>wadmin/lessonplan/editlesson/<?php echo $result_value['subject_group_class_sections_id'] ?>/<?php echo $result_value['subject_group_subject_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
                                                    <?php } if($this->rbac->hasPrivilege('lesson','can_delete')){ ?>
                                             <a data-placement="left" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="deletelessonbulk('<?php echo $result_value['subject_group_class_sections_id'] ?>','<?php echo $result_value['subject_group_subject_id'] ?>');"><i class="fa fa-remove"></i></a>
                                             <?php } ?>                                                   
@@ -165,10 +165,10 @@
 	function deletelessonbulk(subject_group_class_sections_id,subject_group_subject_id) {
 			if (confirm('<?PHP echo $this->lang->line('delete_confirm')?>')){
                     $.ajax({
-                        url: base_url + 'admin/lessonplan/deletelessonbulk/' + subject_group_class_sections_id+'/'+subject_group_subject_id,						
+                        url: base_url + 'wadmin/lessonplan/deletelessonbulk/' + subject_group_class_sections_id+'/'+subject_group_subject_id,						
                         success: function (res) {
                             successMsg(res.message);
-                            window.location.replace("<?php echo base_url("admin/lessonplan/lesson")?>");
+                            window.location.replace("<?php echo base_url("wadmin/lessonplan/lesson")?>");
                         }
 						
                     })
@@ -239,7 +239,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupByClassandSection',
+                url: base_url + 'wadmin/subjectgroup/getGroupByClassandSection',
                 data: {'class_id': class_id, 'section_id': section_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -288,7 +288,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 
             $.ajax({
                 type: 'POST',
-                url: base_url + 'admin/subjectgroup/getGroupsubjects',
+                url: base_url + 'wadmin/subjectgroup/getGroupsubjects',
                 data: {'subject_group_id': subject_group_id},
                 dataType: 'JSON',
                 beforeSend: function () {
@@ -363,7 +363,7 @@ function getSectionByClass(class_id, section_id, select_control) {
 		
 			
         $.ajax({
-            url: "<?php echo site_url("admin/lessonplan/updatelesson") ?>",
+            url: "<?php echo site_url("wadmin/lessonplan/updatelesson") ?>",
             type: "POST",
             data: new FormData(this),
             dataType: 'json',
@@ -389,7 +389,7 @@ function getSectionByClass(class_id, section_id, select_control) {
                 } else {
 
                     successMsg(res.message);
-					window.location.replace("<?php echo base_url("admin/lessonplan/lesson")?>");
+					window.location.replace("<?php echo base_url("wadmin/lessonplan/lesson")?>");
                     
                 }
             },

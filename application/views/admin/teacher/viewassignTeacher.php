@@ -10,13 +10,13 @@
                 <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                 <div class="box-tools pull-right">
                     <?php if ($this->rbac->hasPrivilege('assign_class_teacher', 'can_add')) { ?>
-                        <a href="<?php echo base_url(); ?>admin/teacher/assignteacher" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('assign_subjects'); ?>" >
+                        <a href="<?php echo base_url(); ?>wadmin/teacher/assignteacher" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="<?php echo $this->lang->line('assign_subjects'); ?>" >
                             <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
                         </a>
                     <?php } ?>
                 </div>
             </div>
-            <form  class="assign_teacher_form" action="<?php echo base_url(); ?>admin/teacher/getSubjectTeachers" method="post" enctype="multipart/form-data">
+            <form  class="assign_teacher_form" action="<?php echo base_url(); ?>wadmin/teacher/getSubjectTeachers" method="post" enctype="multipart/form-data">
                 <div class="box-body">
                     <div class="row">
                         <div class="col-md-12">
@@ -67,7 +67,7 @@
                     <button id="btnAdd"  class="btn btn-primary btn-sm checkbox-toggle pull-right" type="button"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></button>
                 </div>
             </div>
-            <form action="<?php echo base_url() ?>admin/teacher/assignteacher" method="POST" id="formSubjectTeacher">
+            <form action="<?php echo base_url(); ?>wadmin/teacher/assignteacher" method="POST" id="formSubjectTeacher">
                 <?php echo $this->customlib->getCSRF(); ?>
                 <br/>
                 <input type="hidden" value="0" id="post_class_id" name="class_id">

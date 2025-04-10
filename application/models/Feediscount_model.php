@@ -202,7 +202,8 @@ class Feediscount_model extends MY_Model {
         $this->db->where_in('student_session_id', $array);
         $this->db->delete('student_fees_discounts');
     }
-
+///////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////
     public function getStudentFeesDiscount($student_session_id = null) {
         $this->db->select('student_fees_discounts.id ,student_fees_discounts.student_session_id,student_fees_discounts.status,student_fees_discounts.payment_id,student_fees_discounts.description as `student_fees_discount_description`, student_fees_discounts.fees_discount_id, fees_discounts.name,fees_discounts.code,fees_discounts.amount,fees_discounts.description,fees_discounts.session_id')->from('student_fees_discounts');
         $this->db->join('fees_discounts', 'fees_discounts.id = student_fees_discounts.fees_discount_id');
@@ -213,6 +214,8 @@ class Feediscount_model extends MY_Model {
         $query = $this->db->get();
         return $query->result_array();
     }
+    //////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////
 
     public function getDiscountNotApplied($student_session_id = null) {
         $query = "SELECT fees_discounts.*,student_fees_discounts.id as `student_fees_discount_id`,student_fees_discounts.status,student_fees_discounts.student_session_id,student_fees_discounts.payment_id FROM `student_fees_discounts` INNER JOIN fees_discounts on fees_discounts.id=student_fees_discounts.fees_discount_id WHERE student_session_id=$student_session_id and (student_fees_discounts.payment_id IS NULL OR student_fees_discounts.payment_id = '')";

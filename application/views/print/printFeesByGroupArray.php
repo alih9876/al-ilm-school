@@ -1,4 +1,5 @@
 <?php $currency_symbol = $this->customlib->getSchoolCurrencyFormat(); ?>
+
 <style type="text/css">
 @media print {
 	.page-break	{ display: block; page-break-before: always; }

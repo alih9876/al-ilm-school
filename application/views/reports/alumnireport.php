@@ -288,7 +288,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                             function add(student_id){
                                                                  $.ajax({
                                                                         type: "POST",
-                                                                        url: base_url + "admin/alumni/get_alumnidetails",
+                                                                        url: base_url + "wadmin/alumni/get_alumnidetails",
                                                                         data: {'student_id': student_id},
                                                                         dataType: "json",
                                                                         success: function (data) {
@@ -312,7 +312,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         var $this = $(this).find("button[type=submit]:focus");
 
         $.ajax({
-            url: "<?php echo site_url("admin/alumni/add") ?>",
+            url: "<?php echo site_url("wadmin/alumni/add") ?>",
             type: "POST",
             data: new FormData(this),
             dataType: 'json',

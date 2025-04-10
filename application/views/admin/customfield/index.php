@@ -54,7 +54,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title"><?php echo $this->lang->line('add')." ".$this->lang->line('custom')." ".$this->lang->line('field'); ?></h3>
                         </div><!-- /.box-header -->
-                        <form id="form1" action="<?php echo site_url('admin/customfield') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                        <form id="form1" action="<?php echo site_url('wadmin/customfield') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
             
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -143,6 +143,24 @@
 
                                 </div>
 
+
+                                <div class="form-group"> <!-- Radio group !-->
+                                    <!-- <label class="control-label"><?php echo $this->lang->line('editable') ?></label> -->
+                                    <label class="control-label"><?php echo "Editable " ?></label>
+                                    <input type="checkbox" class="content_available" name="editable" value="1" <?php echo set_checkbox('editable', '1', (set_value('editable') == 1) ? true : false); ?>>
+                                    <div class="checkbox">
+
+                                        <label>
+                                          
+                                            <!-- <?php echo $this->lang->line('on')." ".$this->lang->line('table'); ?> -->
+                                        </label>
+                                    </div>
+
+
+                                </div>
+
+
+
                             </div><!-- /.box-body -->
 
                             <div class="box-footer">
@@ -215,9 +233,9 @@
 
 
 
-                                                                    <a href="<?php echo site_url('admin/customfield/edit/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
+                                                                    <a href="<?php echo site_url('wadmin/customfield/edit/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
                                                                       data-original-title="<?php echo $this->lang->line('edit'); ?>"><i class="fa fa-pencil"></i></a>
-                                                                    <a href="<?php echo site_url('admin/customfield/delete/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
+                                                                    <a href="<?php echo site_url('wadmin/customfield/delete/' . $records_fields_value['id']); ?>" class="btn btn-xs" data-toggle="tooltip"
                                                                       data-original-title="<?php echo $this->lang->line('delete'); ?>"><i class="fa fa-remove"></i></a>
 
 
@@ -284,7 +302,7 @@
             // data.push({name: 'wordlist', value: 1});
             $.ajax({
                 type: "POST",
-                url: base_url + "admin/customfield/updateorder",
+                url: base_url + "wadmin/customfield/updateorder",
                 data: {"items": data, "belong_to": record_name},
                 dataType: "json",
 

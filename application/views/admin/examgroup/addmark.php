@@ -17,7 +17,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     </div>
                     <div class="box-body">
 
-                        <form role="form" action="<?php echo site_url('admin/examgroup/addmark/' . $id) ?>" method="post" class="form-horizontal">
+                        <form role="form" action="<?php echo site_url('wadmin/examgroup/addmark/' . $id) ?>" method="post" class="form-horizontal">
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <input type="hidden" name="exam_group_class_batch_exam_subject_id" value="<?php echo $id; ?>">
@@ -78,7 +78,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                     </div>
                 </div>
-                <form method="post" action="<?php echo site_url('admin/examgroup/entrymarks') ?>" id="assign_form">
+                <form method="post" action="<?php echo site_url('wadmin/examgroup/entrymarks') ?>" id="assign_form">
 
 
                     <?php

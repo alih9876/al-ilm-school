@@ -19,7 +19,7 @@
                         <div class="box-header with-border">
                             <h3 class="box-title">Add Batch Subject--r</h3>
                         </div><!-- /.box-header -->
-                        <form id="form1" action="<?php echo site_url('admin/batchsubject') ?>"  id="batchform" name="batchform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                        <form id="form1" action="<?php echo site_url('wadmin/batchsubject') ?>"  id="batchform" name="batchform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                             <div class="box-body">
                                 <?php if ($this->session->flashdata('msg')) { ?>
                                     <?php echo $this->session->flashdata('msg') ?>
@@ -163,14 +163,14 @@
                                                         <li> <i class="fa fa-file"></i>
                                                             <?php echo $batchsubject_value->subject_name; ?> &nbsp;&nbsp;
                                                             <?php if ($this->rbac->hasPrivilege('fees_master', 'can_edit')) { ?>
-                                                                <a href="<?php echo base_url(); ?>admin/batchsubject/edit/<?php echo $batchsubject_value->id ?>"   data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                                <a href="<?php echo base_url(); ?>wadmin/batchsubject/edit/<?php echo $batchsubject_value->id ?>"   data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                                     <i class="fa fa-pencil"></i>
                                                                 </a>&nbsp;
                                                                 <?php
                                                             }
                                                             if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) {
                                                                 ?>
-                                                                <a href="<?php echo base_url(); ?>admin/batchsubject/delete/<?php echo $batchsubject_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                                <a href="<?php echo base_url(); ?>wadmin/batchsubject/delete/<?php echo $batchsubject_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                                     <i class="fa fa-remove"></i>
                                                                 </a>
                                                             <?php } ?>
@@ -186,7 +186,7 @@
                                             <td class="mailbox-date pull-right">
 
                                                 <?php if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) { ?>
-                                                    <a href="<?php echo base_url(); ?>admin/batchsubject/deletegrp/<?php echo $batch->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                    <a href="<?php echo base_url(); ?>wadmin/batchsubject/deletegrp/<?php echo $batch->id ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                         <i class="fa fa-remove"></i>
                                                     </a>
                                                 <?php } ?>
@@ -290,7 +290,7 @@
 
                 $.ajax({
                     type: "POST",
-                    url: base_url + "admin/batch/getByClassSection",
+                    url: base_url + "wadmin/batch/getByClassSection",
                     data: {'section_id': section_id},
                     dataType: "JSON",
                     beforeSend: function () {

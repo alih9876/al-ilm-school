@@ -80,7 +80,7 @@ class Auth
 			
 			if ($default_redirect) {
 				
-				redirect('admin/admin/dashboard');
+				redirect('wadmin/admin/dashboard');
 			}
 			return true;
 		}
@@ -132,7 +132,7 @@ class Auth
 	{
 		
 		if ($this->CI->customlib->getTimeZone()) {
-			date_default_timezone_set($this->CI->customlib->getTimeZone());
+			date_default_timezone_set('Asia/Karachi');
 		} else {
 			return date_default_timezone_set('UTC');
 		}

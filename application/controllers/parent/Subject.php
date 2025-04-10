@@ -32,7 +32,7 @@ class subject extends Parent_Controller {
     function delete($id) {
         $data['title'] = 'Subject List';
         $this->subject_model->remove($id);
-        redirect('admin/subject/index');
+        redirect('wadmin/subject/index');
     }
 
     function create() {
@@ -56,7 +56,7 @@ class subject extends Parent_Controller {
             );
             $this->subject_model->add($data);
             $this->session->set_flashdata('msg', '<div subject="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/subject/index');
+            redirect('wadmin/subject/index');
         }
     }
 
@@ -91,7 +91,7 @@ class subject extends Parent_Controller {
             );
             $this->subject_model->add($data);
             $this->session->set_flashdata('msg', '<div subject="alert alert-success text-center">Employee details added to Database!!!</div>');
-            redirect('admin/subject/index');
+            redirect('wadmin/subject/index');
         }
     }
 

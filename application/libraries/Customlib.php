@@ -657,6 +657,10 @@ class Customlib
         }
     }
 
+
+    ////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////
     public function getStaffRole()
     {
         $admin = $this->CI->session->userdata('admin');
@@ -666,6 +670,8 @@ class Customlib
             return json_encode(array('id' => $roles[$role_key], 'name' => $role_key));
         }
     }
+    //////////////////////////////////////////////////////////////
+    //////////////////////////////////////////////////////////////////
 
     public function getSchoolName()
     {
@@ -1014,11 +1020,16 @@ class Customlib
     public function sendMailSMS($find)
     {
 
+       
+
         $notifications = $this->CI->notificationsetting_model->get();
 
+     
         if (!empty($notifications)) {
             foreach ($notifications as $note_key => $note_value) {
+            
                 if ($note_value->type == $find) {
+                  
     return array('mail' => $note_value->is_mail, 'sms' => $note_value->is_sms, 'notification' => $note_value->is_notification, 'template' => $note_value->template);
                 }
             }

@@ -22,7 +22,7 @@
                         </div><!-- /.box-header -->
                         <!-- form start -->
 
-                        <form id="form1" action="<?php echo base_url() ?>admin/exam"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
+                        <form id="form1" action="<?php echo base_url(); ?>wadmin/exam"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
 
                                 <?php if ($this->session->flashdata('msg')) { ?>
@@ -122,18 +122,18 @@
                                                     <?php
                                                     if ($this->rbac->hasPrivilege('exam', 'can_edit')) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/exam/edit/<?php echo $exam['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                        <a href="<?php echo base_url(); ?>wadmin/exam/edit/<?php echo $exam['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                         <?php
                                                     }
                                                     if ($this->rbac->hasPrivilege('exam', 'can_delete')) {
                                                         ?>
-                                                        <a href="<?php echo base_url(); ?>admin/exam/delete/<?php echo $exam['id'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                        <a href="<?php echo base_url(); ?>wadmin/exam/delete/<?php echo $exam['id'] ?>"class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     <?php } ?>
-                                                    <a href="<?php echo base_url(); ?>admin/exam/examclasses/<?php echo $exam['id'] ?>"class="btn btn-info btn-xs">
+                                                    <a href="<?php echo base_url(); ?>wadmin/exam/examclasses/<?php echo $exam['id'] ?>"class="btn btn-info btn-xs">
                                                         <?php echo $this->lang->line('view_status'); ?></i>
                                                     </a>
                                                 </td>

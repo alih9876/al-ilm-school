@@ -45,7 +45,8 @@ class Grade_model extends MY_Model
         $query = $this->db->get();
         return $query->result();
     }
-
+/////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////
     public function get($id = null)
     {
         $this->db->select()->from('grades');
@@ -61,6 +62,9 @@ class Grade_model extends MY_Model
             return $query->result_array();
         }
     }
+
+    //////////////////////////////////////////////////
+    ////////////////////////////////////////////////////
 
     public function getByExamType($exam_type = null)
     {

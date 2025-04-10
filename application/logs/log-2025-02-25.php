@@ -1,0 +1,88 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+
+ERROR - 2025-02-25 12:28:31 --> Could not find the language line "_expenses_for"
+ERROR - 2025-02-25 12:28:33 --> Severity: Warning --> Undefined variable $event_for C:\xampp\htdocs\wca\application\controllers\wadmin\Calendar.php 270
+ERROR - 2025-02-25 12:28:33 --> Severity: Warning --> Undefined variable $event_for C:\xampp\htdocs\wca\application\controllers\wadmin\Calendar.php 270
+ERROR - 2025-02-25 12:47:36 --> Could not find the language line "student1"
+ERROR - 2025-02-25 12:47:36 --> Severity: Warning --> Undefined variable $count C:\xampp\htdocs\wca\application\views\student\studentSearch.php 45
+ERROR - 2025-02-25 12:47:50 --> Severity: Warning --> Trying to access array offset on value of type null C:\xampp\htdocs\wca\application\controllers\Student.php 2106
+ERROR - 2025-02-25 12:47:50 --> Severity: Warning --> Trying to access array offset on value of type null C:\xampp\htdocs\wca\application\controllers\Student.php 2106
+ERROR - 2025-02-25 12:47:50 --> Could not find the language line "student1"
+ERROR - 2025-02-25 12:47:50 --> Severity: Warning --> Undefined variable $count C:\xampp\htdocs\wca\application\views\student\studentSearch.php 45
+ERROR - 2025-02-25 12:49:24 --> Could not find the language line "student1"
+ERROR - 2025-02-25 12:49:25 --> Could not find the language line "detail"
+ERROR - 2025-02-25 12:49:25 --> Could not find the language line "file"
+ERROR - 2025-02-25 12:49:25 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 13:44:29 --> Could not find the language line "student1"
+ERROR - 2025-02-25 13:44:29 --> Could not find the language line "detail"
+ERROR - 2025-02-25 13:44:29 --> Could not find the language line "file"
+ERROR - 2025-02-25 13:44:29 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 13:45:16 --> Could not find the language line "student1"
+ERROR - 2025-02-25 13:45:16 --> Could not find the language line "detail"
+ERROR - 2025-02-25 13:45:16 --> Could not find the language line "file"
+ERROR - 2025-02-25 13:45:16 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 16:58:32 --> Could not find the language line "student1"
+ERROR - 2025-02-25 16:58:32 --> Could not find the language line "detail"
+ERROR - 2025-02-25 16:58:32 --> Could not find the language line "file"
+ERROR - 2025-02-25 16:58:32 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 17:22:58 --> Severity: Warning --> Trying to access array offset on value of type null C:\xampp\htdocs\wca\application\controllers\Student.php 2106
+ERROR - 2025-02-25 17:22:58 --> Severity: Warning --> Trying to access array offset on value of type null C:\xampp\htdocs\wca\application\controllers\Student.php 2106
+ERROR - 2025-02-25 17:22:58 --> Could not find the language line "student1"
+ERROR - 2025-02-25 17:22:58 --> Severity: Warning --> Undefined variable $count C:\xampp\htdocs\wca\application\views\student\studentSearch.php 45
+ERROR - 2025-02-25 17:23:04 --> Could not find the language line "student1"
+ERROR - 2025-02-25 17:23:04 --> Could not find the language line "detail"
+ERROR - 2025-02-25 17:23:04 --> Could not find the language line "file"
+ERROR - 2025-02-25 17:23:04 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "academic"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "auto"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "drag"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "drag"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "drag"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "drag"
+ERROR - 2025-02-25 18:12:34 --> Could not find the language line "drag"
+ERROR - 2025-02-25 18:21:15 --> Severity: Warning --> Undefined variable $voucher_id C:\xampp\htdocs\wca\application\controllers\Student.php 2245
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "student_fee"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "package"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "package"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:15 --> Could not find the language line "different"
+ERROR - 2025-02-25 18:21:31 --> Could not find the language line "student1"
+ERROR - 2025-02-25 18:21:32 --> Could not find the language line "detail"
+ERROR - 2025-02-25 18:21:32 --> Could not find the language line "file"
+ERROR - 2025-02-25 18:21:32 --> Could not find the language line "upload_documents1"
+ERROR - 2025-02-25 18:21:37 --> Could not find the language line "student_fee"
+ERROR - 2025-02-25 18:21:37 --> Severity: Warning --> Undefined variable $fee_deposits_value C:\xampp\htdocs\wca\application\views\studentfee\studentAddfeeVoucher.php 2222
+ERROR - 2025-02-25 18:21:37 --> Severity: Warning --> Attempt to read property "payment_mode" on null C:\xampp\htdocs\wca\application\views\studentfee\studentAddfeeVoucher.php 2222
+ERROR - 2025-02-25 18:21:37 --> Could not find the language line ""
+ERROR - 2025-02-25 18:21:37 --> Severity: Warning --> Undefined variable $fee_value C:\xampp\htdocs\wca\application\views\studentfee\studentAddfeeVoucher.php 2377
+ERROR - 2025-02-25 18:21:37 --> Severity: Warning --> Attempt to read property "amount" on null C:\xampp\htdocs\wca\application\views\studentfee\studentAddfeeVoucher.php 2377
+ERROR - 2025-02-25 18:21:37 --> Could not find the language line "colct_fees"

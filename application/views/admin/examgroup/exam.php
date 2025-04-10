@@ -57,7 +57,7 @@
                                                 <td><?php echo $exam_subject_value->max_marks; ?></td>
                                                 <td><?php echo $exam_subject_value->min_marks; ?></td>
                                                 <td class="col-sm-1 text-center">
-                                              <!--       <a href="<?php echo site_url('admin/examgroup/addmark/' . $exam_subject_value->id); ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="Marks Entry--r" target="_blank">
+                                              <!--       <a href="<?php echo site_url('wadmin/examgroup/addmark/' . $exam_subject_value->id); ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="Marks Entry--r" target="_blank">
                                                         <i class="fa fa-newspaper-o" aria-hidden="true"></i>
                                                     </a>
 
@@ -104,7 +104,7 @@
                 <h4 class="modal-title subjectmodal_header"></h4>
             </div>
             <div class="modal-body">
-                <form role="form" id="searchStudentForm" action="<?php echo site_url('admin/examgroup/subjectstudent') ?>" method="post" class="form-horizontal">
+                <form role="form" id="searchStudentForm" action="<?php echo site_url('wadmin/examgroup/subjectstudent') ?>" method="post" class="form-horizontal">
 
                     <input type="hidden" name="subject_id" value="0" class="subject_id">
                     <div class="form-group">

@@ -15,11 +15,11 @@
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                         <div class="box-tools pull-right">
                             <?php if ($this->rbac->hasPrivilege('exam_schedule', 'can_add')) { ?>
-                                <a href="<?php echo base_url(); ?>admin/examschedule/create" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></a>
+                                <a href="<?php echo base_url(); ?>wadmin/examschedule/create" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?></a>
                             <?php } ?>
                         </div>
                     </div>
-                    <form action="<?php echo site_url('admin/examschedule/index') ?>"  method="post" accept-charset="utf-8">
+                    <form action="<?php echo site_url('wadmin/examschedule/index') ?>"  method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
@@ -215,7 +215,7 @@
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             type: "post",
-            url: base_url + "admin/examschedule/getexamscheduledetail",
+            url: base_url + "wadmin/examschedule/getexamscheduledetail",
             data: {'exam_id': exam_id, 'section_id': section_id, 'class_id': class_id},
             dataType: "json",
             success: function (response) {
